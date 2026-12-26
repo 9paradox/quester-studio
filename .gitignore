@@ -5,6 +5,7 @@ apps/desktop/build/
 apps/desktop/artifacts/
 apps/desktop/bundled/
 apps/desktop/.hutch/
+apps/desktop/.cottontail-tmp/
 *.log
 .DS_Store
 .env

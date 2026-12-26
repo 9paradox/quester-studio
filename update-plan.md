@@ -28,26 +28,27 @@ bun run test
 Clears the largest chunk of security advisories and gives you newer React, Tailwind, CodeMirror, Base UI, Zustand, and Turbo releases with no major breaking changes.
 
 ### What this updates
-| Package | Current → Target | Workspace | Impact |
-|---|---|---|---|
-| `shadcn` | `4.13.0` → `4.24.1` | `apps/desktop` | Clears **22** transitive audit entries (`@modelcontextprotocol/sdk`, `brace-expansion`, `minimatch`, `qs`, `@hono/node-server`, `fast-uri`, etc.) |
-| `happy-dom` / `@happy-dom/global-registrator` | `20.11.1` → `20.14.6` | `apps/desktop` | Fixes 2 high (RCE/SSRF) + 1 moderate advisory and updates `ws` |
-| `react` / `react-dom` | `19.2.7` → `19.3.1` | `apps/desktop` | Bug fixes, perf, new React 19.3 features |
-| `@types/react` / `@types/react-dom` | `19.2.x` → `19.3.x` | `apps/desktop` | Matches React 19.3 |
-| `@base-ui/react` | `1.6.0` → `1.10.0` | `apps/desktop` | Component fixes & improvements |
-| `zustand` | `5.0.14` → `5.1.1` | `apps/desktop` | Minor fixes & perf |
-| `@codemirror/*`, `@lezer/highlight`, `@uiw/react-codemirror` | patch/minor | `apps/desktop` | Editor fixes |
-| `@tabler/icons-react` | `3.44.0` → `3.62.0` | `apps/desktop` | New icons & fixes |
-| `tailwindcss` / `@tailwindcss/vite` | `4.3.3` → `4.3.5` | `desktop`, `web` | Fixes & perf |
-| `lightningcss` | `1.32.0` → `1.33.0` | `apps/desktop` | CSS engine improvements |
-| `sonner`, `tailwind-merge`, `tw-animate-css` | patch/minor | `apps/desktop` | Minor fixes |
-| `@fontsource-variable/geist` | `5.3.0` → `5.3.1` | `desktop`, `web` | Patch fix |
-| `turbo` | `2.10.4` → `2.11.17` | root | Task runner perf |
-| `@changesets/cli` | `2.31.0` → `2.31.1` | root | Patch fix |
-| `@types/bun` | `1.3.14` → `1.5.0` | `apps/api` | Newer Bun types |
-| `@types/node` | `22.20.1` → `22.20.8` | all packages/apps | Node 22 patch types |
-| `@testing-library/dom`, `jest-dom`, `react`, `user-event` | patch/minor | `apps/desktop` | Test utility fixes |
-| `concurrently` | `9.2.4` → `9.2.5` | `apps/desktop` | Patch fix |
+
+| Package                                                      | Current → Target      | Workspace         | Impact                                                                                                                                            |
+| ------------------------------------------------------------ | --------------------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shadcn`                                                     | `4.13.0` → `4.24.1`   | `apps/desktop`    | Clears **22** transitive audit entries (`@modelcontextprotocol/sdk`, `brace-expansion`, `minimatch`, `qs`, `@hono/node-server`, `fast-uri`, etc.) |
+| `happy-dom` / `@happy-dom/global-registrator`                | `20.11.1` → `20.14.6` | `apps/desktop`    | Fixes 2 high (RCE/SSRF) + 1 moderate advisory and updates `ws`                                                                                    |
+| `react` / `react-dom`                                        | `19.2.7` → `19.3.1`   | `apps/desktop`    | Bug fixes, perf, new React 19.3 features                                                                                                          |
+| `@types/react` / `@types/react-dom`                          | `19.2.x` → `19.3.x`   | `apps/desktop`    | Matches React 19.3                                                                                                                                |
+| `@base-ui/react`                                             | `1.6.0` → `1.10.0`    | `apps/desktop`    | Component fixes & improvements                                                                                                                    |
+| `zustand`                                                    | `5.0.14` → `5.1.1`    | `apps/desktop`    | Minor fixes & perf                                                                                                                                |
+| `@codemirror/*`, `@lezer/highlight`, `@uiw/react-codemirror` | patch/minor           | `apps/desktop`    | Editor fixes                                                                                                                                      |
+| `@tabler/icons-react`                                        | `3.44.0` → `3.62.0`   | `apps/desktop`    | New icons & fixes                                                                                                                                 |
+| `tailwindcss` / `@tailwindcss/vite`                          | `4.3.3` → `4.3.5`     | `desktop`, `web`  | Fixes & perf                                                                                                                                      |
+| `lightningcss`                                               | `1.32.0` → `1.33.0`   | `apps/desktop`    | CSS engine improvements                                                                                                                           |
+| `sonner`, `tailwind-merge`, `tw-animate-css`                 | patch/minor           | `apps/desktop`    | Minor fixes                                                                                                                                       |
+| `@fontsource-variable/geist`                                 | `5.3.0` → `5.3.1`     | `desktop`, `web`  | Patch fix                                                                                                                                         |
+| `turbo`                                                      | `2.10.4` → `2.11.17`  | root              | Task runner perf                                                                                                                                  |
+| `@changesets/cli`                                            | `2.31.0` → `2.31.1`   | root              | Patch fix                                                                                                                                         |
+| `@types/bun`                                                 | `1.3.14` → `1.5.0`    | `apps/api`        | Newer Bun types                                                                                                                                   |
+| `@types/node`                                                | `22.20.1` → `22.20.8` | all packages/apps | Node 22 patch types                                                                                                                               |
+| `@testing-library/dom`, `jest-dom`, `react`, `user-event`    | patch/minor           | `apps/desktop`    | Test utility fixes                                                                                                                                |
+| `concurrently`                                               | `9.2.4` → `9.2.5`     | `apps/desktop`    | Patch fix                                                                                                                                         |
 
 ### Commands
 
@@ -71,20 +72,24 @@ git commit -m "chore(deps): apply non-breaking bun update"
 ## Phase 2 — Security-Critical Major Updates (`vite` & `astro`)
 
 Closes the two main **critical** CVEs in direct dependencies:
+
 - **Vite (`<=6.4.3`)**: RCE on network-exposed dev server (`GHSA-p4f5-76q4-ffq7`) + 1 high + 4 moderate/low advisories.
 - **Astro (`<6.1.10`)**: RCE via AVIF image optimization (`GHSA-26w7-cxv4-gfx2`) + 2 high + 10 moderate/low advisories.
 
 ### 2A. Upgrade `vite` (`6.4.3` → `8.4.6`) and `@vitejs/plugin-react` (`4.7.0` → `6.4.0`)
 
 1. In root `package.json`, remove or update the `"overrides"` pin:
+
    ```json
    "overrides": {
      "vite": "8.4.6"
    }
    ```
+
    > Why this override existed: `apps/desktop/vite.config.ts` notes that Bun can install multiple hashed copies of `vite` between `astro` and `apps/desktop` peers. Keeping a single pinned version in `overrides` avoids duplicate `vite` types once both `astro` and `desktop` support Vite 8 (or remove `overrides` entirely if `bun audit` and `typecheck` are clean after upgrading Astro too).
 
 2. Upgrade `vite` and `@vitejs/plugin-react` in `apps/desktop`:
+
    ```powershell
    bun add --cwd apps/desktop -d vite@latest @vitejs/plugin-react@latest
    ```
@@ -92,6 +97,7 @@ Closes the two main **critical** CVEs in direct dependencies:
 3. Verify `apps/desktop/vite.config.ts` and `apps/desktop/vite.config.web.ts`:
    - Check for any removed/renamed Vite 7/8 config options or Rollup/Rolldown changes (`build.rollupOptions.input` in `vite.config.web.ts`).
    - Run:
+
      ```powershell
      bun run --filter @quester-studio/desktop typecheck
      bun run --filter @quester-studio/desktop build
@@ -108,6 +114,7 @@ bun add --cwd apps/web astro@latest
 Review `apps/web/astro.config.mjs` and `apps/web/src/content.config.ts` for any Astro 6/7 breaking changes (e.g., Content Collections, Shiki `theme: "css-variables"`, `redirects`, `@tailwindcss/vite` peer compatibility).
 
 Verify:
+
 ```powershell
 bun run --filter @quester-studio/web build
 ```
@@ -134,12 +141,15 @@ bun add --cwd packages/schema zod@latest
 ```
 
 ### Required code updates
+
 1. Inspect `packages/schema/src/emit-schemas.ts` (currently imports `zodToJsonSchema` from `zod-to-json-schema`).
    - Replace `zod-to-json-schema` with Zod 4's built-in `z.toJSONSchema(...)` (or confirm `zod-to-json-schema` compatibility if keeping it temporarily).
    - If you remove it:
+
      ```powershell
      bun remove --cwd packages/schema zod-to-json-schema
      ```
+
 2. Update any deprecated Zod 3 APIs reported by `tsc` across `packages/schema` and downstream packages (`nodes`, `engine`, `cli`, `api-contract`, `workspace-service`, `apps/api`, `apps/desktop`).
 3. Re-emit JSON schemas and check `git diff schemas/` to confirm emitted schema output is valid and intentional.
 
@@ -172,10 +182,12 @@ bunx biome migrate --write
 ```
 
 Review `biome.json` after migration:
+
 - Schema URL should update from `1.9.4` to `2.6.12`.
 - `organizeImports`, `files.ignore`, and `overrides` keys changed structure in Biome 2.
 
 Verify:
+
 ```powershell
 bun run lint
 ```
@@ -197,6 +209,7 @@ bun add --cwd packages/workspace-service -d typescript@latest
 ```
 
 Verify:
+
 ```powershell
 bun run typecheck
 bun run build:pkgs
@@ -258,16 +271,19 @@ bun add --cwd apps/desktop electrobun@latest
 ```
 
 Important checks:
+
 - Review `apps/desktop/electrobun.config.ts` against Electrobun v2 config schema (`useAsar`, `build.bun`, `build.copy`, `release`).
 - Check `apps/desktop/scripts/patch-electrobun-win.mjs`:
   - It patches `escapedEntrypointPath` on Windows (`dist/main.js`, `dist-win-x64/main.js`).
   - If Electrobun v2 fixed this or changed the launcher code, remove or update the patch script so it doesn't warn/fail.
 - Test desktop dev & packaging:
+
   ```powershell
   bun run --filter @quester-studio/desktop typecheck
   bun run --filter @quester-studio/desktop build
   bun run --filter @quester-studio/desktop dev
   ```
+
   (On Windows release check: `bun run --filter @quester-studio/desktop build:app`.)
 
 ### 5B. `eta` (`3.5.0` → `4.6.1`)
@@ -336,7 +352,9 @@ git commit -m "chore(deps): upgrade <package-name> to v<major>"
 
 ---
 
-## Phase 6 — Optional Future Migration (`reactflow` v11 → `@xyflow/react` v12+)
+## Phase 6 — SKIPPED FOR NOW — Optional Future Migration (`reactflow` v11 → `@xyflow/react` v12+)
+
+> **Status:** Skipped. Do not run the migration commands below until this phase is approved.
 
 `apps/desktop/package.json` currently uses the legacy `reactflow` `^11.11.4` and `@reactflow/node-resizer` `2.2.14` packages. When you're ready for newer canvas features and performance:
 
@@ -351,7 +369,7 @@ Then follow the official React Flow v12 migration guide (imports move from `reac
 
 ## Final Verification Checklist
 
-Run everything across the full monorepo:
+Verification run on **2026-12-26**:
 
 ```powershell
 bun audit
@@ -363,12 +381,14 @@ bun run --filter @quester-studio/desktop test:smoke
 ```
 
 Confirm:
-- [ ] `bun audit` shows **0 critical** direct dependency advisories (compare against `audit-before.txt`).
-- [ ] All packages and apps pass `typecheck`, `lint`, `build`, and `test`.
-- [ ] `apps/web` builds cleanly and renders routes/docs/fonts properly.
-- [ ] `apps/desktop` builds cleanly, `dev` / `dev:web` work, and `patch-electrobun-win.mjs` is either updated or removed.
-- [ ] `schemas/` emitted JSON schemas are up to date after the Zod 4 upgrade.
-- [ ] Delete temporary `audit-before.txt` before committing/merging.
+
+- [ ] `bun audit` shows **0 critical** direct dependency advisories: **FAIL** - current audit reports 111 vulnerabilities, including 2 critical.
+- [ ] All packages and apps pass `typecheck`, `lint`, `build`, and `test`: **PARTIAL** - typecheck and build pass; lint fails with repository-wide formatting/lint diagnostics; the first full test run timed out in one workspace-service test, and that package passed 44/44 tests on rerun.
+- [x] `apps/web` builds cleanly and renders routes/docs/fonts properly: **PASS** - 44 routes/pages built.
+- [x] `apps/desktop` builds cleanly: **PASS** - production build and desktop smoke test pass.
+- [ ] `apps/desktop` `dev` / `dev:web` work, and `patch-electrobun-win.mjs` is either updated or removed: **NOT RUN**.
+- [x] `schemas/` emitted JSON schemas are up to date after the Zod 4 upgrade: **PASS** - schema build re-emitted the schemas successfully.
+- [x] Temporary `audit-before.txt` is absent: **PASS** - no baseline file exists in the worktree.
 
 ---
 

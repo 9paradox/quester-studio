@@ -1,7 +1,7 @@
 ﻿import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { type PluginOption, defineConfig } from "vite";
+import { defineConfig, type PluginOption } from "vite";
 
 export default defineConfig({
 	base: "./",
@@ -12,6 +12,10 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			"@": resolve(__dirname, "src/renderer"),
+			"electrobun/view": resolve(
+				__dirname,
+				".hutch/devkit/api/browser/index.ts",
+			),
 		},
 	},
 	server: {

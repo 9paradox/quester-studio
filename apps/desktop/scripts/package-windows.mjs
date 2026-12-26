@@ -11,8 +11,8 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
-	readFileSync,
 	readdirSync,
+	readFileSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
@@ -40,6 +40,7 @@ function readVersion() {
 
 function resolveZigZstd() {
 	const candidates = [
+		...(process.env.ZIG_ZSTD ? [process.env.ZIG_ZSTD] : []),
 		join(
 			desktopRoot,
 			"node_modules",
@@ -57,6 +58,19 @@ function resolveZigZstd() {
 			"zig-zstd.exe",
 		),
 	];
+	const hutchElectrobunRoot = join(
+		process.env.USERPROFILE || tmpdir(),
+		".hutch",
+		"releases",
+		"electrobun",
+	);
+	if (existsSync(hutchElectrobunRoot)) {
+		for (const version of readdirSync(hutchElectrobunRoot).sort().reverse()) {
+			candidates.push(
+				join(hutchElectrobunRoot, version, "windows-x64", "zig-zstd.exe"),
+			);
+		}
+	}
 	for (const p of candidates) {
 		if (existsSync(p)) return p;
 	}

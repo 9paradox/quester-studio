@@ -15,6 +15,9 @@ jobs:
           bun-version: "1.3.14"
       - name: Install
         run: bun install --frozen-lockfile
+      - name: Prepare Electrobun devkit
+        working-directory: apps/desktop
+        run: bunx electrobun prepare
       - name: Lint
         run: bun run lint
       - name: Build packages
