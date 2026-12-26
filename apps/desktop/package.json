@@ -67,7 +67,7 @@
 		"@types/react-dom": "^19.1.2",
 		"@types/three": "^0.165.0",
 		"@vitejs/plugin-react": "^6.4.0",
-		"concurrently": "^9.2.1",
+		"concurrently": "^10.1.0",
 		"happy-dom": "^21.0.4",
 		"lightningcss": "^1.32.0",
 		"tailwindcss": "^4",
