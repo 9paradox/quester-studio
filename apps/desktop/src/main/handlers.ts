@@ -3,6 +3,7 @@
  * plus Electrobun-only APIs (folder picker, native chrome).
  */
 export {
+	cancelFlowRun,
 	createCollection,
 	createEnvironment,
 	createFlow,
@@ -13,8 +14,9 @@ export {
 	deleteFlow,
 	deleteForm,
 	deleteRequest,
+	deleteRunPath,
+	type ExecuteFlowRpcOptions,
 	executeFlowRpc,
-	cancelFlowRun,
 	executeRequestRpc,
 	getAppTlsVerify,
 	getDefaultWorkspace,
@@ -24,6 +26,7 @@ export {
 	listEnvs,
 	listFlows,
 	listForms,
+	listRunTree,
 	listSecretFiles,
 	listSecretNames,
 	loadEnvironment,
@@ -36,11 +39,9 @@ export {
 	openWorkspace,
 	openWorkspaceSummary,
 	readPathShapes,
+	readRunJson,
 	renameFlow,
 	renameForm,
-	listRunTree,
-	readRunJson,
-	deleteRunPath,
 	saveEnvironment,
 	saveFlow,
 	saveForm,
@@ -51,12 +52,11 @@ export {
 	setAppTlsVerify,
 	submitFormRun,
 	writePathShapes,
-	type ExecuteFlowRpcOptions,
 } from "@quester-studio/workspace-service";
 
 export async function pickWorkspaceFolder(): Promise<string | null> {
-	const { Utils } = await import("electrobun/bun");
-	const paths = await Utils.openFileDialog({
+	const { openFileDialog } = await import("electrobun/bun/utils");
+	const paths = await openFileDialog({
 		canChooseDirectory: true,
 		canChooseFiles: false,
 		allowsMultipleSelection: false,
@@ -66,8 +66,8 @@ export async function pickWorkspaceFolder(): Promise<string | null> {
 }
 
 export async function pickCollectionFile(): Promise<string | null> {
-	const { Utils } = await import("electrobun/bun");
-	const paths = await Utils.openFileDialog({
+	const { openFileDialog } = await import("electrobun/bun/utils");
+	const paths = await openFileDialog({
 		canChooseDirectory: false,
 		canChooseFiles: true,
 		allowsMultipleSelection: false,

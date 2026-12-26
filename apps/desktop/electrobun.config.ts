@@ -1,4 +1,4 @@
-import type { ElectrobunConfig } from "electrobun/bun";
+import type { ElectrobunConfig } from "./.hutch/devkit/api/config/ElectrobunConfig";
 
 export default {
 	app: {
@@ -7,7 +7,6 @@ export default {
 		version: "0.6.2",
 	},
 	build: {
-		useAsar: true,
 		bun: {
 			entrypoint: "src/main/index.ts",
 			external: [],
