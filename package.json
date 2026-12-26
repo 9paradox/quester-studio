@@ -26,8 +26,5 @@
 		"lefthook": "^1.13.6",
 		"turbo": "^2.11.17",
 		"typescript": "^5.9.3"
-	},
-	"overrides": {
-		"vite": "6.4.3"
 	}
 }
