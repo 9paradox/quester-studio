@@ -4,6 +4,7 @@ dist/
 apps/desktop/build/
 apps/desktop/artifacts/
 apps/desktop/bundled/
+apps/desktop/.hutch/
 *.log
 .DS_Store
 .env
