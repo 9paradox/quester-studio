@@ -9,12 +9,12 @@ export const formNodeDataSchema = z.object({
 	 * Map form input ids → values/templates for this flow.
 	 * Resolved before field defaults; available as `{{form.*}}`.
 	 */
-	bindings: z.record(z.unknown()).optional(),
+	bindings: z.record(z.string(), z.unknown()).optional(),
 	/**
 	 * Optional draft / prefill overrides for this node (field id → value).
 	 * String values may be templates resolved at await time.
 	 */
-	value: z.record(z.unknown()).optional(),
+	value: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type FormNodeData = z.infer<typeof formNodeDataSchema>;

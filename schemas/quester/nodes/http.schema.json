@@ -1,10 +1,12 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "label": {
       "type": "string"
     },
     "method": {
+      "default": "GET",
       "type": "string",
       "enum": [
         "GET",
@@ -14,23 +16,25 @@
         "DELETE",
         "HEAD",
         "OPTIONS"
-      ],
-      "default": "GET"
+      ]
     },
     "url": {
       "type": "string",
       "minLength": 1
     },
     "headers": {
+      "default": {},
       "type": "object",
-      "additionalProperties": {
+      "propertyNames": {
         "type": "string"
       },
-      "default": {}
+      "additionalProperties": {
+        "type": "string"
+      }
     },
     "skipInheritedAuth": {
-      "type": "boolean",
-      "default": false
+      "default": false,
+      "type": "boolean"
     },
     "body": {
       "anyOf": [
@@ -39,6 +43,9 @@
         },
         {
           "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
           "additionalProperties": {}
         }
       ]
@@ -46,7 +53,5 @@
   },
   "required": [
     "url"
-  ],
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  ]
 }

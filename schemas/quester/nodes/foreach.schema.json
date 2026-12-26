@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "label": {
@@ -13,10 +14,10 @@
       "minLength": 1
     },
     "maxItems": {
+      "default": 100,
       "type": "integer",
       "exclusiveMinimum": 0,
-      "maximum": 10000,
-      "default": 100
+      "maximum": 10000
     },
     "concurrency": {
       "type": "integer",
@@ -27,7 +28,5 @@
   },
   "required": [
     "items"
-  ],
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  ]
 }

@@ -1,20 +1,19 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "label": {
       "type": "string"
     },
     "text": {
-      "type": "string",
-      "default": ""
+      "default": "",
+      "type": "string"
     },
     "fontSize": {
+      "default": 12,
       "type": "integer",
       "minimum": 10,
-      "maximum": 48,
-      "default": 12
+      "maximum": 48
     }
-  },
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  }
 }

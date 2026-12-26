@@ -5,6 +5,7 @@ type IssueLike = {
 	code: string;
 	message: string;
 	type?: string;
+	origin?: string;
 	received?: unknown;
 };
 
@@ -47,7 +48,10 @@ function fieldKeyFromIssue(issue: IssueLike): string {
 }
 
 function humanizeZodIssue(issue: IssueLike): string {
-	if (issue.code === "too_small" && issue.type === "string") {
+	if (
+		issue.code === "too_small" &&
+		(issue.type === "string" || issue.origin === "string")
+	) {
 		return "Required";
 	}
 	if (issue.code === "invalid_type" && issue.received === "undefined") {

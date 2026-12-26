@@ -1,24 +1,25 @@
 {
-	"$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
-	"organizeImports": { "enabled": true },
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
+	"assist": { "actions": { "source": { "organizeImports": "on" } } },
 	"linter": { "enabled": true },
 	"formatter": { "enabled": true, "indentStyle": "tab" },
 	"files": {
-		"ignore": [
-			"dist",
-			"node_modules",
-			".turbo",
-			".astro",
-			"**/*.css",
-			"apps/desktop/build",
-			"schemas",
-			".agents",
-			"**/.quester"
+		"includes": [
+			"**",
+			"!**/dist",
+			"!**/node_modules",
+			"!**/.turbo",
+			"!**/.astro",
+			"!**/*.css",
+			"!**/apps/desktop/build",
+			"!**/schemas",
+			"!**/.agents",
+			"!**/.quester"
 		]
 	},
 	"overrides": [
 		{
-			"include": ["**/renderer/components/ui/**"],
+			"includes": ["**/renderer/components/ui/**"],
 			"linter": {
 				"rules": {
 					"a11y": {

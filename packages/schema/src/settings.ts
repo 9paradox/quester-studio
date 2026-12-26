@@ -3,7 +3,7 @@ import { z } from "zod";
 /** Shared HTTP defaults for workspace / flow settings. */
 export const httpSettingsSchemaV1 = z.object({
 	/** Applied before node headers; node keys win on conflict. */
-	defaultHeaders: z.record(z.string()).default({}),
+	defaultHeaders: z.record(z.string(), z.string()).default({}),
 	/**
 	 * Request timeout in milliseconds. `0` = no timeout.
 	 * Omitted = inherit from the next outer layer (or none).
