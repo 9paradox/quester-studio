@@ -16,9 +16,11 @@ import type {
 
 type NodeRunStatusListener = (event: NodeRunStatusEvent) => void;
 type FormAwaitListener = (event: FormAwaitEvent) => void;
+type CloseRequestListener = () => void;
 
 const nodeRunStatusListeners = new Set<NodeRunStatusListener>();
 const formAwaitListeners = new Set<FormAwaitListener>();
+const closeRequestListeners = new Set<CloseRequestListener>();
 
 const rpc = Electroview.defineRPC<DesktopRPC>({
 	/** Keep in sync with main process (B5). */
@@ -34,6 +36,11 @@ const rpc = Electroview.defineRPC<DesktopRPC>({
 			formAwait: (event) => {
 				for (const listener of formAwaitListeners) {
 					listener(event);
+				}
+			},
+			closeRequested: () => {
+				for (const listener of closeRequestListeners) {
+					listener();
 				}
 			},
 		},
@@ -63,7 +70,17 @@ export function onFormAwait(listener: FormAwaitListener): () => void {
 	};
 }
 
+export function onCloseRequested(listener: CloseRequestListener): () => void {
+	closeRequestListeners.add(listener);
+	return () => {
+		closeRequestListeners.delete(listener);
+	};
+}
+
 export const desktopRpc = {
+	rendererReady: () => getRpc().request.rendererReady({}),
+	confirmWindowClose: () => getRpc().request.confirmWindowClose({}),
+	cancelWindowClose: () => getRpc().request.cancelWindowClose({}),
 	getDefaultWorkspace: () => getRpc().request.getDefaultWorkspace({}),
 	pickWorkspaceFolder: () => getRpc().request.pickWorkspaceFolder({}),
 	pickCollectionFile: () => getRpc().request.pickCollectionFile({}),

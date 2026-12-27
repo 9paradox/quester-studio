@@ -35,27 +35,30 @@ const topItems: Array<{
 export function ActivityBar() {
 	const activeView = useQuesterStore((s) => s.activityView);
 	const sidebarOpen = useQuesterStore((s) => s.sidebarOpen);
+	const workspacePath = useQuesterStore((s) => s.workspacePath);
 	const handleActivityView = useQuesterStore((s) => s.handleActivityView);
 
 	return (
 		<nav className="flex w-12 shrink-0 flex-col items-center border-r bg-sidebar py-2">
 			<div className="flex flex-1 flex-col items-center gap-1">
-				{topItems.map(({ view, label, icon: Icon }) => {
-					const active = sidebarOpen && activeView === view;
-					return (
-						<Tooltip key={view}>
-							<TooltipTrigger
-								className={railButtonClass(active)}
-								onClick={() => handleActivityView(view)}
-								aria-label={label}
-								aria-pressed={active}
-							>
-								<Icon className="size-4" />
-							</TooltipTrigger>
-							<TooltipContent side="right">{label}</TooltipContent>
-						</Tooltip>
-					);
-				})}
+				{workspacePath
+					? topItems.map(({ view, label, icon: Icon }) => {
+							const active = sidebarOpen && activeView === view;
+							return (
+								<Tooltip key={view}>
+									<TooltipTrigger
+										className={railButtonClass(active)}
+										onClick={() => handleActivityView(view)}
+										aria-label={label}
+										aria-pressed={active}
+									>
+										<Icon className="size-4" />
+									</TooltipTrigger>
+									<TooltipContent side="right">{label}</TooltipContent>
+								</Tooltip>
+							);
+						})
+					: null}
 			</div>
 			<Tooltip>
 				<TooltipTrigger

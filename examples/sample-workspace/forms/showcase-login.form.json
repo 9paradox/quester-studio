@@ -6,20 +6,20 @@
 	"fields": [
 		{
 			"id": "username",
-			"type": "string",
 			"label": "Username",
 			"description": "DummyJSON demo user (e.g. emilys).",
 			"placeholder": "emilys",
 			"required": true,
-			"default": "emilys"
+			"default": "emilys",
+			"type": "string"
 		},
 		{
 			"id": "password",
-			"type": "string",
 			"label": "Password",
 			"placeholder": "emilyspass",
 			"required": true,
-			"default": "emilyspass"
+			"default": "emilyspass",
+			"type": "password"
 		}
 	]
 }

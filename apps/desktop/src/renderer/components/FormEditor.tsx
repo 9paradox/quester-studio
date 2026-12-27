@@ -1,4 +1,4 @@
-// biome-ignore-all lint/suspicious/noArrayIndexKey: Form option arrays have no IDs and may contain duplicate values.
+// biome-ignore-all lint/suspicious/noArrayIndexKey: Editable field/input IDs must not remount their controls while typing.
 import type {
 	FormFieldV1,
 	FormInputV1,
@@ -38,7 +38,14 @@ const CATEGORIES = [
 	{ id: "fields", label: "Fields" },
 ] as const;
 
-const FIELD_TYPES = ["string", "number", "boolean", "json", "select"] as const;
+const FIELD_TYPES = [
+	"string",
+	"password",
+	"number",
+	"boolean",
+	"json",
+	"select",
+] as const;
 const INPUT_TYPES = ["string", "number", "boolean", "json"] as const;
 
 type FieldType = (typeof FIELD_TYPES)[number];
@@ -239,7 +246,7 @@ export function FormEditor({
 					<div className="flex flex-col gap-3">
 						{inputs.map((input, index) => (
 							<div
-								key={input.id}
+								key={index}
 								className="flex flex-col gap-3 rounded-lg border border-border/70 bg-muted/10 p-3"
 							>
 								<div className="flex items-start justify-between gap-2">
@@ -350,7 +357,7 @@ export function FormEditor({
 					<div className="flex flex-col gap-3">
 						{form.fields.map((field, index) => (
 							<FieldEditorCard
-								key={field.id}
+								key={index}
 								field={field}
 								index={index}
 								total={form.fields.length}

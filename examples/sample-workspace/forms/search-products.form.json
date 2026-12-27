@@ -6,11 +6,11 @@
 	"fields": [
 		{
 			"id": "q",
-			"type": "string",
 			"label": "Search query",
 			"placeholder": "phone",
 			"required": true,
-			"default": "phone"
+			"default": "phone",
+			"type": "string"
 		}
 	]
 }

@@ -452,6 +452,95 @@ export function reactFlowToFlow(
 	});
 }
 
+function escapeRegExp(value: string): string {
+	return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function renameNodeTemplateReferences(
+	value: unknown,
+	oldId: string,
+	newId: string,
+): unknown {
+	if (typeof value === "string") {
+		const pattern = new RegExp(
+			`(\\{\\{\\s*nodes\\.)${escapeRegExp(oldId)}(?=\\s*(?:\\.|\\}\\}))`,
+			"g",
+		);
+		return value.replace(
+			pattern,
+			(_match, prefix: string) => `${prefix}${newId}`,
+		);
+	}
+	if (Array.isArray(value)) {
+		let changed = false;
+		const next = value.map((item) => {
+			const updated = renameNodeTemplateReferences(item, oldId, newId);
+			if (updated !== item) changed = true;
+			return updated;
+		});
+		return changed ? next : value;
+	}
+	if (value && typeof value === "object") {
+		let changed = false;
+		const next = Object.fromEntries(
+			Object.entries(value).map(([key, item]) => {
+				const updated = renameNodeTemplateReferences(item, oldId, newId);
+				if (updated !== item) changed = true;
+				return [key, updated];
+			}),
+		);
+		return changed ? next : value;
+	}
+	return value;
+}
+
+export function renameNodeInFlow(
+	flow: FlowV1,
+	oldId: string,
+	newId: string,
+): FlowV1 {
+	const nodes = flow.nodes.map((node) => {
+		if (node.id === oldId) {
+			return {
+				...node,
+				id: newId,
+				data: renameNodeTemplateReferences(node.data, oldId, newId) as Record<
+					string,
+					unknown
+				>,
+			};
+		}
+
+		let data = renameNodeTemplateReferences(node.data, oldId, newId) as Record<
+			string,
+			unknown
+		>;
+		const originalSources = data.sources;
+		if (node.type === "merge" && Array.isArray(originalSources)) {
+			const sources = originalSources.map((source) =>
+				source === oldId ? newId : source,
+			);
+			if (sources.some((source, index) => source !== originalSources[index])) {
+				data = { ...data, sources };
+			}
+		}
+		const parentId = node.parentId === oldId ? newId : node.parentId;
+		return parentId === node.parentId && data === node.data
+			? node
+			: {
+					...node,
+					...(parentId ? { parentId } : {}),
+					data,
+				};
+	});
+	const edges = flow.edges.map((edge) => ({
+		...edge,
+		source: edge.source === oldId ? newId : edge.source,
+		target: edge.target === oldId ? newId : edge.target,
+	}));
+	return { ...flow, nodes, edges };
+}
+
 function readNodeSize(
 	node: Node,
 	axis: "width" | "height",

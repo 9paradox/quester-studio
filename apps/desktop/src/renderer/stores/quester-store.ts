@@ -41,11 +41,14 @@ import {
 	duplicateNodeInFlow,
 	findFrameAtPoint,
 	reactFlowToFlow,
+	renameNodeInFlow,
 	reparentNodeInFlow,
 } from "@/lib/flowEditor.js";
+import { syncFormEditsToFlow, updateFormIdInFlow } from "@/lib/formFlowSync.js";
 import { promptName } from "@/lib/namePrompt.js";
 import type { ActivityView } from "@/lib/nodeCatalog.js";
 import { flowHasInvalidNodeData } from "@/lib/nodeFieldErrors.js";
+import { nodeIdValidationError } from "@/lib/nodeIdValidation.js";
 import { indexCollectionResponse, indexNodeOutputs } from "@/lib/pathIndex.js";
 import {
 	emptyPathShapeIndex,
@@ -454,6 +457,7 @@ export type QuesterState = {
 	focusNodeOnCanvas: (nodeId: string) => void;
 	clearCanvasFocusRequest: () => void;
 	handleUpdateNode: (nodeId: string, data: Record<string, unknown>) => void;
+	renameNode: (nodeId: string, nextId: string) => string | null;
 	deleteNodes: (nodeIds: string[]) => void;
 	deleteEdges: (edgeIds: string[]) => void;
 	duplicateNode: (nodeId: string) => void;
@@ -479,6 +483,7 @@ export type QuesterState = {
 	deleteForm: (formId: string) => Promise<void>;
 	runFlow: () => Promise<void>;
 	stopFlow: () => void;
+	stopAllFlows: () => void;
 	replayRunFromHistory: (runId: string) => void;
 	sendRequest: () => Promise<void>;
 };
@@ -1064,13 +1069,14 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 	},
 
 	openSampleWorkspace: async () => {
+		set({ isLoading: true, loadError: null });
 		try {
 			const path = await getQuesterClient().getDefaultWorkspace();
 			await get().loadWorkspace(path);
 		} catch (err) {
 			const message =
 				err instanceof Error ? err.message : "Failed to open sample workspace";
-			set({ loadError: message });
+			set({ loadError: message, isLoading: false });
 			toast.error(message);
 		}
 	},
@@ -1184,13 +1190,22 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 	handleFormChange: (form) => {
 		const { activeTabId } = get();
 		if (!activeTabId) return;
-		set((s) => ({
-			openTabs: s.openTabs.map((t) =>
-				t.id === activeTabId && t.kind === "form"
-					? { ...t, form, formId: form.id, dirty: true }
-					: t,
-			),
-		}));
+		set((s) => {
+			const current = s.openTabs.find(
+				(t) => t.id === activeTabId && t.kind === "form",
+			);
+			if (current?.kind !== "form") return s;
+			return {
+				openTabs: s.openTabs.map((t) => {
+					if (t.id === activeTabId && t.kind === "form") {
+						return { ...t, form, formId: form.id, dirty: true };
+					}
+					if (t.kind !== "flow") return t;
+					const flow = syncFormEditsToFlow(t.flow, current.form, form);
+					return flow === t.flow ? t : { ...t, flow, dirty: true };
+				}),
+			};
+		});
 	},
 
 	handleAddNode: (type, position) => {
@@ -1399,6 +1414,41 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		scheduleInspectorAutosave();
 	},
 
+	renameNode: (nodeId, nextId) => {
+		const { activeTabId, openTabs } = get();
+		const activeTab = openTabs.find((tab) => tab.id === activeTabId);
+		if (activeTab?.kind !== "flow") return "Open a flow to rename a node.";
+		const validationError = nodeIdValidationError(
+			nextId,
+			activeTab.flow.nodes,
+			nodeId,
+		);
+		if (validationError) return validationError;
+		if (!activeTab.flow.nodes.some((node) => node.id === nodeId)) {
+			return "The selected node no longer exists.";
+		}
+		if (nodeId === nextId) return null;
+
+		const flow = renameNodeInFlow(activeTab.flow, nodeId, nextId);
+		set((s) => ({
+			openTabs: s.openTabs.map((tab) =>
+				tab.id === activeTabId && tab.kind === "flow"
+					? { ...tab, flow, dirty: true }
+					: tab,
+			),
+			selectedNodeId: s.selectedNodeId === nodeId ? nextId : s.selectedNodeId,
+			selectedNodeIds: s.selectedNodeIds.map((id) =>
+				id === nodeId ? nextId : id,
+			),
+			canvasFocusRequest:
+				s.canvasFocusRequest?.nodeId === nodeId
+					? { ...s.canvasFocusRequest, nodeId: nextId }
+					: s.canvasFocusRequest,
+			canvasDirty: true,
+		}));
+		return null;
+	},
+
 	deleteNodes: (nodeIds) => {
 		if (nodeIds.length === 0) return;
 		get().updateActiveFlow((flow) => deleteNodesFromFlow(flow, nodeIds));
@@ -1604,6 +1654,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 					tab.form,
 					workspacePath,
 				);
+				await refreshWorkspaceLists(workspacePath);
 				set((s) => {
 					const nextId = formTabId(saved.id);
 					return {
@@ -1996,7 +2047,18 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 								dirty: false,
 								id: newTabId,
 							}
-						: t,
+						: t.kind === "flow"
+							? (() => {
+									const flow = updateFormIdInFlow(
+										t.flow,
+										formId,
+										saved.id,
+										currentName,
+										saved.name,
+									);
+									return flow === t.flow ? t : { ...t, flow, dirty: true };
+								})()
+							: t,
 				),
 				activeTabId:
 					activeTabId === formTabId(formId) ? newTabId : s.activeTabId,
@@ -2229,6 +2291,12 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		if (pendingFormAwait?.runId === slot.activeRunId) {
 			set({ pendingFormAwait: null });
 		}
+	},
+
+	stopAllFlows: () => {
+		const { runByFlowId, pendingFormAwait } = get();
+		cancelInFlightRuns(runByFlowId);
+		if (pendingFormAwait) set({ pendingFormAwait: null });
 	},
 
 	replayRunFromHistory: (runId) => {

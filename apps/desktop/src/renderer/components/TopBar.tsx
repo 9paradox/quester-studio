@@ -64,7 +64,6 @@ function WorkspaceChip() {
 	const openWorkspaceSettings = useQuesterStore((s) => s.openWorkspaceSettings);
 	const openWorkspacePicker = useQuesterStore((s) => s.openWorkspacePicker);
 	const closeWorkspace = useQuesterStore((s) => s.closeWorkspace);
-	const openAppPreferences = useQuesterStore((s) => s.openAppPreferences);
 
 	const label = workspaceName || "No workspace";
 
@@ -93,10 +92,6 @@ function WorkspaceChip() {
 				<DropdownMenuItem onClick={() => void openWorkspacePicker()}>
 					<IconFolderOpen />
 					Open workspace
-				</DropdownMenuItem>
-				<DropdownMenuItem onClick={() => openAppPreferences()}>
-					<IconSettings />
-					Preferences
 				</DropdownMenuItem>
 				<DropdownMenuItem onClick={() => setCommandPaletteOpen(true)}>
 					<IconSearch />

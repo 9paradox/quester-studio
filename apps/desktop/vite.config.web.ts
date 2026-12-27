@@ -33,6 +33,10 @@ export default defineConfig(({ mode }) => {
 		plugins: [webIndexPlugin(), ...react(), ...tailwindcss()] as PluginOption[],
 		resolve: {
 			alias: {
+				"@/lib/windowLifecycle.js": resolve(
+					import.meta.dirname,
+					"src/renderer/lib/windowLifecycle-web.ts",
+				),
 				"@": resolve(import.meta.dirname, "src/renderer"),
 				"electrobun/view": resolve(
 					import.meta.dirname,

@@ -13,6 +13,7 @@ import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectRightPanelVisible } from "@/stores/selectors.js";
 import { useAppInit } from "@/stores/use-app-init.js";
 import { ActivityBar } from "./ActivityBar.js";
+import { AppCloseGuard } from "./AppCloseGuard.js";
 import { AuxiliaryActivityBar } from "./AuxiliaryActivityBar.js";
 import { AuxiliarySidebar } from "./AuxiliarySidebar.js";
 import { CommandPalette } from "./CommandPalette.js";
@@ -35,6 +36,7 @@ export function AppShell() {
 	const loadError = useQuesterStore((s) => s.loadError);
 	const clearLoadError = useQuesterStore((s) => s.clearLoadError);
 	const openWorkspacePicker = useQuesterStore((s) => s.openWorkspacePicker);
+	const workspacePath = useQuesterStore((s) => s.workspacePath);
 	const sidebarOpen = useQuesterStore((s) => s.sidebarOpen);
 	const rightPanelVisible = useQuesterStore(selectRightPanelVisible);
 	const resizeSidebar = useQuesterStore((s) => s.resizeSidebar);
@@ -71,7 +73,7 @@ export function AppShell() {
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden">
 					<div className="flex min-h-0 flex-1 overflow-hidden">
 						<ActivityBar />
-						{sidebarOpen ? (
+						{workspacePath && sidebarOpen ? (
 							<>
 								<PrimarySidebar />
 								<ResizeGutter orientation="vertical" onResize={resizeSidebar} />
@@ -95,6 +97,7 @@ export function AppShell() {
 				<PlaygroundSheet />
 				<NamePromptDialog />
 				<ConfirmDialog />
+				<AppCloseGuard />
 				<FormAwaitDialog />
 				<CommandPalette />
 				<Toaster position="top-center" richColors closeButton />

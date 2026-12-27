@@ -56,11 +56,42 @@ function sendFormAwait(
 	}
 }
 
+function sendCloseRequested(
+	rpcInstance: ReturnType<typeof BrowserView.defineRPC<DesktopRPC>>,
+) {
+	try {
+		rpcInstance.send.closeRequested({});
+	} catch (err) {
+		console.error("Failed to send closeRequested", err);
+	}
+}
+
+let mainWindow: BrowserWindow<typeof rpc> | null = null;
+let rendererReady = false;
+let closeRequestPending = false;
+
 const rpc = BrowserView.defineRPC<DesktopRPC>({
 	/** Long ceiling so slow flows / delays aren't cut off at 30s (B5). */
 	maxRequestTime: 3_600_000,
 	handlers: {
 		requests: {
+			rendererReady: async () => {
+				rendererReady = true;
+				return { ok: true as const };
+			},
+			confirmWindowClose: async () => {
+				if (!mainWindow)
+					throw new Error("The application window is unavailable");
+				closeRequestPending = false;
+				setTimeout(() => {
+					if (mainWindow) void mainWindow.close();
+				}, 25);
+				return { ok: true as const };
+			},
+			cancelWindowClose: async () => {
+				closeRequestPending = false;
+				return { ok: true as const };
+			},
 			getDefaultWorkspace: async () =>
 				(await import("./handlers.js")).getDefaultWorkspace(),
 			pickWorkspaceFolder: async () =>
@@ -239,7 +270,7 @@ const rpc = BrowserView.defineRPC<DesktopRPC>({
 
 const bootDark = resolvePreferredDark();
 
-const mainWindow = new BrowserWindow({
+const window = new BrowserWindow({
 	title: "Quester Studio",
 	url: await getMainViewUrl(),
 	frame: {
@@ -251,26 +282,48 @@ const mainWindow = new BrowserWindow({
 	rpc,
 	activate: true,
 });
+mainWindow = window;
 
 // Dev + packaged: Electrobun's win.icon only embeds on `build`, so set HWND
 // icon/titlebar theme at runtime (fixes Bun icon + white caption on Windows).
-if (mainWindow.ptr) {
-	applyWindowChrome(mainWindow.ptr, { dark: bootDark });
+if (window.ptr) {
+	applyWindowChrome(window.ptr, { dark: bootDark });
 }
 
-mainWindow.on("close", () => {
+window.on("close", () => {
 	process.exit(0);
 });
 
-mainWindow.webview.on("dom-ready", () => {
+window.on("will-close", (rawEvent) => {
+	if (!rendererReady || mainWindow !== window) return;
+	if (typeof rawEvent !== "object" || rawEvent === null) {
+		console.error("Received invalid will-close event");
+		return;
+	}
+	if (!("data" in rawEvent) || !("response" in rawEvent)) {
+		console.error("Received incomplete will-close event");
+		return;
+	}
+	const event = rawEvent as {
+		data: { id: number };
+		response: { allow: boolean };
+	};
+	if (event.data?.id !== window.id) return;
+	event.response = { allow: false };
+	if (closeRequestPending) return;
+	closeRequestPending = true;
+	sendCloseRequested(rpc);
+});
+
+window.webview.on("dom-ready", () => {
 	console.log("Quester webview ready");
 	// Re-apply icon after first paint — some Windows builds keep the host icon until then.
-	if (mainWindow.ptr) {
-		applyWindowChrome(mainWindow.ptr, { dark: resolvePreferredDark() });
+	if (window.ptr) {
+		applyWindowChrome(window.ptr, { dark: resolvePreferredDark() });
 	}
 	if (process.env.DEV === "1") {
 		// Defer DevTools so WebView2 finishes the first paint (avoids blank window on Windows).
-		setTimeout(() => mainWindow.webview.openDevTools(), 500);
+		setTimeout(() => window.webview.openDevTools(), 500);
 	}
 });
 

@@ -26,6 +26,9 @@ import { WorkspaceWelcome } from "./WorkspaceWelcome.js";
 export function EditorArea() {
 	const activeTab = useQuesterStore(selectActiveTab);
 	const workspacePath = useQuesterStore((s) => s.workspacePath);
+	const flows = useQuesterStore((s) => s.flows);
+	const forms = useQuesterStore((s) => s.forms);
+	const requests = useQuesterStore((s) => s.requests);
 	const envs = useQuesterStore((s) => s.envs);
 	const selectedEnv = useQuesterStore((s) => s.selectedEnv);
 	const isRunning = useQuesterStore((s) => selectActiveFlowRun(s).isRunning);
@@ -78,21 +81,29 @@ export function EditorArea() {
 	}
 
 	if (!activeTab) {
+		const workspaceEmpty =
+			flows.length === 0 && forms.length === 0 && requests.length === 0;
 		return (
 			<EditorEmptyState
-				title="No file open"
-				description="Open a flow from the sidebar, create a new one, or search commands."
+				title={workspaceEmpty ? "This workspace is empty" : "No file open"}
+				description={
+					workspaceEmpty
+						? "Create a flow to start building in this workspace."
+						: "Open a flow from the sidebar, create a new one, or search commands."
+				}
 			>
 				<Button type="button" onClick={() => void createFlow()}>
 					New flow
 				</Button>
-				<Button
-					type="button"
-					variant="outline"
-					onClick={() => handleActivityView("flows")}
-				>
-					Show flows
-				</Button>
+				{!workspaceEmpty ? (
+					<Button
+						type="button"
+						variant="outline"
+						onClick={() => handleActivityView("flows")}
+					>
+						Show flows
+					</Button>
+				) : null}
 				<Button
 					type="button"
 					variant="ghost"
