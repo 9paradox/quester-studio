@@ -27,6 +27,9 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Install
         run: bun install --frozen-lockfile
+      - name: Prepare Electrobun devkit
+        working-directory: apps/desktop
+        run: bunx electrobun prepare
       - name: Build
         run: bun run build
       - name: Publish to npm
@@ -47,6 +50,9 @@ jobs:
           bun-version: "1.5.0"
       - name: Install
         run: bun install --frozen-lockfile
+      - name: Prepare Electrobun devkit
+        working-directory: apps/desktop
+        run: bunx electrobun prepare
       - name: Build packages
         run: bun run build:pkgs
       - name: Install NSIS (Windows installer)
