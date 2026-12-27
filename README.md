@@ -35,7 +35,7 @@ schemas/       JSON Schema emitted from @quester-studio/schema
 
 ## Requirements
 
-- [Bun](https://bun.sh) 1.3.14 (see `packageManager` in root `package.json`)
+- [Bun](https://bun.sh) 1.5.0 (see `packageManager` in root `package.json`)
 
 ## Quick start
 

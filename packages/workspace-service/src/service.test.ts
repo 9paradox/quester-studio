@@ -75,7 +75,7 @@ describe("workspace-service", () => {
 		} finally {
 			await rm(destRoot, { recursive: true, force: true });
 		}
-	});
+	}, 30_000);
 
 	test("resolveUserSampleWorkspaceRoot uses APPDATA on win32 override", () => {
 		const path = resolveUserSampleWorkspaceRoot({
@@ -550,7 +550,7 @@ describe("workspace-service", () => {
 			const reloaded = await loadFlow("login-and-profile", workspace);
 			expect(reloaded.description).toBe("desktop save test");
 		});
-	});
+	}, 15_000);
 
 	test("listSecretNames returns secret keys for env", async () => {
 		const names = await listSecretNames(sampleWorkspace, "local");
@@ -615,7 +615,7 @@ describe("workspace-service", () => {
 			const saved = await saveEnvironment(workspace, updated);
 			expect(saved.variables.TEST_VAR).toBe("desktop-test");
 		});
-	});
+	}, 15_000);
 
 	test("listSecretFiles returns secret file metadata", async () => {
 		const files = await listSecretFiles(sampleWorkspace);

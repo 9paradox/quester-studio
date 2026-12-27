@@ -4,7 +4,7 @@ This guide covers **setup**, **develop**, and **debug** for each studio mode: en
 
 ## Prerequisites
 
-- [Bun](https://bun.sh) 1.3.14 (see root `package.json`)
+- [Bun](https://bun.sh) 1.5.0 (see root `package.json`)
 - **Bun for Visual Studio Code** extension (`oven.bun-vscode`) — recommended in [`.vscode/extensions.json`](.vscode/extensions.json)
 - Open the **repository root** as the workspace folder (so `${workspaceFolder}` paths resolve)
 

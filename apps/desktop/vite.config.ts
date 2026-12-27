@@ -5,15 +5,15 @@ import { defineConfig, type PluginOption } from "vite";
 
 export default defineConfig({
 	base: "./",
-	root: resolve(__dirname, "src/renderer"),
+	root: resolve(import.meta.dirname, "src/renderer"),
 	// Both plugins return Plugin[]; spread into one list. Cast aligns types when Bun
 	// installs multiple hashed copies of the same vite version (astro vs desktop peers).
 	plugins: [...react(), ...tailwindcss()] as PluginOption[],
 	resolve: {
 		alias: {
-			"@": resolve(__dirname, "src/renderer"),
+			"@": resolve(import.meta.dirname, "src/renderer"),
 			"electrobun/view": resolve(
-				__dirname,
+				import.meta.dirname,
 				".hutch/devkit/api/browser/index.ts",
 			),
 		},
@@ -23,11 +23,11 @@ export default defineConfig({
 		port: 5173,
 		strictPort: true,
 		fs: {
-			allow: [resolve(__dirname)],
+			allow: [resolve(import.meta.dirname)],
 		},
 	},
 	build: {
-		outDir: resolve(__dirname, "dist/renderer"),
+		outDir: resolve(import.meta.dirname, "dist/renderer"),
 		emptyOutDir: true,
 	},
 });

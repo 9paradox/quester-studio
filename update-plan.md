@@ -2,6 +2,8 @@
 
 Generated from `bun outdated -r` and `bun audit` on **2026-12-26** (Bun `1.3.14`, Windows PowerShell 5.1).
 
+- **Runtime baseline:** Bun `1.3.14`
+- **Runtime target:** Bun `1.5.0` (latest stable release)
 - **Baseline audit:** `157 vulnerabilities (5 critical, 59 high, 78 moderate, 15 low)`
 - **Rule of thumb:** Run each phase on its own commit so you can bisect or revert cleanly if anything breaks. Use `;` instead of `&&` in Windows PowerShell 5.1.
 
@@ -20,6 +22,87 @@ bun run test
 ```
 
 > Remove `audit-before.txt` before merging (or keep it untracked).
+
+---
+
+## Phase 0A — Bun Runtime Upgrade (`1.3.14` → `1.5.0`)
+
+Bun 1.5 is the latest stable runtime release. Electrobun `2.0.8` is the npm bootstrap for Hutch and does not declare a minimum Bun engine; it is therefore compatible only if the resolved Hutch devkit and the app's build, dev, test, and packaging paths pass with Bun 1.5.
+
+### Known Bun 1.5 breaking changes
+
+- `Bun.serve()` now defaults to production mode; use `--hot` or `--watch` for development mode.
+- `bun build` now defaults to production mode; pass `--development` when a development bundle is intended.
+- Async assertions in `bun test` now return promises, so `.resolves`, `.rejects`, and async `toThrow()` checks must be awaited.
+- `vi.mock()` and `jest.mock()` are hoisted; mock module behavior changed.
+- CSS targets newer browsers unless `--css-target` is supplied.
+- Unsettled top-level `await` may now exit with code 13.
+- `bun check` follows TypeScript 7.1 behavior and stricter diagnostics.
+- JSX options from Bun configuration/flags now take precedence over `tsconfig.json`.
+
+These changes are new runtime behavior, not Electrobun-specific compatibility declarations. The main project risk is test or build behavior, especially async test assertions and async server/build defaults.
+
+### Upgrade commands
+
+```powershell
+bun upgrade
+bun --version
+bun --revision
+```
+
+Update the runtime pin everywhere:
+
+- Set `"packageManager": "bun@1.5.0"` in root `package.json`.
+- Set `bun-version: "1.5.0"` in `.github/workflows/ci.yml`, `.github/workflows/pages.yml`, and `.github/workflows/release.yml`.
+- Update any other local documentation or scripts that explicitly pin Bun `1.3.14`.
+
+### Electrobun compatibility gate
+
+Prepare the current Electrobun 2.0.8 devkit and run the shortest desktop verification set:
+
+```powershell
+bun install --frozen-lockfile
+bunx electrobun prepare
+bun run --filter @quester-studio/desktop typecheck
+bun run --filter @quester-studio/desktop test
+bun run --filter @quester-studio/desktop build
+bun run --filter @quester-studio/desktop build:web
+bun run --filter @quester-studio/desktop dev
+```
+
+Do not proceed unless the desktop test, typecheck, production build, web build, and Electrobun dev startup all complete under Bun 1.5. If Bun 1.5 and Electrobun 2.0.8 prove incompatible, stop on this commit and keep the runtime at `1.3.14` until Electrobun's paired Hutch/Electrobun devkit is upgraded or a compatibility fix is available.
+
+For Windows packaging verification:
+
+```powershell
+bun run --filter @quester-studio/desktop build:app
+```
+
+For a macOS release host:
+
+```powershell
+bun run --filter @quester-studio/desktop build:app:mac
+```
+
+Then run the repository-wide checks:
+
+```powershell
+bun run check
+bun run build
+bun run test
+bun audit
+```
+
+### Commit
+
+```powershell
+git add -A
+git commit -m "chore(deps): upgrade bun runtime to 1.5.0"
+```
+
+Rollback on this phase:
+
+> Prefer rollback by restoring the phase commit and the `packageManager`/CI pin to `1.3.14`, then reinstalling the Bun `1.3.14` binary with the versioned installer/direct download for this machine. Re-run `bun --version` and `bun install --frozen-lockfile`.
 
 ---
 

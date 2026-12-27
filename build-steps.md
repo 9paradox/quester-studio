@@ -6,7 +6,7 @@ Run commands from the repository root unless a command says otherwise.
 
 ## Prerequisites
 
-- Bun 1.3.14 or the version in `package.json`
+- Bun 1.5.0 or the version in `package.json`
 - Git
 - Windows, macOS, or Linux
 - NSIS is optional for Windows desktop builds; it is required for an installer in CI or when `REQUIRE_NSIS=1`

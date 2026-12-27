@@ -19,7 +19,7 @@ function webIndexPlugin(): Plugin {
 
 /** Vite SPA against @quester-studio/api — or in-memory mock when mode=mock. */
 export default defineConfig(({ mode }) => {
-	const env = loadEnv(mode, resolve(__dirname), ["VITE_"]);
+	const env = loadEnv(mode, resolve(import.meta.dirname), ["VITE_"]);
 	const useMock =
 		mode === "mock" ||
 		env.VITE_QUESTER_CLIENT === "mock" ||
@@ -28,14 +28,14 @@ export default defineConfig(({ mode }) => {
 
 	return {
 		base: "/",
-		root: resolve(__dirname, "src/renderer"),
-		envDir: resolve(__dirname),
+		root: resolve(import.meta.dirname, "src/renderer"),
+		envDir: resolve(import.meta.dirname),
 		plugins: [webIndexPlugin(), ...react(), ...tailwindcss()] as PluginOption[],
 		resolve: {
 			alias: {
-				"@": resolve(__dirname, "src/renderer"),
+				"@": resolve(import.meta.dirname, "src/renderer"),
 				"electrobun/view": resolve(
-					__dirname,
+					import.meta.dirname,
 					"src/renderer/lib/electrobun-web-stub.ts",
 				),
 			},
@@ -60,14 +60,17 @@ export default defineConfig(({ mode }) => {
 			port: 5173,
 			strictPort: true,
 			fs: {
-				allow: [resolve(__dirname), resolve(__dirname, "../..")],
+				allow: [
+					resolve(import.meta.dirname),
+					resolve(import.meta.dirname, "../.."),
+				],
 			},
 		},
 		build: {
-			outDir: resolve(__dirname, "dist/renderer-web"),
+			outDir: resolve(import.meta.dirname, "dist/renderer-web"),
 			emptyOutDir: true,
 			rollupOptions: {
-				input: resolve(__dirname, "src/renderer/index.web.html"),
+				input: resolve(import.meta.dirname, "src/renderer/index.web.html"),
 			},
 		},
 	};
