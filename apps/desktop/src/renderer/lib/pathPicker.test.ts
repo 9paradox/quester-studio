@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
-	PATH_PICKER_MAX,
 	buildJmesPathPickerPaths,
 	buildTemplatePickerPaths,
+	PATH_PICKER_MAX,
 } from "./pathPicker.js";
 import type { TemplateCompletionContext } from "./templates.js";
 

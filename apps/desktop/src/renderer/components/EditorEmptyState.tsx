@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils.js";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils.js";
 
 /** Centered next-step empty / error pane for the editor area. */
 export function EditorEmptyState({

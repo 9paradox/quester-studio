@@ -1,3 +1,4 @@
+import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button.js";
 import {
 	Dialog,
@@ -14,7 +15,6 @@ import {
 	resolveNamePrompt,
 	subscribeNamePrompt,
 } from "@/lib/namePrompt.js";
-import { useEffect, useId, useState, useSyncExternalStore } from "react";
 
 export function NamePromptDialog() {
 	const request = useSyncExternalStore(

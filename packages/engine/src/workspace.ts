@@ -1,13 +1,13 @@
-import { readFile, readdir } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
 	type EnvironmentV1,
 	type FlowV1,
-	type WorkspaceV1,
 	secretsSchemaV1,
 	validateEnvironment,
 	validateFlow,
 	validateWorkspace,
+	type WorkspaceV1,
 } from "@quester-studio/schema";
 
 export type LoadedWorkspace = {

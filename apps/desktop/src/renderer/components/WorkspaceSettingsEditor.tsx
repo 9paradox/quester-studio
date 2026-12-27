@@ -1,7 +1,9 @@
+import type { WorkspaceV1 } from "@quester-studio/schema";
+import { useState } from "react";
 import {
+	applyHttpSettingsPatch,
 	HttpSettingsFields,
 	type HttpSettingsPatch,
-	applyHttpSettingsPatch,
 } from "@/components/HttpSettingsFields.js";
 import { Button } from "@/components/ui/button.js";
 import { Input } from "@/components/ui/input.js";
@@ -14,8 +16,6 @@ import {
 } from "@/components/ui/select.js";
 import { Textarea } from "@/components/ui/textarea.js";
 import type { WorkspaceSettingsEditorTab } from "@/lib/editorTabs.js";
-import type { WorkspaceV1 } from "@quester-studio/schema";
-import { useState } from "react";
 import {
 	SettingsField,
 	SettingsPageLayout,

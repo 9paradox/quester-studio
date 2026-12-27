@@ -1,3 +1,5 @@
+import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { useState } from "react";
 import {
 	type KeyValueRow,
 	recordToRows,
@@ -13,8 +15,6 @@ import {
 	TabsTrigger,
 } from "@/components/ui/tabs.js";
 import { parseRawHeaders, stringifyRawHeaders } from "@/lib/rawHeaders.js";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useState } from "react";
 
 type HeadersEditorProps = {
 	headers: Record<string, string>;
@@ -47,7 +47,6 @@ export function HeadersEditor({ headers, onChange }: HeadersEditorProps) {
 	};
 
 	return (
-		// biome-ignore lint/a11y/useSemanticElements: plan 19 — group label without fieldset layout change
 		<Tabs
 			role="group"
 			aria-label="Headers"

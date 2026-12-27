@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
-	NODE_OUTPUT_CONTRACTS,
 	contractPathsForType,
 	mergeContractAndLearned,
+	NODE_OUTPUT_CONTRACTS,
 } from "./nodeOutputContracts.js";
 
 describe("nodeOutputContracts", () => {

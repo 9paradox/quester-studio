@@ -1,7 +1,7 @@
 import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { type Plugin, type PluginOption, defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin, type PluginOption } from "vite";
 
 function webIndexPlugin(): Plugin {
 	return {

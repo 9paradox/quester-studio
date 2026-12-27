@@ -1,7 +1,17 @@
+import type {
+	BuiltinNodeType,
+	FlowV1,
+	FormV1,
+	HttpSettingsV1,
+	RequestV1,
+	WorkspaceV1,
+} from "@quester-studio/schema";
+import { SECRETS_VERSION } from "@quester-studio/schema";
+import type { Edge, Node } from "reactflow";
+import { toast } from "sonner";
+import { create } from "zustand";
 import { promptConfirm } from "@/lib/confirmPrompt.js";
 import {
-	type EditorTab,
-	type ResponseViewerSnapshot,
 	createAppSettingsEditorTab,
 	createEnvEditorTab,
 	createFlowEditorTab,
@@ -11,10 +21,12 @@ import {
 	createRunLogEditorTab,
 	createSecretsEditorTab,
 	createWorkspaceSettingsEditorTab,
+	type EditorTab,
 	editorTabLabel,
 	envTabId,
 	flowTabId,
 	formTabId,
+	type ResponseViewerSnapshot,
 	requestTabId,
 	runLogTabId,
 	secretsTabId,
@@ -36,8 +48,8 @@ import type { ActivityView } from "@/lib/nodeCatalog.js";
 import { flowHasInvalidNodeData } from "@/lib/nodeFieldErrors.js";
 import { indexCollectionResponse, indexNodeOutputs } from "@/lib/pathIndex.js";
 import {
-	type PathShapeIndex,
 	emptyPathShapeIndex,
+	type PathShapeIndex,
 	parsePathShapes,
 	scheduleIdle,
 	serializePathShapes,
@@ -55,18 +67,6 @@ import {
 	rememberWorkspacePath,
 } from "@/lib/workspacePreference.js";
 import type {
-	BuiltinNodeType,
-	FlowV1,
-	FormV1,
-	HttpSettingsV1,
-	RequestV1,
-	WorkspaceV1,
-} from "@quester-studio/schema";
-import { SECRETS_VERSION } from "@quester-studio/schema";
-import type { Edge, Node } from "reactflow";
-import { toast } from "sonner";
-import { create } from "zustand";
-import type {
 	ExecuteFlowRpcResult,
 	ExecuteRequestRpcResult,
 	FlowMeta,
@@ -83,10 +83,10 @@ import {
 	rowsToStringRecord,
 } from "../components/KeyValueEditor.js";
 import {
-	type NodeTiming,
 	applyNodeStatusEvent,
 	applyNodeTimingEvent,
 	initNodeStatuses,
+	type NodeTiming,
 	reconcileNodeStatuses,
 } from "../lib/nodeRunStatus.js";
 import { clamp } from "../lib/utils.js";
@@ -1279,7 +1279,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		get().updateActiveFlow((flow) => {
 			const next = addNodeToFlow(flow, "subflow", position);
 			const last = next.nodes[next.nodes.length - 1];
-			if (!last || last.type !== "subflow") return next;
+			if (last?.type !== "subflow") return next;
 			createdId = last.id;
 			const withData: typeof next = {
 				...next,
@@ -1323,7 +1323,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		get().updateActiveFlow((flow) => {
 			const next = addNodeToFlow(flow, "form", position);
 			const last = next.nodes[next.nodes.length - 1];
-			if (!last || last.type !== "form") return next;
+			if (last?.type !== "form") return next;
 			createdId = last.id;
 			const withData: typeof next = {
 				...next,
@@ -2384,7 +2384,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 			saveActiveTab,
 		} = get();
 		const tab = openTabs.find((t) => t.id === activeTabId);
-		if (!tab || tab.kind !== "request" || !workspacePath) return;
+		if (tab?.kind !== "request" || !workspacePath) return;
 
 		const requestPath = tab.requestPath;
 		if (get().requestByPath[requestPath]?.isSending) return;

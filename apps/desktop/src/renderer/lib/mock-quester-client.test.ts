@@ -1,8 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
-	MOCK_WORKSPACE,
 	createMockQuesterClient,
 	isMockClientEnabled,
+	MOCK_WORKSPACE,
 } from "./mock-quester-client.js";
 
 describe("createMockQuesterClient", () => {

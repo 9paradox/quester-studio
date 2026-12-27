@@ -1,3 +1,6 @@
+import type { BuiltinNodeType } from "@quester-studio/schema";
+import { IconHelp } from "@tabler/icons-react";
+import { useState } from "react";
 import { JsonViewer } from "@/components/JsonViewer.js";
 import { SectionHeading } from "@/components/Typography.js";
 import { Button } from "@/components/ui/button.js";
@@ -11,9 +14,6 @@ import {
 } from "@/components/ui/dialog.js";
 import { Separator } from "@/components/ui/separator.js";
 import { getNodePresentation } from "@/lib/nodeCatalog.js";
-import type { BuiltinNodeType } from "@quester-studio/schema";
-import { IconHelp } from "@tabler/icons-react";
-import { useState } from "react";
 
 type NodeHelpDialogProps = {
 	type: BuiltinNodeType;

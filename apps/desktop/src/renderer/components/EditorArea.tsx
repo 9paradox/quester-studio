@@ -1,3 +1,5 @@
+import type { FlowV1 } from "@quester-studio/schema";
+import { useShallow } from "zustand/react/shallow";
 import { Button } from "@/components/ui/button.js";
 import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
 import type { EditorTab } from "@/lib/editorTabs.js";
@@ -8,8 +10,6 @@ import {
 	selectActiveTab,
 	selectCanRun,
 } from "@/stores/selectors.js";
-import type { FlowV1 } from "@quester-studio/schema";
-import { useShallow } from "zustand/react/shallow";
 import { AppPreferencesEditor } from "./AppPreferencesEditor.js";
 import { CanvasControls } from "./CanvasControls.js";
 import { EditorEmptyState } from "./EditorEmptyState.js";

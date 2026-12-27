@@ -1,4 +1,17 @@
 import {
+	type BuiltinNodeType,
+	builtinNodeTypes,
+	DELAY_MS_CEILING,
+	type FlowNodeV1,
+	FOREACH_MAX_CONCURRENCY,
+	FOREACH_MAX_ITEMS_CEILING,
+	NOTE_FONT_SIZE_DEFAULT,
+	NOTE_FONT_SIZE_MAX,
+	NOTE_FONT_SIZE_MIN,
+} from "@quester-studio/schema";
+import type { ReactNode } from "react";
+import { useShallow } from "zustand/react/shallow";
+import {
 	AssertChecksEditor,
 	normalizeAssertChecks,
 } from "@/components/AssertChecksEditor.js";
@@ -25,9 +38,9 @@ import {
 import { Separator } from "@/components/ui/separator.js";
 import { Textarea } from "@/components/ui/textarea.js";
 import {
+	bodyTypeOption,
 	HTTP_BODY_TYPE_OPTIONS,
 	type HttpBodyType,
-	bodyTypeOption,
 	headersForBodyType,
 	inferBodyType,
 } from "@/lib/httpBodyType.js";
@@ -37,19 +50,6 @@ import { loopKeysForNode } from "@/lib/templates.js";
 import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectActiveFlowTab } from "@/stores/selectors.js";
-import {
-	type BuiltinNodeType,
-	DELAY_MS_CEILING,
-	FOREACH_MAX_CONCURRENCY,
-	FOREACH_MAX_ITEMS_CEILING,
-	type FlowNodeV1,
-	NOTE_FONT_SIZE_DEFAULT,
-	NOTE_FONT_SIZE_MAX,
-	NOTE_FONT_SIZE_MIN,
-	builtinNodeTypes,
-} from "@quester-studio/schema";
-import type { ReactNode } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 type NodeInspectorProps = {
 	node: FlowNodeV1;

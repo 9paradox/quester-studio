@@ -1,3 +1,5 @@
+import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import { JmesPathField } from "@/components/JmesPathField.js";
 import {
 	type KeyValueRow,
@@ -6,8 +8,6 @@ import {
 } from "@/components/KeyValueEditor.js";
 import { Button } from "@/components/ui/button.js";
 import { Input } from "@/components/ui/input.js";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
 
 type JmesPathMapEditorProps = {
 	value: Record<string, unknown> | undefined;

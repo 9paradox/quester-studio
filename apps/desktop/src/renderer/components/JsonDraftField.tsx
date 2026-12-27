@@ -1,11 +1,11 @@
+import { useEffect, useState } from "react";
 import { CodeEditor, type CodeEditorVariant } from "@/components/CodeEditor.js";
 import {
-	type JsonDraftState,
 	createJsonDraft,
+	type JsonDraftState,
 	jsonDraftDidCommit,
 	updateJsonDraft,
 } from "@/lib/jsonDraft.js";
-import { useEffect, useState } from "react";
 
 type JsonDraftFieldProps = {
 	value: unknown;

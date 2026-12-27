@@ -1,4 +1,10 @@
 import { beforeAll, describe, expect, mock, test } from "bun:test";
+import type {
+	EnvironmentV1,
+	FlowV1,
+	RequestV1,
+	SecretsV1,
+} from "@quester-studio/schema";
 import {
 	getConfirmPromptRequest,
 	resolveConfirmPrompt,
@@ -12,12 +18,6 @@ import {
 	requestTabId,
 } from "@/lib/editorTabs.js";
 import { getQuesterClient } from "@/lib/quester-client.js";
-import type {
-	EnvironmentV1,
-	FlowV1,
-	RequestV1,
-	SecretsV1,
-} from "@quester-studio/schema";
 import type { useQuesterStore as UseQuesterStore } from "./quester-store.js";
 import { emptyFlowRunState, emptyRequestSendState } from "./quester-store.js";
 import {
@@ -975,7 +975,7 @@ describe("useQuesterStore", () => {
 		// Manually apply the scoped finally logic for the stale id
 		useQuesterStore.setState((s) => {
 			const slot = s.runByFlowId["demo-flow"];
-			if (!slot || slot.activeRunId !== "stale-run") return s;
+			if (slot?.activeRunId !== "stale-run") return s;
 			return {
 				runByFlowId: {
 					...s.runByFlowId,

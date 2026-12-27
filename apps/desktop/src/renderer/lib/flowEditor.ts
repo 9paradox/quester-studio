@@ -903,12 +903,7 @@ export function duplicateNodeInFlow(
 }
 
 export type AlignNodesMode =
-	| "left"
-	| "right"
-	| "top"
-	| "bottom"
-	| "centerX"
-	| "centerY";
+	"left" | "right" | "top" | "bottom" | "centerX" | "centerY";
 
 function nodeX(node: FlowV1["nodes"][number]): number {
 	return node.position?.x ?? 0;

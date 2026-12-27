@@ -11,9 +11,9 @@ import {
 	pathsForSource,
 } from "@/lib/pathShapes.js";
 import {
-	type TemplateCompletionContext,
 	inputKeysFromJson,
 	loopKeysForNode,
+	type TemplateCompletionContext,
 	varKeysFromNodes,
 	varValuesFromNodes,
 } from "@/lib/templates.js";

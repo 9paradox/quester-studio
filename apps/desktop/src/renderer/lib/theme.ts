@@ -1,6 +1,6 @@
 import {
-	type ThemePreference,
 	isThemePreference,
+	type ThemePreference,
 } from "../../shared/appPreferences.js";
 
 export type { ThemePreference };

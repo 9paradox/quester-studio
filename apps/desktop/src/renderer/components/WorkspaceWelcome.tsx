@@ -1,8 +1,3 @@
-import { Button } from "@/components/ui/button.js";
-import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
-import { focusRing } from "@/lib/focusRing.js";
-import { cn } from "@/lib/utils.js";
-import { useQuesterStore } from "@/stores/quester-store.js";
 import {
 	IconFolderOpen,
 	IconFolderPlus,
@@ -10,6 +5,11 @@ import {
 	IconSearch,
 	IconSettings,
 } from "@tabler/icons-react";
+import { Button } from "@/components/ui/button.js";
+import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
+import { focusRing } from "@/lib/focusRing.js";
+import { cn } from "@/lib/utils.js";
+import { useQuesterStore } from "@/stores/quester-store.js";
 import logoUrl from "../../../assets/quester-logo-128.png";
 
 export function WorkspaceWelcome() {

@@ -1,3 +1,5 @@
+import { NodeResizer } from "@reactflow/node-resizer";
+import type { NodeProps } from "reactflow";
 import {
 	formatAssertCheckSummary,
 	normalizeAssertChecks,
@@ -7,13 +9,11 @@ import {
 	selectActiveFlowRun,
 	selectNodeRunStatus,
 } from "@/stores/selectors.js";
-import { NodeResizer } from "@reactflow/node-resizer";
-import type { NodeProps } from "reactflow";
 import "@reactflow/node-resizer/dist/style.css";
-import { getNodePresentation } from "@/lib/nodeCatalog.js";
-import { cn } from "@/lib/utils.js";
 import { NOTE_FONT_SIZE_DEFAULT } from "@quester-studio/schema";
 import { Handle, Position, useEdges } from "reactflow";
+import { getNodePresentation } from "@/lib/nodeCatalog.js";
+import { cn } from "@/lib/utils.js";
 import {
 	BaseFlowNode,
 	type FlowNodeData,

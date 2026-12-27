@@ -1,3 +1,13 @@
+import { html } from "@codemirror/lang-html";
+import { json, jsonParseLinter } from "@codemirror/lang-json";
+import { xml } from "@codemirror/lang-xml";
+import { linter } from "@codemirror/lint";
+import { EditorView } from "@codemirror/view";
+import CodeMirror, {
+	type BasicSetupOptions,
+	type Extension,
+} from "@uiw/react-codemirror";
+import { useEffect, useMemo, useRef } from "react";
 import {
 	jmesPathCompletion,
 	jmesPathLinter,
@@ -17,16 +27,6 @@ import {
 import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectTemplateContext } from "@/stores/selectors.js";
-import { html } from "@codemirror/lang-html";
-import { json, jsonParseLinter } from "@codemirror/lang-json";
-import { xml } from "@codemirror/lang-xml";
-import { linter } from "@codemirror/lint";
-import { EditorView } from "@codemirror/view";
-import CodeMirror, {
-	type BasicSetupOptions,
-	type Extension,
-} from "@uiw/react-codemirror";
-import { useEffect, useMemo, useRef } from "react";
 
 export type CodeEditorLanguage = "json" | "xml" | "html" | "text";
 

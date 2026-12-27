@@ -1,15 +1,19 @@
 import { afterEach, beforeEach, describe, expect, mock, test } from "bun:test";
-import { rememberWorkspacePath } from "@/lib/workspacePreference.js";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SMOKE_WORKSPACE, mockDesktopRpc } from "../../test/mockElectrobun.js";
+import { rememberWorkspacePath } from "@/lib/workspacePreference.js";
+import { mockDesktopRpc, SMOKE_WORKSPACE } from "../../test/mockElectrobun.js";
+
+function FlowCanvasStub() {
+	return <div data-testid="flow-canvas-stub">Flow canvas</div>;
+}
 
 mockDesktopRpc();
 
 mock.module(
 	new URL("./FlowCanvas.tsx", import.meta.url).href.replace(/\\/g, "/"),
 	() => ({
-		FlowCanvas: () => <div data-testid="flow-canvas-stub">Flow canvas</div>,
+		FlowCanvas: FlowCanvasStub,
 	}),
 );
 

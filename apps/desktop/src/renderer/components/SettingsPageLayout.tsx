@@ -1,7 +1,7 @@
+import type { ReactNode } from "react";
 import { Label } from "@/components/ui/label.js";
 import { focusRing } from "@/lib/focusRing.js";
 import { cn } from "@/lib/utils.js";
-import type { ReactNode } from "react";
 
 export type SettingsCategory = {
 	id: string;

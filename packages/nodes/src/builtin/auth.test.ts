@@ -3,11 +3,11 @@ import type { NodeExecutionContext } from "../types.js";
 import { apiKeyPlugin } from "./apiKey.js";
 import { basicAuthPlugin } from "./basicAuth.js";
 import { bearerPlugin } from "./bearer.js";
+import { httpPlugin } from "./http.js";
 import {
 	HTTP_AUTH_HEADERS_VAR,
 	HTTP_AUTH_QUERY_VAR,
 } from "./http-auth-vars.js";
-import { httpPlugin } from "./http.js";
 
 function ctx(
 	overrides: Partial<NodeExecutionContext> = {},

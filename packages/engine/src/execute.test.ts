@@ -2,9 +2,9 @@ import { describe, expect, mock, test } from "bun:test";
 import type { FlowV1 } from "@quester-studio/schema";
 import { EngineEventEmitter } from "./events.js";
 import {
+	executeFlow,
 	FlowCancelledError,
 	FlowExecutionError,
-	executeFlow,
 } from "./execute.js";
 
 const httpFlow: FlowV1 = {
@@ -102,7 +102,7 @@ describe("executeFlow", () => {
 			],
 		};
 		const fetchMock = mock(async (_url: string, init?: RequestInit) => {
-			expect((init?.headers as Record<string, string>).Authorization).toBe(
+			expect(new Headers(init?.headers).get("Authorization")).toBe(
 				"Bearer abc",
 			);
 			return new Response("{}", { status: 200 });

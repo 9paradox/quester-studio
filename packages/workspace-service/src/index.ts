@@ -2,16 +2,9 @@ export {
 	formatErrorForConsole,
 	isTlsCertificateError,
 	serializeError,
-	tlsCertificateHint,
 	TLS_INSECURE_HINT,
+	tlsCertificateHint,
 } from "./errors.js";
-export {
-	getAppTlsVerify,
-	isInsecureTlsEnabled,
-	isTlsVerifyActive,
-	resetAppTlsVerifyForTests,
-	setAppTlsVerify,
-} from "./tlsRuntime.js";
 export {
 	deleteRunPath,
 	listRunTree,
@@ -20,17 +13,19 @@ export {
 	resolveRunsRoot,
 } from "./run-logs.js";
 export {
+	cancelFlowRun,
 	createCollection,
 	createEnvironment,
 	createFlow,
+	createForm,
 	createRequest,
 	createSecretsFile,
 	defaultWorkspaceRoot,
 	deleteFlow,
+	deleteForm,
 	deleteRequest,
+	type ExecuteFlowRpcOptions,
 	ensureUserSampleWorkspace,
-	cancelFlowRun,
-	resetRunAbortControllersForTests,
 	executeFlowRpc,
 	executeRequestRpc,
 	getDefaultWorkspace,
@@ -54,6 +49,7 @@ export {
 	readPathShapes,
 	renameFlow,
 	renameForm,
+	resetRunAbortControllersForTests,
 	resolveConfiguredWorkspaceRoot,
 	resolveSampleWorkspaceSource,
 	resolveUserSampleWorkspaceRoot,
@@ -66,7 +62,11 @@ export {
 	scaffoldWorkspaceRpc,
 	submitFormRun,
 	writePathShapes,
-	createForm,
-	deleteForm,
-	type ExecuteFlowRpcOptions,
 } from "./service.js";
+export {
+	getAppTlsVerify,
+	isInsecureTlsEnabled,
+	isTlsVerifyActive,
+	resetAppTlsVerifyForTests,
+	setAppTlsVerify,
+} from "./tlsRuntime.js";

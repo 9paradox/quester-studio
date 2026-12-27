@@ -1,7 +1,3 @@
-import { KeyValueGridHead } from "@/components/Typography.js";
-import { Button } from "@/components/ui/button.js";
-import { Input } from "@/components/ui/input.js";
-import { ScrollArea } from "@/components/ui/scroll-area.js";
 import {
 	IconDeviceFloppy,
 	IconEye,
@@ -10,6 +6,10 @@ import {
 	IconTrash,
 } from "@tabler/icons-react";
 import { type ReactNode, useCallback, useEffect, useState } from "react";
+import { KeyValueGridHead } from "@/components/Typography.js";
+import { Button } from "@/components/ui/button.js";
+import { Input } from "@/components/ui/input.js";
+import { ScrollArea } from "@/components/ui/scroll-area.js";
 
 export type KeyValueRow = { id: string; key: string; value: string };
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
 	Command,
 	CommandDialog,
@@ -18,7 +19,6 @@ import {
 	setCommandPaletteOpen,
 	subscribeCommandPalette,
 } from "@/lib/commands.js";
-import { useEffect, useState } from "react";
 
 const GROUP_ORDER: AppCommandGroup[] = [
 	"File",

@@ -1,3 +1,4 @@
+import { IconLoader2, IconPlayerStop, IconSearch } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button.js";
 import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
@@ -9,7 +10,6 @@ import {
 	selectSendingRequestCount,
 	selectStatusLabel,
 } from "@/stores/selectors.js";
-import { IconLoader2, IconPlayerStop, IconSearch } from "@tabler/icons-react";
 
 function formatActivityLabel(
 	runningFlows: number,

@@ -321,7 +321,7 @@ describe("builtin node plugins", () => {
 		const { CookieJar } = await import("../cookie-jar.js");
 		const jar = new CookieJar();
 		let calls = 0;
-		const fetchMock = (async (url: RequestInfo | URL, init?: RequestInit) => {
+		const fetchMock = (async (_url: RequestInfo | URL, init?: RequestInit) => {
 			calls += 1;
 			if (calls === 1) {
 				return new Response("{}", {

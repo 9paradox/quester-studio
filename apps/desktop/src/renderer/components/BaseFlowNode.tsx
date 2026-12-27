@@ -1,12 +1,3 @@
-import { Badge } from "@/components/ui/badge.js";
-import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip.js";
-import { useSyncNodeMeasuredSize } from "@/hooks/use-sync-node-measured-size.js";
-import { getNodePresentation } from "@/lib/nodeCatalog.js";
-import { cn } from "@/lib/utils.js";
 import type { BuiltinNodeType } from "@quester-studio/schema";
 import {
 	IconCircleCheck,
@@ -18,6 +9,15 @@ import {
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { Handle, Position, useUpdateNodeInternals } from "reactflow";
+import { Badge } from "@/components/ui/badge.js";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip.js";
+import { useSyncNodeMeasuredSize } from "@/hooks/use-sync-node-measured-size.js";
+import { getNodePresentation } from "@/lib/nodeCatalog.js";
+import { cn } from "@/lib/utils.js";
 import type { NodeRunStatus } from "../../shared/rpc.js";
 
 export type FlowNodeData = {

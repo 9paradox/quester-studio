@@ -148,7 +148,7 @@ function cookiePathFromUrl(url: URL): string {
 
 /** RFC 6265 default-path algorithm (simplified). */
 function defaultCookiePath(pathname: string): string {
-	if (!pathname || !pathname.startsWith("/") || pathname === "/") return "/";
+	if (!pathname?.startsWith("/") || pathname === "/") return "/";
 	const idx = pathname.lastIndexOf("/");
 	if (idx <= 0) return "/";
 	return pathname.slice(0, idx) || "/";

@@ -1,10 +1,10 @@
+import { useShallow } from "zustand/react/shallow";
 import { PathPickerField } from "@/components/PathPickerDialog.js";
 import { TemplateField } from "@/components/TemplateField.js";
 import { FieldHint } from "@/components/Typography.js";
 import { buildJmesPathPickerPaths } from "@/lib/pathPicker.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectTemplateContext } from "@/stores/selectors.js";
-import { useShallow } from "zustand/react/shallow";
 
 type JmesPathFieldProps = {
 	id?: string;

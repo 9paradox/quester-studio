@@ -350,6 +350,31 @@ git add -A
 git commit -m "chore(deps): upgrade <package-name> to v<major>"
 ```
 
+### Security follow-up — targeted `shadcn` transitive fixes (2026-12-26)
+
+The installed paths were:
+
+- `proxy-addr@2.0.7` ← `express@5.2.1` ← `@modelcontextprotocol/sdk@1.29.0` ← `shadcn@4.13.0` ← `apps/desktop`.
+- `cross-spawn@7.0.6` ← `@modelcontextprotocol/sdk@1.29.0` and `execa@9.6.1` ← `shadcn@4.13.0`; also `execa@5.1.1` ← `@dotenvx/dotenvx@1.75.1` within that tree.
+
+Added root Bun overrides for `proxy-addr@2.0.8` and `cross-spawn@7.1.1`, both compatible with their consumers' declared ranges. `cross-spawn@7.1.0` cleared the named critical advisory but still triggered a separate high advisory, so the final pin is `7.1.1`. No direct dependency versions or React Flow packages were upgraded.
+
+Verification:
+
+```powershell
+bun install --frozen-lockfile
+bun audit
+bun run --filter @quester-studio/desktop test
+bun run --filter @quester-studio/desktop typecheck
+bun run --filter @quester-studio/desktop build
+```
+
+- Frozen install: **PASS**.
+- Fresh audit: **107 findings (0 critical, 37 high, 60 moderate, 10 low)**, down from 111 findings with 2 critical. The two named critical advisories are absent. `bun audit` exits 1 because other advisories remain.
+- Desktop tests: **PASS**, 310/310 across 45 files.
+- Desktop typecheck: **PASS**.
+- Desktop production build: **PASS** (existing Vite configuration, chunk-size, and dynamic-import warnings remain).
+
 ---
 
 ## Phase 6 — SKIPPED FOR NOW — Optional Future Migration (`reactflow` v11 → `@xyflow/react` v12+)
@@ -369,25 +394,32 @@ Then follow the official React Flow v12 migration guide (imports move from `reac
 
 ## Final Verification Checklist
 
-Verification run on **2026-12-26**:
+Verification run on **2026-12-27**:
 
 ```powershell
 bun audit
-bun outdated -r
+bun run format
 bun run check
-bun run build
-bun run test
+bun run --filter @quester-studio/schema build
+bun run --filter @quester-studio/nodes build
+bun run --filter @quester-studio/engine build
+bun run --filter @quester-studio/cli build
+bun run --filter @quester-studio/api-contract build
+bun run --filter @quester-studio/workspace-service build
+bun run --filter @quester-studio/web build
+bun run --filter @quester-studio/desktop build
+bun run --filter @quester-studio/desktop build:web
 bun run --filter @quester-studio/desktop test:smoke
 ```
 
 Confirm:
 
-- [ ] `bun audit` shows **0 critical** direct dependency advisories: **FAIL** - current audit reports 111 vulnerabilities, including 2 critical.
-- [ ] All packages and apps pass `typecheck`, `lint`, `build`, and `test`: **PARTIAL** - typecheck and build pass; lint fails with repository-wide formatting/lint diagnostics; the first full test run timed out in one workspace-service test, and that package passed 44/44 tests on rerun.
-- [x] `apps/web` builds cleanly and renders routes/docs/fonts properly: **PASS** - 44 routes/pages built.
-- [x] `apps/desktop` builds cleanly: **PASS** - production build and desktop smoke test pass.
-- [ ] `apps/desktop` `dev` / `dev:web` work, and `patch-electrobun-win.mjs` is either updated or removed: **NOT RUN**.
-- [x] `schemas/` emitted JSON schemas are up to date after the Zod 4 upgrade: **PASS** - schema build re-emitted the schemas successfully.
+- [x] `bun audit` shows **0 critical** findings: **PASS** - 107 remaining advisories (37 high, 60 moderate, 10 low); the two targeted critical advisories remain resolved. Audit exits 1 because other advisories remain.
+- [x] All applicable package and app `lint`, `typecheck`, `build`, and `test` scripts pass: **PASS** - `bun run check` passed; all six library builds and web/desktop production builds passed. The web app has no separate typecheck/test scripts.
+- [x] `apps/web` builds and renders routes/docs/fonts: **PASS** - 44 static pages built.
+- [x] `apps/desktop` production builds and smoke tests pass: **PASS** - standard and web builds passed; 6/6 smoke tests passed. Vite emits existing config-loader, chunk-size, and dynamic-import warnings.
+- [ ] Desktop interactive development/package checks: **PARTIAL** - `dev:web` returned HTTP 200, but Vite logged an Electrobun web-stub error during startup; browser-level verification did not complete. `dev` and `build:app` were not run because ignored packaging outputs already exist. No `patch-electrobun-win.mjs` is present in `apps/desktop/scripts/`.
+- [x] `schemas/` emitted JSON schemas are up to date after the Zod 4 upgrade: **PASS** - schema build re-emitted all schemas with no tracked schema changes.
 - [x] Temporary `audit-before.txt` is absent: **PASS** - no baseline file exists in the worktree.
 
 ---

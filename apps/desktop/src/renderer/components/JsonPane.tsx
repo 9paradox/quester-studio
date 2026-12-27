@@ -1,3 +1,5 @@
+import { IconCopy } from "@tabler/icons-react";
+import { useMemo, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor.js";
 import { JsonViewer, stringifyJson } from "@/components/JsonViewer.js";
 import { Button } from "@/components/ui/button.js";
@@ -8,8 +10,6 @@ import {
 	TabsTrigger,
 } from "@/components/ui/tabs.js";
 import { cn } from "@/lib/utils.js";
-import { IconCopy } from "@tabler/icons-react";
-import { useMemo, useState } from "react";
 
 type JsonPaneProps = {
 	value: unknown;

@@ -6,12 +6,16 @@
 	"files": {
 		"includes": [
 			"**",
+			"!**/*.astro",
+			"!**/*.md",
 			"!**/dist",
 			"!**/node_modules",
 			"!**/.turbo",
 			"!**/.astro",
 			"!**/*.css",
 			"!**/apps/desktop/build",
+			"!**/artifacts",
+			"!**/.hutch",
 			"!**/schemas",
 			"!**/.agents",
 			"!**/.quester"

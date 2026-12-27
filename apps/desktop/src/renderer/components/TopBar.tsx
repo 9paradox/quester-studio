@@ -1,28 +1,4 @@
 import {
-	ContextMenu,
-	ContextMenuContent,
-	ContextMenuItem,
-	ContextMenuSeparator,
-	ContextMenuShortcut,
-	ContextMenuTrigger,
-} from "@/components/ui/context-menu.js";
-import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuSeparator,
-	DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu.js";
-import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
-import {
-	type EditorTab,
-	editorTabIcon,
-	editorTabLabel,
-} from "@/lib/editorTabs.js";
-import { focusRing } from "@/lib/focusRing.js";
-import { cn } from "@/lib/utils.js";
-import { useQuesterStore } from "@/stores/quester-store.js";
-import {
 	IconChevronDown,
 	IconFile,
 	IconFolderOpen,
@@ -37,6 +13,30 @@ import {
 	IconX,
 } from "@tabler/icons-react";
 import { useLayoutEffect, useRef, useState } from "react";
+import {
+	ContextMenu,
+	ContextMenuContent,
+	ContextMenuItem,
+	ContextMenuSeparator,
+	ContextMenuShortcut,
+	ContextMenuTrigger,
+} from "@/components/ui/context-menu.js";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu.js";
+import { setCommandPaletteOpen } from "@/lib/commands.js";
+import {
+	type EditorTab,
+	editorTabIcon,
+	editorTabLabel,
+} from "@/lib/editorTabs.js";
+import { focusRing } from "@/lib/focusRing.js";
+import { cn } from "@/lib/utils.js";
+import { useQuesterStore } from "@/stores/quester-store.js";
 
 function TabIcon({ tab }: { tab: EditorTab }) {
 	const kind = editorTabIcon(tab);

@@ -1,9 +1,10 @@
+import { IconExternalLink } from "@tabler/icons-react";
 import { JsonPane } from "@/components/JsonPane.js";
 import {
 	ErrorAlert,
+	formatByteSize,
 	HeadersTable,
 	MetaChip,
-	formatByteSize,
 	statusVariant,
 } from "@/components/response/shared.js";
 import type {
@@ -20,7 +21,6 @@ import {
 	TabsTrigger,
 } from "@/components/ui/tabs.js";
 import { formatResponseRawText } from "@/lib/formatResponseRaw.js";
-import { IconExternalLink } from "@tabler/icons-react";
 
 export function HttpRequestPanel({
 	request,

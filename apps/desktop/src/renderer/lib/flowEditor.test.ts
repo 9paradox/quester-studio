@@ -1,13 +1,13 @@
 import { describe, expect, test } from "bun:test";
 import type { FlowV1 } from "@quester-studio/schema";
 import {
-	EDGE_INTERACTION_WIDTH,
 	addNodeToFlow,
 	alignNodes,
 	deleteEdgesFromFlow,
 	deleteNodesFromFlow,
 	distributeNodes,
 	duplicateNodeInFlow,
+	EDGE_INTERACTION_WIDTH,
 	ensureFrameBodyWiring,
 	findFrameAtPoint,
 	flowToReactFlow,
@@ -773,9 +773,10 @@ describe("duplicateNodeInFlow", () => {
 		if (!result) return;
 		expect(result.flow.nodes).toHaveLength(3);
 		const copy = result.flow.nodes.find((n) => n.id === result.newNodeId);
-		expect(copy?.type).toBe("http");
-		expect(copy?.position).toEqual({ x: 140, y: 120 });
-		expect((copy?.data as { label?: string }).label).toBe("Login (copy)");
+		if (!copy) throw new Error("Duplicate node was not added");
+		expect(copy.type).toBe("http");
+		expect(copy.position).toEqual({ x: 140, y: 120 });
+		expect((copy.data as { label?: string }).label).toBe("Login (copy)");
 		expect(result.flow.edges).toHaveLength(1);
 	});
 
