@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "label": {
@@ -13,18 +14,16 @@
       "minLength": 1
     },
     "in": {
+      "default": "header",
       "type": "string",
       "enum": [
         "header",
         "query"
-      ],
-      "default": "header"
+      ]
     }
   },
   "required": [
     "name",
     "value"
-  ],
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  ]
 }

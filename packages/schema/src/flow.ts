@@ -103,7 +103,7 @@ export function isFrameContainerType(type: string): boolean {
 export const flowNodeSchemaV1 = z.object({
 	id: z.string().min(1),
 	type: z.string().min(1),
-	data: z.record(z.unknown()).default({}),
+	data: z.record(z.string(), z.unknown()).default({}),
 	position: z.object({ x: z.number(), y: z.number() }).optional(),
 	/** Canvas layout size (UI only; optional for resizable nodes like `json`). */
 	width: z.number().positive().optional(),
@@ -139,7 +139,7 @@ export type FlowV1 = z.infer<typeof flowSchemaV1>;
 export function validateNodeData(
 	type: string,
 	data: unknown,
-): z.SafeParseReturnType<unknown, unknown> {
+): z.ZodSafeParseResult<unknown> {
 	const schema = nodeDataSchemaForType(type);
 	if (!schema) {
 		return { success: true, data };

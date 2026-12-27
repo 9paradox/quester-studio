@@ -1,6 +1,6 @@
-import { cn } from "@/lib/utils.js";
 import { IconGripVertical } from "@tabler/icons-react";
 import { useCallback, useRef, useState } from "react";
+import { cn } from "@/lib/utils.js";
 
 type ResizeGutterProps = {
 	orientation: "horizontal" | "vertical";

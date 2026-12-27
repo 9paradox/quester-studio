@@ -1,3 +1,4 @@
+import { IconAdjustmentsHorizontal, IconBraces } from "@tabler/icons-react";
 import {
 	Tooltip,
 	TooltipContent,
@@ -6,7 +7,6 @@ import {
 import { railButtonClass } from "@/lib/railButton.js";
 import { type RightPanelTab, useQuesterStore } from "@/stores/quester-store.js";
 import { selectRightPanelVisible } from "@/stores/selectors.js";
-import { IconAdjustmentsHorizontal, IconBraces } from "@tabler/icons-react";
 
 const items: Array<{
 	tab: RightPanelTab;

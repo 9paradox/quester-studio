@@ -1,3 +1,5 @@
+import { IconDeviceFloppy } from "@tabler/icons-react";
+import { useMemo } from "react";
 import { NodeInspector } from "@/components/NodeInspector.js";
 import { ResponseViewScroll } from "@/components/ResponseView.js";
 import { Button } from "@/components/ui/button.js";
@@ -9,8 +11,6 @@ import {
 	selectActiveFlowTab,
 	selectRightPanelVisible,
 } from "@/stores/selectors.js";
-import { IconDeviceFloppy } from "@tabler/icons-react";
-import { useMemo } from "react";
 
 export type { RightPanelTab } from "@/stores/quester-store.js";
 

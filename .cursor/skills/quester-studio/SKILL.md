@@ -29,7 +29,7 @@ Docs content lives under `apps/web/src/content/docs/` (not a separate Starlight 
 
 ## Requirements
 
-- **Bun 1.3.14** (`packageManager` in root `package.json`)
+- **Bun 1.5.0** (`packageManager` in root `package.json`)
 - **Biome** for lint/format
 - **Turborepo** for dev task graph; root `build`/`test` use `bun run --filter` because Turbo 2.10 does not enumerate Bun workspaces here
 

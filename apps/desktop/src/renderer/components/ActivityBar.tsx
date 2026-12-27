@@ -1,13 +1,4 @@
 import {
-	Tooltip,
-	TooltipContent,
-	TooltipTrigger,
-} from "@/components/ui/tooltip.js";
-import { formatKeyBinding } from "@/lib/commands.js";
-import type { ActivityView } from "@/lib/nodeCatalog.js";
-import { railButtonClass } from "@/lib/railButton.js";
-import { useQuesterStore } from "@/stores/quester-store.js";
-import {
 	IconBox,
 	IconFiles,
 	IconFolder,
@@ -17,6 +8,15 @@ import {
 	IconSettings,
 	IconStack2,
 } from "@tabler/icons-react";
+import {
+	Tooltip,
+	TooltipContent,
+	TooltipTrigger,
+} from "@/components/ui/tooltip.js";
+import { formatKeyBinding } from "@/lib/commands.js";
+import type { ActivityView } from "@/lib/nodeCatalog.js";
+import { railButtonClass } from "@/lib/railButton.js";
+import { useQuesterStore } from "@/stores/quester-store.js";
 
 const topItems: Array<{
 	view: ActivityView;

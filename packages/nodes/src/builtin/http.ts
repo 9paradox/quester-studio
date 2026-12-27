@@ -2,10 +2,10 @@ import { httpNodeDataSchema, isCookieJarEnabled } from "@quester-studio/schema";
 import type { CookieJar } from "../cookie-jar.js";
 import type { FlowNodePlugin } from "../types.js";
 import {
-	HTTP_AUTH_HEADERS_VAR,
-	HTTP_AUTH_QUERY_VAR,
 	applyAuthQuery,
 	asStringRecord,
+	HTTP_AUTH_HEADERS_VAR,
+	HTTP_AUTH_QUERY_VAR,
 	setHeaderCaseInsensitive,
 } from "./http-auth-vars.js";
 import { assertHttpUrl } from "./validate-http-url.js";

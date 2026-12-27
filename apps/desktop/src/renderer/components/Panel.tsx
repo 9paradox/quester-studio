@@ -1,3 +1,12 @@
+// biome-ignore-all lint/suspicious/noArrayIndexKey: Execution log entries have no IDs and may have identical timestamps and messages.
+import {
+	IconChevronDown,
+	IconChevronUp,
+	IconCopy,
+	IconGripHorizontal,
+	IconTrash,
+} from "@tabler/icons-react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { JsonViewer, stringifyJson } from "@/components/JsonViewer.js";
 import { Badge } from "@/components/ui/badge.js";
 import { Button } from "@/components/ui/button.js";
@@ -30,14 +39,6 @@ import {
 	selectActiveFlowRun,
 	selectActiveFlowTab,
 } from "@/stores/selectors.js";
-import {
-	IconChevronDown,
-	IconChevronUp,
-	IconCopy,
-	IconGripHorizontal,
-	IconTrash,
-} from "@tabler/icons-react";
-import { useCallback, useMemo, useRef, useState } from "react";
 import type { ExecutionLogEntry } from "../../shared/rpc.js";
 
 const MIN_HEIGHT = 80;

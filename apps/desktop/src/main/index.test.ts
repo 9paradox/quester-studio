@@ -14,7 +14,6 @@ import {
 	loadFlow,
 	loadRequest,
 	loadSampleFlowJson,
-	loadSecretsFile,
 	openWorkspace,
 	openWorkspaceSummary,
 	readPathShapes,

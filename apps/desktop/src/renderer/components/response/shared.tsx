@@ -1,5 +1,5 @@
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert.js";
 import { IconAlertTriangle } from "@tabler/icons-react";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert.js";
 
 export function HeadersTable({ headers }: { headers: Record<string, string> }) {
 	const entries = Object.entries(headers);

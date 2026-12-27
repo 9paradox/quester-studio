@@ -1,5 +1,5 @@
+import type { FlowNodeV1 } from "@quester-studio/schema";
 import { JsonPane } from "@/components/JsonPane.js";
-import { SectionHeading } from "@/components/Typography.js";
 import {
 	HttpRequestPanel,
 	HttpResponsePanel,
@@ -11,6 +11,7 @@ import {
 	isRecord,
 	resolveAssertChecks,
 } from "@/components/response/types.js";
+import { SectionHeading } from "@/components/Typography.js";
 import { Badge } from "@/components/ui/badge.js";
 import { Separator } from "@/components/ui/separator.js";
 import {
@@ -19,7 +20,6 @@ import {
 	TabsList,
 	TabsTrigger,
 } from "@/components/ui/tabs.js";
-import type { FlowNodeV1 } from "@quester-studio/schema";
 
 function ResultWithInput({
 	result,

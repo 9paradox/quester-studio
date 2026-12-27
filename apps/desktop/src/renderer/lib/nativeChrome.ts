@@ -1,7 +1,7 @@
 import {
-	type ThemePreference,
 	applyTheme,
 	readThemePreference,
+	type ThemePreference,
 	writeThemePreference,
 } from "@/lib/theme.js";
 

@@ -2,6 +2,6 @@ export {
 	formatErrorForConsole,
 	isTlsCertificateError,
 	serializeError,
-	tlsCertificateHint,
 	TLS_INSECURE_HINT,
+	tlsCertificateHint,
 } from "@quester-studio/workspace-service";

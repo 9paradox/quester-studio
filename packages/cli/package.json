@@ -1,6 +1,6 @@
 {
 	"name": "@quester-studio/cli",
-	"version": "0.6.5",
+	"version": "0.6.6",
 	"type": "module",
 	"bin": {
 		"quester": "./dist/cli.js"
@@ -18,11 +18,11 @@
 	"dependencies": {
 		"@quester-studio/engine": "workspace:*",
 		"@quester-studio/schema": "workspace:*",
-		"commander": "^13.1.0"
+		"commander": "^15.1.0"
 	},
 	"devDependencies": {
 		"@quester-studio/tsconfig": "workspace:*",
-		"typescript": "^5.8.3",
-		"@types/node": "^22.15.3"
+		"@types/node": "^22.15.3",
+		"typescript": "^7.1.2"
 	}
 }

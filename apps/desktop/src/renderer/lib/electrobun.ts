@@ -89,11 +89,8 @@ export const desktopRpc = {
 		env?: string;
 		input?: unknown;
 	}) => getRpc().request.executeFlowRpc(params),
-	submitFormRun: (params: {
-		runId: string;
-		nodeId: string;
-		values: unknown;
-	}) => getRpc().request.submitFormRun(params),
+	submitFormRun: (params: { runId: string; nodeId: string; values: unknown }) =>
+		getRpc().request.submitFormRun(params),
 	cancelFlowRun: (params: { runId: string }) =>
 		getRpc().request.cancelFlowRun(params),
 	saveFlow: (flow: FlowV1, workspace: string) =>

@@ -4,7 +4,20 @@
 		"jsx": "react-jsx",
 		"noEmit": true,
 		"paths": {
-			"@/*": ["./src/renderer/*"]
+			"@/*": ["./src/renderer/*"],
+			"electrobun": ["./.hutch/devkit/api/sdks/main/index.ts"],
+			"electrobun/bun": ["./.hutch/devkit/api/sdks/main/index.ts"],
+			"electrobun/bun/browser-view": [
+				"./.hutch/devkit/api/sdks/main/entries/browser-view.ts"
+			],
+			"electrobun/bun/browser-window": [
+				"./.hutch/devkit/api/sdks/main/entries/browser-window.ts"
+			],
+			"electrobun/bun/utils": [
+				"./.hutch/devkit/api/sdks/main/entries/utils.ts"
+			],
+			"electrobun/view": ["./.hutch/devkit/api/browser/index.ts"],
+			"electrobun/rpc": ["./.hutch/devkit/api/sdks/main/entries/rpc.ts"]
 		}
 	},
 	"include": [

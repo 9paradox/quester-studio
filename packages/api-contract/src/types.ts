@@ -69,12 +69,7 @@ export type ExecutionLogEntry = {
 
 /** Runtime status shown on canvas nodes for the latest / active run. */
 export type NodeRunStatus =
-	| "idle"
-	| "running"
-	| "success"
-	| "error"
-	| "skipped"
-	| "awaiting_form";
+	"idle" | "running" | "success" | "error" | "skipped" | "awaiting_form";
 
 /** Live lifecycle update during executeFlow. */
 export type NodeRunStatusEvent = {

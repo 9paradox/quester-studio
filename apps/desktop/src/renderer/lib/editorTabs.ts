@@ -1,6 +1,3 @@
-import type { KeyValueRow } from "@/components/KeyValueEditor.js";
-import { recordToRows } from "@/components/KeyValueEditor.js";
-import { runInputJsonFromFlow } from "@/lib/runDefaults.js";
 import type {
 	EnvironmentV1,
 	FlowV1,
@@ -9,6 +6,9 @@ import type {
 	SecretsV1,
 	WorkspaceV1,
 } from "@quester-studio/schema";
+import type { KeyValueRow } from "@/components/KeyValueEditor.js";
+import { recordToRows } from "@/components/KeyValueEditor.js";
+import { runInputJsonFromFlow } from "@/lib/runDefaults.js";
 
 export type FlowEditorTab = {
 	kind: "flow";

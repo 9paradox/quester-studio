@@ -2,10 +2,10 @@
  * Inject standardized port / frame diagrams into node doc pages.
  * Run: bun apps/web/scripts/inject-node-diagrams.ts
  */
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NODE_PORTS, frameSvg, portSvg } from "./diagram-kit.ts";
+import { frameSvg, NODE_PORTS, portSvg } from "./diagram-kit.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const nodesDir = join(here, "../src/content/docs/nodes");

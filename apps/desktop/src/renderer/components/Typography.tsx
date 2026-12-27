@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils.js";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils.js";
 
 /** Inline `code` chip for template tokens and file names in prose. */
 export function CodeChip({ children }: { children: ReactNode }) {

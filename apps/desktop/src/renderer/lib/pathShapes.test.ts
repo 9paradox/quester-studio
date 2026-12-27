@@ -1,10 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
-	PATH_SHAPE_INDEX_MAX_ENTRIES,
 	collectJsonPaths,
 	formatTemplateNodePath,
 	joinPathSegments,
 	mergePathShapes,
+	PATH_SHAPE_INDEX_MAX_ENTRIES,
 	parsePathShapes,
 	serializePathShapes,
 	trimPathShapeIndex,

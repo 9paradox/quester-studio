@@ -1,7 +1,3 @@
-import { Button } from "@/components/ui/button.js";
-import { focusRing } from "@/lib/focusRing.js";
-import { formatTemplateNodePath, joinPathSegments } from "@/lib/pathShapes.js";
-import { cn } from "@/lib/utils.js";
 import {
 	IconChevronDown,
 	IconChevronRight,
@@ -9,6 +5,10 @@ import {
 } from "@tabler/icons-react";
 import { useCallback, useState } from "react";
 import { JsonView } from "react-json-view-lite";
+import { Button } from "@/components/ui/button.js";
+import { focusRing } from "@/lib/focusRing.js";
+import { formatTemplateNodePath, joinPathSegments } from "@/lib/pathShapes.js";
+import { cn } from "@/lib/utils.js";
 
 type JsonViewerProps = {
 	value: unknown;

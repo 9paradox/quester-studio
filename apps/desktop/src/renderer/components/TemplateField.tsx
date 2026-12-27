@@ -1,3 +1,4 @@
+import { useShallow } from "zustand/react/shallow";
 import {
 	CodeEditor,
 	type CodeEditorCompletionMode,
@@ -6,7 +7,6 @@ import { PathPickerField } from "@/components/PathPickerDialog.js";
 import { buildTemplatePickerPaths } from "@/lib/pathPicker.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectTemplateContext } from "@/stores/selectors.js";
-import { useShallow } from "zustand/react/shallow";
 
 type TemplateFieldProps = {
 	id?: string;

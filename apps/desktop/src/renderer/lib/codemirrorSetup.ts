@@ -1,8 +1,8 @@
 import {
+	autocompletion,
 	type Completion,
 	type CompletionContext,
 	type CompletionResult,
-	autocompletion,
 } from "@codemirror/autocomplete";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { type Diagnostic, linter } from "@codemirror/lint";
@@ -15,20 +15,20 @@ import {
 	Decoration,
 	type DecorationSet,
 	EditorView,
+	hoverTooltip,
 	type PluginValue,
 	ViewPlugin,
 	type ViewUpdate,
-	hoverTooltip,
 } from "@codemirror/view";
 import { tags as t } from "@lezer/highlight";
 import {
-	type TemplateCompletionContext,
 	classifyJmesPath,
 	classifyTemplatePath,
 	etaSuggestions,
 	findTemplateRanges,
 	jmesPathSuggestions,
 	resolveTemplateHover,
+	type TemplateCompletionContext,
 	templateSuggestions,
 } from "./templates.js";
 

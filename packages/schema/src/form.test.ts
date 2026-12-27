@@ -57,7 +57,7 @@ describe("formDefinitionSchemaV1", () => {
 					optionsFrom: {
 						items: "{{form.products}}",
 						value: "id",
-						label: "{{title}} · {{brand}} · ${{price}}",
+						label: "{{title}} · {{brand}} · $" + "{{price}}",
 					},
 				},
 			],

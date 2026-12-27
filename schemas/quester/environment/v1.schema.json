@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "name": {
@@ -10,21 +11,22 @@
       "const": "v1"
     },
     "variables": {
+      "default": {},
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "type": [
           "string",
           "number",
           "boolean"
         ]
-      },
-      "default": {}
+      }
     }
   },
   "required": [
     "name",
     "version"
-  ],
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  ]
 }

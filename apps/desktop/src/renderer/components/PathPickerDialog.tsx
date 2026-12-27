@@ -1,3 +1,6 @@
+import { IconListSearch } from "@tabler/icons-react";
+import type { ReactNode } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button.js";
 import {
 	Dialog,
@@ -10,9 +13,6 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area.js";
 import { focusRing } from "@/lib/focusRing.js";
 import { cn } from "@/lib/utils.js";
-import { IconListSearch } from "@tabler/icons-react";
-import type { ReactNode } from "react";
-import { useState } from "react";
 
 type PathPickerDialogProps = {
 	paths: readonly string[];

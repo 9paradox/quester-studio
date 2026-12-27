@@ -1,10 +1,11 @@
+import { useMemo } from "react";
 import { CodeEditor } from "@/components/CodeEditor.js";
 import { JsonPane } from "@/components/JsonPane.js";
 import {
 	ErrorAlert,
+	formatByteSize,
 	HeadersTable,
 	MetaChip,
-	formatByteSize,
 	statusVariant,
 } from "@/components/response/shared.js";
 import { isHttpOutput } from "@/components/response/types.js";
@@ -17,7 +18,6 @@ import {
 } from "@/components/ui/tabs.js";
 import type { ResponseViewerSnapshot } from "@/lib/editorTabs.js";
 import { formatResponseRawText } from "@/lib/formatResponseRaw.js";
-import { useMemo } from "react";
 
 type ResponseViewerPageProps = {
 	snapshot: ResponseViewerSnapshot;

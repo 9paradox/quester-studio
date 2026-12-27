@@ -1,3 +1,4 @@
+import type { HttpSettingsV1 } from "@quester-studio/schema";
 import { HeadersEditor } from "@/components/HeadersEditor.js";
 import { Input } from "@/components/ui/input.js";
 import {
@@ -8,10 +9,9 @@ import {
 	SelectValue,
 } from "@/components/ui/select.js";
 import {
-	type HttpSettingsPatch,
 	applyHttpSettingsPatch,
+	type HttpSettingsPatch,
 } from "@/lib/httpSettingsPatch.js";
-import type { HttpSettingsV1 } from "@quester-studio/schema";
 import { SettingsField } from "./SettingsPageLayout.js";
 
 export type { HttpSettingsPatch };

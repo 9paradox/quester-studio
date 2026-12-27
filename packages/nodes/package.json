@@ -1,6 +1,6 @@
 {
 	"name": "@quester-studio/nodes",
-	"version": "0.6.5",
+	"version": "0.6.6",
 	"type": "module",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
@@ -21,13 +21,13 @@
 	},
 	"dependencies": {
 		"@quester-studio/schema": "workspace:*",
-		"eta": "^3.5.0",
+		"eta": "^4.6.2",
 		"jmespath": "^0.16.0"
 	},
 	"devDependencies": {
 		"@quester-studio/tsconfig": "workspace:*",
 		"@types/jmespath": "^0.15.2",
-		"typescript": "^5.8.3",
-		"@types/node": "^22.15.3"
+		"@types/node": "^22.15.3",
+		"typescript": "^7.1.2"
 	}
 }

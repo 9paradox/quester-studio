@@ -1,7 +1,7 @@
+import { useEffect } from "react";
 import { getQuesterClient } from "@/lib/quester-client.js";
 import { readTlsVerifyPreference } from "@/lib/tlsPreference.js";
 import { readLastWorkspacePath } from "@/lib/workspacePreference.js";
-import { useEffect } from "react";
 import { useQuesterStore } from "./quester-store.js";
 
 export function useAppInit() {

@@ -1,3 +1,5 @@
+import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import {
 	type KeyValueRow,
 	recordToRows,
@@ -8,8 +10,6 @@ import { TemplateField } from "@/components/TemplateField.js";
 import { KeyValueGridHead } from "@/components/Typography.js";
 import { Button } from "@/components/ui/button.js";
 import { Input } from "@/components/ui/input.js";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
 
 type TemplateMapEditorProps = {
 	value: Record<string, unknown> | undefined;

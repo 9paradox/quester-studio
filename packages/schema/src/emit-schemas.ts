@@ -1,7 +1,7 @@
 ﻿import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { zodToJsonSchema } from "zod-to-json-schema";
+import { z } from "zod";
 import { environmentSchemaV1 } from "./environment.js";
 import { flowSchemaV1 } from "./flow.js";
 import { formDefinitionSchemaV1 } from "./form.js";
@@ -44,7 +44,7 @@ const root = join(
 );
 await mkdir(root, { recursive: true });
 
-const specs: [string, unknown][] = [
+const specs: [string, z.ZodType][] = [
 	["quester/workspace/v1.schema.json", workspaceSchemaV1],
 	["quester/environment/v1.schema.json", environmentSchemaV1],
 	["quester/secrets/v1.schema.json", secretsSchemaV1],
@@ -82,7 +82,7 @@ const specs: [string, unknown][] = [
 for (const [rel, schema] of specs) {
 	const outPath = join(root, rel);
 	await mkdir(dirname(outPath), { recursive: true });
-	const json = zodToJsonSchema(schema as never, { $refStrategy: "none" });
+	const json = z.toJSONSchema(schema, { io: "input", unrepresentable: "any" });
 	await writeFile(outPath, `${JSON.stringify(json, null, 2)}\n`, "utf8");
 	console.log(`Wrote ${rel}`);
 }

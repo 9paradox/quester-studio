@@ -4,7 +4,7 @@ Thank you for contributing. This document covers local development, git workflow
 
 ## Requirements
 
-- [Bun](https://bun.sh) 1.3.14 (see `packageManager` in root `package.json`)
+- [Bun](https://bun.sh) 1.5.0 (see `packageManager` in root `package.json`)
 - Git
 
 ## Local development

@@ -1,7 +1,9 @@
+import type { FlowV1, HttpSettingsV1 } from "@quester-studio/schema";
+import { useEffect, useState } from "react";
 import {
+	applyHttpSettingsPatch,
 	HttpSettingsFields,
 	type HttpSettingsPatch,
-	applyHttpSettingsPatch,
 } from "@/components/HttpSettingsFields.js";
 import { Button } from "@/components/ui/button.js";
 import {
@@ -14,8 +16,6 @@ import {
 } from "@/components/ui/dialog.js";
 import { Input } from "@/components/ui/input.js";
 import { Textarea } from "@/components/ui/textarea.js";
-import type { FlowV1, HttpSettingsV1 } from "@quester-studio/schema";
-import { useEffect, useState } from "react";
 import {
 	SettingsField,
 	SettingsPageLayout,

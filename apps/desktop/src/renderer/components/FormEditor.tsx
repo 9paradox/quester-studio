@@ -1,3 +1,17 @@
+// biome-ignore-all lint/suspicious/noArrayIndexKey: Form option arrays have no IDs and may contain duplicate values.
+import type {
+	FormFieldV1,
+	FormInputV1,
+	FormSelectOption,
+	FormV1,
+} from "@quester-studio/schema";
+import {
+	IconChevronDown,
+	IconChevronUp,
+	IconPlus,
+	IconTrash,
+} from "@tabler/icons-react";
+import { useState } from "react";
 import { TemplateField } from "@/components/TemplateField.js";
 import { CodeChip, FieldHint } from "@/components/Typography.js";
 import { Button } from "@/components/ui/button.js";
@@ -12,19 +26,6 @@ import {
 } from "@/components/ui/select.js";
 import { Textarea } from "@/components/ui/textarea.js";
 import type { FormEditorTab } from "@/lib/editorTabs.js";
-import type {
-	FormFieldV1,
-	FormInputV1,
-	FormSelectOption,
-	FormV1,
-} from "@quester-studio/schema";
-import {
-	IconChevronDown,
-	IconChevronUp,
-	IconPlus,
-	IconTrash,
-} from "@tabler/icons-react";
-import { useState } from "react";
 import {
 	SettingsField,
 	SettingsPageLayout,
@@ -238,7 +239,7 @@ export function FormEditor({
 					<div className="flex flex-col gap-3">
 						{inputs.map((input, index) => (
 							<div
-								key={`input-${index}-${input.id}`}
+								key={input.id}
 								className="flex flex-col gap-3 rounded-lg border border-border/70 bg-muted/10 p-3"
 							>
 								<div className="flex items-start justify-between gap-2">
@@ -349,7 +350,7 @@ export function FormEditor({
 					<div className="flex flex-col gap-3">
 						{form.fields.map((field, index) => (
 							<FieldEditorCard
-								key={`${field.id}-${index}`}
+								key={field.id}
 								field={field}
 								index={index}
 								total={form.fields.length}
@@ -751,7 +752,7 @@ function FieldEditorCard({
 								<code className="font-mono text-3xs">title</code>) or a per-item
 								template (
 								<code className="font-mono text-3xs">
-									{"{{title}} · {{brand}} · ${{price}}"}
+									{"{{title}} · {{brand}} · $" + "{{price}}"}
 								</code>
 								).
 							</FieldHint>

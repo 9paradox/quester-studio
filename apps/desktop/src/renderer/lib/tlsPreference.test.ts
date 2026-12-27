@@ -4,7 +4,7 @@ import {
 	writeTlsVerifyPreference,
 } from "./tlsPreference.js";
 
-const STORAGE_KEY = "quester.verifyTls";
+const _STORAGE_KEY = "quester.verifyTls";
 
 const store = new Map<string, string>();
 

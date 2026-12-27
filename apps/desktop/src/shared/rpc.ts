@@ -20,7 +20,7 @@ import type {
 	SecretsV1,
 	WorkspaceV1,
 } from "@quester-studio/schema";
-import type { RPCSchema } from "electrobun";
+import type { RPCSchema } from "electrobun/rpc";
 import type { ThemePreference } from "./appPreferences.js";
 
 export type {

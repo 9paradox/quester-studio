@@ -1,4 +1,5 @@
-import { BrowserView, BrowserWindow } from "electrobun/bun";
+import { BrowserView } from "electrobun/bun/browser-view";
+import { BrowserWindow } from "electrobun/bun/browser-window";
 import type {
 	DesktopRPC,
 	FormAwaitEvent,
@@ -253,7 +254,9 @@ const mainWindow = new BrowserWindow({
 
 // Dev + packaged: Electrobun's win.icon only embeds on `build`, so set HWND
 // icon/titlebar theme at runtime (fixes Bun icon + white caption on Windows).
-applyWindowChrome(mainWindow.ptr, { dark: bootDark });
+if (mainWindow.ptr) {
+	applyWindowChrome(mainWindow.ptr, { dark: bootDark });
+}
 
 mainWindow.on("close", () => {
 	process.exit(0);
@@ -262,7 +265,9 @@ mainWindow.on("close", () => {
 mainWindow.webview.on("dom-ready", () => {
 	console.log("Quester webview ready");
 	// Re-apply icon after first paint — some Windows builds keep the host icon until then.
-	applyWindowChrome(mainWindow.ptr, { dark: resolvePreferredDark() });
+	if (mainWindow.ptr) {
+		applyWindowChrome(mainWindow.ptr, { dark: resolvePreferredDark() });
+	}
 	if (process.env.DEV === "1") {
 		// Defer DevTools so WebView2 finishes the first paint (avoids blank window on Windows).
 		setTimeout(() => mainWindow.webview.openDevTools(), 500);

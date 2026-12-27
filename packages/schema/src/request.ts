@@ -9,8 +9,8 @@ export const requestSchemaV1 = z.object({
 		.enum(["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"])
 		.default("GET"),
 	url: z.string().min(1),
-	headers: z.record(z.string()).default({}),
-	body: z.union([z.string(), z.record(z.unknown())]).optional(),
+	headers: z.record(z.string(), z.string()).default({}),
+	body: z.union([z.string(), z.record(z.string(), z.unknown())]).optional(),
 });
 
 export type RequestV1 = z.infer<typeof requestSchemaV1>;

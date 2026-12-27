@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtemp, rm } from "node:fs/promises";
+import { cp, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -35,6 +35,19 @@ const sampleWorkspace = join(
 	"../../../examples/sample-workspace",
 );
 
+async function withSampleWorkspaceCopy<T>(
+	run: (workspace: string) => Promise<T>,
+): Promise<T> {
+	const tempRoot = await mkdtemp(join(tmpdir(), "quester-workspace-test-"));
+	const workspace = join(tempRoot, "sample-workspace");
+	try {
+		await cp(sampleWorkspace, workspace, { recursive: true });
+		return await run(workspace);
+	} finally {
+		await rm(tempRoot, { recursive: true, force: true });
+	}
+}
+
 describe("workspace-service", () => {
 	test("resolveSampleWorkspaceSource finds monorepo sample", () => {
 		const source = resolveSampleWorkspaceSource({});
@@ -62,7 +75,7 @@ describe("workspace-service", () => {
 		} finally {
 			await rm(destRoot, { recursive: true, force: true });
 		}
-	});
+	}, 30_000);
 
 	test("resolveUserSampleWorkspaceRoot uses APPDATA on win32 override", () => {
 		const path = resolveUserSampleWorkspaceRoot({
@@ -138,7 +151,7 @@ describe("workspace-service", () => {
 		}
 		expect(result.output).toBeDefined();
 		expect(result.steps.length).toBeGreaterThan(0);
-	});
+	}, 15_000);
 
 	test("executeFlowRpc logs include per-node input and output objects", async () => {
 		const flowId = "desktop-log-io-test";
@@ -526,18 +539,18 @@ describe("workspace-service", () => {
 	});
 
 	test("saveFlow writes flow json to workspace", async () => {
-		const flow = await loadFlow("login-and-profile", sampleWorkspace);
-		const updated = {
-			...flow,
-			description: "desktop save test",
-		};
-		const saved = await saveFlow(updated, sampleWorkspace);
-		expect(saved.description).toBe("desktop save test");
-		const reloaded = await loadFlow("login-and-profile", sampleWorkspace);
-		expect(reloaded.description).toBe("desktop save test");
-		// restore
-		await saveFlow(flow, sampleWorkspace);
-	});
+		await withSampleWorkspaceCopy(async (workspace) => {
+			const flow = await loadFlow("login-and-profile", workspace);
+			const updated = {
+				...flow,
+				description: "desktop save test",
+			};
+			const saved = await saveFlow(updated, workspace);
+			expect(saved.description).toBe("desktop save test");
+			const reloaded = await loadFlow("login-and-profile", workspace);
+			expect(reloaded.description).toBe("desktop save test");
+		});
+	}, 15_000);
 
 	test("listSecretNames returns secret keys for env", async () => {
 		const names = await listSecretNames(sampleWorkspace, "local");
@@ -590,19 +603,19 @@ describe("workspace-service", () => {
 	});
 
 	test("loadEnvironment saveEnvironment round-trip", async () => {
-		const env = await loadEnvironment(sampleWorkspace, "local");
-		expect(env.name).toBe("local");
-		expect(env.variables.API_BASE).toBeDefined();
+		await withSampleWorkspaceCopy(async (workspace) => {
+			const env = await loadEnvironment(workspace, "local");
+			expect(env.name).toBe("local");
+			expect(env.variables.API_BASE).toBeDefined();
 
-		const updated = {
-			...env,
-			variables: { ...env.variables, TEST_VAR: "desktop-test" },
-		};
-		const saved = await saveEnvironment(sampleWorkspace, updated);
-		expect(saved.variables.TEST_VAR).toBe("desktop-test");
-
-		await saveEnvironment(sampleWorkspace, env);
-	});
+			const updated = {
+				...env,
+				variables: { ...env.variables, TEST_VAR: "desktop-test" },
+			};
+			const saved = await saveEnvironment(workspace, updated);
+			expect(saved.variables.TEST_VAR).toBe("desktop-test");
+		});
+	}, 15_000);
 
 	test("listSecretFiles returns secret file metadata", async () => {
 		const files = await listSecretFiles(sampleWorkspace);

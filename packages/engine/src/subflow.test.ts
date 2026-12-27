@@ -1,7 +1,7 @@
 import { describe, expect, mock, test } from "bun:test";
 import type { FlowV1 } from "@quester-studio/schema";
 import "@quester-studio/nodes";
-import { SUBFLOW_MAX_DEPTH, createExecuteSubflow } from "./subflow.js";
+import { createExecuteSubflow, SUBFLOW_MAX_DEPTH } from "./subflow.js";
 
 const childFlow: FlowV1 = {
 	id: "child",

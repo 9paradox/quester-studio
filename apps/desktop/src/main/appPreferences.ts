@@ -4,9 +4,9 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import {
 	type AppPreferencesFile,
-	type ThemePreference,
 	isThemePreference,
 	parseAppPreferences,
+	type ThemePreference,
 } from "../shared/appPreferences.js";
 
 const PREFS_FILE = "preferences.json";

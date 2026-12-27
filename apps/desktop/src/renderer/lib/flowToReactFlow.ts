@@ -1,8 +1,8 @@
 export {
 	addNodeToFlow,
 	createFlowTab,
+	type FlowTab,
 	flowTabLabel,
 	flowToReactFlow,
 	reactFlowToFlow,
-	type FlowTab,
 } from "./flowEditor.js";

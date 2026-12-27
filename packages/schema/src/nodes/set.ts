@@ -3,7 +3,7 @@
 export const setNodeDataSchema = z.object({
 	label: z.string().optional(),
 	variables: z
-		.record(z.union([z.string(), z.number(), z.boolean()]))
+		.record(z.string(), z.union([z.string(), z.number(), z.boolean()]))
 		.default({}),
 });
 

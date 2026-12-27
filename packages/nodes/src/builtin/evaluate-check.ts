@@ -1,7 +1,7 @@
 import {
 	type CheckOp,
-	type ValueCheck,
 	checkOpsNeedingValue,
+	type ValueCheck,
 } from "@quester-studio/schema";
 
 export type NormalizedCheck = {

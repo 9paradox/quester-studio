@@ -1,6 +1,6 @@
 {
 	"name": "@quester-studio/workspace-service",
-	"version": "0.6.5",
+	"version": "0.6.6",
 	"private": true,
 	"type": "module",
 	"main": "./dist/index.js",
@@ -24,7 +24,7 @@
 	},
 	"devDependencies": {
 		"@quester-studio/tsconfig": "workspace:*",
-		"typescript": "^5.8.3",
-		"@types/node": "^22.15.3"
+		"@types/node": "^22.15.3",
+		"typescript": "^7.1.2"
 	}
 }

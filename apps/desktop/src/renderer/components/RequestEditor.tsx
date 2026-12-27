@@ -1,7 +1,10 @@
+import type { RequestV1 } from "@quester-studio/schema";
+import { IconExternalLink, IconPlayerPlay } from "@tabler/icons-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { CodeEditor } from "@/components/CodeEditor.js";
 import { HeadersEditor } from "@/components/HeadersEditor.js";
-import { TemplateField } from "@/components/TemplateField.js";
 import { HttpResponsePanel } from "@/components/response/HttpResponsePanels.js";
+import { TemplateField } from "@/components/TemplateField.js";
 import { Button } from "@/components/ui/button.js";
 import {
 	Select,
@@ -18,9 +21,6 @@ import {
 } from "@/components/ui/tabs.js";
 import { clamp, cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
-import type { RequestV1 } from "@quester-studio/schema";
-import { IconExternalLink, IconPlayerPlay } from "@tabler/icons-react";
-import { useCallback, useEffect, useRef, useState } from "react";
 import type { ExecuteRequestRpcResult } from "../../shared/rpc.js";
 import { ResizeGutter } from "./ResizeGutter.js";
 

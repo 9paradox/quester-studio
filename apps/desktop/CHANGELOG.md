@@ -1,5 +1,15 @@
 # @quester-studio/desktop
 
+## 0.6.6
+
+### Patch Changes
+
+- Command palette covers everyday file/view/canvas actions; Preferences is discoverable via shortcut, welcome, and status bar; empty and load-error states explain the next step.
+- Updated dependencies
+  - @quester-studio/schema@0.6.6
+  - @quester-studio/engine@0.6.6
+  - @quester-studio/workspace-service@0.6.6
+
 ## 0.6.5
 
 ### Patch Changes

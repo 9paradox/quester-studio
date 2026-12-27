@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { FormV1 } from "@quester-studio/schema";
+import { formPlugin } from "./form.js";
 import {
 	assertRequiredFormBindings,
 	mergeFormSubmission,
@@ -8,7 +9,6 @@ import {
 	validateFormSubmission,
 	withFormTemplateScope,
 } from "./form-resolve.js";
-import { formPlugin } from "./form.js";
 
 const loginForm: FormV1 = {
 	version: "v1",
@@ -75,7 +75,7 @@ describe("form-resolve", () => {
 					optionsFrom: {
 						items: "{{nodes.search.body.products}}",
 						value: "id",
-						label: "{{title}} · {{brand}} · ${{price}}",
+						label: "{{title}} · {{brand}} · $" + "{{price}}",
 					},
 				},
 			],

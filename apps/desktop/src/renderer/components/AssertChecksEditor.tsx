@@ -1,3 +1,6 @@
+// biome-ignore-all lint/suspicious/noArrayIndexKey: Assert checks have no IDs and their editor updates/removes them by array position.
+import { IconPlus, IconTrash } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 import { JmesPathField, JmesPathHelpText } from "@/components/JmesPathField.js";
 import { Button } from "@/components/ui/button.js";
 import { Label } from "@/components/ui/label.js";
@@ -20,13 +23,11 @@ import {
 	setAssertCheckMode,
 } from "@/lib/assertChecks.js";
 import {
-	type JsonDraftState,
 	createJsonDraft,
+	type JsonDraftState,
 	jsonDraftDidCommit,
 	updateJsonDraft,
 } from "@/lib/jsonDraft.js";
-import { IconPlus, IconTrash } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
 
 export type { AssertCheck, AssertCheckMode } from "@/lib/assertChecks.js";
 export {

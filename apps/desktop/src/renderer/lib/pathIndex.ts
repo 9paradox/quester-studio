@@ -1,9 +1,9 @@
 import {
-	type PathShapeIndex,
-	collectJsonPaths,
 	collectionSourceKey,
+	collectJsonPaths,
 	mergePathShapes,
 	nodeSourceKey,
+	type PathShapeIndex,
 } from "./pathShapes.js";
 
 /** Index each node output from a flow run into the path-shape catalog. */

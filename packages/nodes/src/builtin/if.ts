@@ -1,4 +1,4 @@
-import { type ValueCheck, ifNodeDataSchema } from "@quester-studio/schema";
+import { ifNodeDataSchema, type ValueCheck } from "@quester-studio/schema";
 import jmespath from "jmespath";
 import type { FlowNodePlugin, NodeExecutionContext } from "../types.js";
 import {

@@ -1,8 +1,7 @@
-import { type NodeHelp, nodeHelpByType } from "@/lib/nodeHelp.js";
 import {
 	type BuiltinNodeType,
-	NOTE_FONT_SIZE_DEFAULT,
 	builtinNodeTypes,
+	NOTE_FONT_SIZE_DEFAULT,
 } from "@quester-studio/schema";
 import {
 	IconArrowBarToDown,
@@ -31,6 +30,7 @@ import {
 	IconWorld,
 } from "@tabler/icons-react";
 import type { ComponentType, SVGProps } from "react";
+import { type NodeHelp, nodeHelpByType } from "@/lib/nodeHelp.js";
 
 export type { NodeHelp, NodeHelpField } from "@/lib/nodeHelp.js";
 export { getNodeHelp } from "@/lib/nodeHelp.js";

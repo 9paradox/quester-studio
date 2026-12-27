@@ -1,14 +1,3 @@
-import { SectionHeading } from "@/components/Typography.js";
-import { resolveAssertChecks } from "@/components/response/types.js";
-import { Badge } from "@/components/ui/badge.js";
-import { Button } from "@/components/ui/button.js";
-import {
-	type NodeTiming,
-	nodeTimingDurationMs,
-	totalRunDurationMs,
-} from "@/lib/nodeRunStatus.js";
-import { getQuesterClient } from "@/lib/quester-client.js";
-import { cn } from "@/lib/utils.js";
 import type { FlowNodeV1 } from "@quester-studio/schema";
 import {
 	IconCircleCheck,
@@ -18,6 +7,17 @@ import {
 	IconLoader2,
 } from "@tabler/icons-react";
 import { useMemo, useState } from "react";
+import { resolveAssertChecks } from "@/components/response/types.js";
+import { SectionHeading } from "@/components/Typography.js";
+import { Badge } from "@/components/ui/badge.js";
+import { Button } from "@/components/ui/button.js";
+import {
+	type NodeTiming,
+	nodeTimingDurationMs,
+	totalRunDurationMs,
+} from "@/lib/nodeRunStatus.js";
+import { getQuesterClient } from "@/lib/quester-client.js";
+import { cn } from "@/lib/utils.js";
 import type {
 	ExecuteFlowRpcResult,
 	NodeRunStatus,
@@ -186,7 +186,7 @@ export function RunStatusPanel({
 
 	const assertRows = rows.filter((r) => r.type === "assert");
 	const assertPassed = assertRows.filter((r) => r.status === "success").length;
-	const assertFailed = assertRows.filter((r) => r.status === "error").length;
+	const _assertFailed = assertRows.filter((r) => r.status === "error").length;
 	const failedNodes = rows.filter((r) => r.status === "error").length;
 	const totalMs = totalRunDurationMs(nodeTimings);
 	const failureMessage = runError ?? runResult?.error ?? null;

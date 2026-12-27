@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button.js";
 import {
 	Dialog,
@@ -12,7 +13,6 @@ import {
 	resolveConfirmPrompt,
 	subscribeConfirmPrompt,
 } from "@/lib/confirmPrompt.js";
-import { useSyncExternalStore } from "react";
 
 export function ConfirmDialog() {
 	const request = useSyncExternalStore(

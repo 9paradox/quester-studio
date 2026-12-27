@@ -1,3 +1,32 @@
+import type { BuiltinNodeType, FlowV1 } from "@quester-studio/schema";
+import {
+	IconFocusCentered,
+	IconHandMove,
+	IconMinus,
+	IconPlus,
+	IconPointer,
+} from "@tabler/icons-react";
+import {
+	addEdge,
+	Background,
+	BackgroundVariant,
+	type Connection,
+	type Edge,
+	type EdgeChangeset,
+	type Node,
+	type NodeChangeset,
+	Panel,
+	ReactFlow,
+	ReactFlowProvider,
+	reconnectEdge,
+	SelectionMode,
+	useNodesInitialized,
+	useOnSelectionChange,
+	useReactFlow,
+	type Viewport,
+} from "@xyflow/react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button.js";
 import {
 	ContextMenu,
@@ -44,38 +73,6 @@ import {
 import { isTypingFocus } from "@/lib/typingFocus.js";
 import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
-import type { BuiltinNodeType, FlowV1 } from "@quester-studio/schema";
-import {
-	IconFocusCentered,
-	IconHandMove,
-	IconMinus,
-	IconPlus,
-	IconPointer,
-} from "@tabler/icons-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-	Background,
-	BackgroundVariant,
-	type Connection,
-	type Edge,
-	type EdgeChange,
-	type Node,
-	type NodeChange,
-	Panel,
-	ReactFlow,
-	ReactFlowProvider,
-	SelectionMode,
-	type Viewport,
-	addEdge,
-	applyEdgeChanges,
-	applyNodeChanges,
-	reconnectEdge,
-	useNodesInitialized,
-	useOnSelectionChange,
-	useReactFlow,
-} from "reactflow";
-import "reactflow/dist/style.css";
-import { toast } from "sonner";
 import { flowNodeTypes } from "./nodes/FlowNodes.js";
 
 const DELETE_KEYS = ["Backspace", "Delete"];
@@ -83,8 +80,6 @@ const DEFAULT_EDGE_OPTIONS = {
 	interactionWidth: EDGE_INTERACTION_WIDTH,
 	reconnectable: true,
 } as const;
-const PRO_OPTIONS = { hideAttribution: true } as const;
-
 type FlowCanvasProps = {
 	flow: FlowV1 | null;
 	workspacePath?: string;
@@ -413,31 +408,32 @@ function FlowCanvasInner({
 	);
 
 	const handleNodesChange = useCallback(
-		(changes: NodeChange[]) => {
-			for (const change of changes) {
+		(changes: NodeChangeset<Node>) => {
+			const changeList = [...changes];
+			for (const change of changeList) {
 				if (change.type !== "dimensions") continue;
 				if (change.resizing === true) {
 					userResizingIdsRef.current.add(change.id);
 				}
 			}
-			const userResizeEnded = changes.some(
+			const userResizeEnded = changeList.some(
 				(change) =>
 					change.type === "dimensions" &&
 					change.resizing === false &&
 					userResizingIdsRef.current.has(change.id),
 			);
-			for (const change of changes) {
+			for (const change of changeList) {
 				if (change.type === "dimensions" && change.resizing === false) {
 					userResizingIdsRef.current.delete(change.id);
 				}
 			}
 			const graphEdit =
 				userResizeEnded ||
-				changes.some(
+				changeList.some(
 					(change) => change.type !== "select" && change.type !== "dimensions",
 				);
 			setNodes((current) => {
-				const next = applyNodeChanges(changes, current);
+				const next = changes.applyTo(current);
 				if (graphEdit) {
 					emitGraphChange(next, edgesRef.current);
 				}
@@ -448,10 +444,10 @@ function FlowCanvasInner({
 	);
 
 	const handleEdgesChange = useCallback(
-		(changes: EdgeChange[]) => {
-			const graphEdit = changes.some((change) => change.type !== "select");
+		(changes: EdgeChangeset<Edge>) => {
+			const graphEdit = [...changes].some((change) => change.type !== "select");
 			setEdges((current) => {
-				const next = applyEdgeChanges(changes, current);
+				const next = changes.applyTo(current);
 				if (graphEdit) {
 					emitGraphChange(nodesRef.current, next);
 				}
@@ -613,7 +609,7 @@ function FlowCanvasInner({
 	);
 
 	const onNodeDragStop = useCallback(
-		(_: React.MouseEvent, node: Node) => {
+		(_: MouseEvent | TouchEvent, node: Node) => {
 			if (!flow) return;
 			if (node.type === "start") return;
 			const abs = absoluteNodePosition(node);
@@ -760,11 +756,10 @@ function FlowCanvasInner({
 					nodesDraggable
 					nodesConnectable
 					elementsSelectable
-					edgesUpdatable
+					edgesReconnectable
 					edgesFocusable
 					deleteKeyCode={typingInUi ? null : DELETE_KEYS}
 					defaultEdgeOptions={DEFAULT_EDGE_OPTIONS}
-					proOptions={PRO_OPTIONS}
 					className={cn(
 						"bg-muted/50",
 						paneInteraction.selectionOnDrag ? "cursor-default" : "cursor-grab",

@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { VITE_DEV_PORT, VITE_DEV_URL } from "./dev-constants.mjs";
+import { VITE_DEV_PORT } from "./dev-constants.mjs";
 
 const desktopRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const hmr = process.argv.includes("--hmr");

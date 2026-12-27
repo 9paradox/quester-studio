@@ -1,3 +1,8 @@
+import {
+	IconDeviceFloppy,
+	IconPlayerPlay,
+	IconPlayerStop,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button.js";
 import {
 	Select,
@@ -6,11 +11,6 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select.js";
-import {
-	IconDeviceFloppy,
-	IconPlayerPlay,
-	IconPlayerStop,
-} from "@tabler/icons-react";
 
 type CanvasControlsProps = {
 	envs: string[];

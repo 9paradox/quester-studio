@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
   "properties": {
     "id": {
@@ -13,11 +14,12 @@
       "type": "string"
     },
     "env": {
+      "default": "local",
       "type": "string",
-      "minLength": 1,
-      "default": "local"
+      "minLength": 1
     },
     "flows": {
+      "minItems": 1,
       "type": "array",
       "items": {
         "type": "object",
@@ -30,17 +32,13 @@
         },
         "required": [
           "id"
-        ],
-        "additionalProperties": false
-      },
-      "minItems": 1
+        ]
+      }
     }
   },
   "required": [
     "id",
     "version",
     "flows"
-  ],
-  "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  ]
 }

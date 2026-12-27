@@ -1,6 +1,6 @@
 import {
-	type ThemePreference,
 	isThemePreference,
+	type ThemePreference,
 } from "../../shared/appPreferences.js";
 
 export type { ThemePreference };
@@ -32,5 +32,7 @@ export function resolveDarkClass(theme: ThemePreference): boolean {
 }
 
 export function applyTheme(theme: ThemePreference): void {
-	document.documentElement.classList.toggle("dark", resolveDarkClass(theme));
+	const dark = resolveDarkClass(theme);
+	document.documentElement.classList.toggle("dark", dark);
+	document.documentElement.classList.toggle("light", !dark);
 }

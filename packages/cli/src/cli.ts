@@ -21,9 +21,9 @@ import {
 import { Command } from "commander";
 import { initWorkspace } from "./init.js";
 import {
-	type RunReport,
 	executeFlowWithLogging,
 	formatHumanFailure,
+	type RunReport,
 	resolveRunLogger,
 } from "./run-helpers.js";
 

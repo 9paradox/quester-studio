@@ -1,10 +1,10 @@
+import { useEffect } from "react";
 import {
 	findCommandForKeyboardEvent,
 	isCommandPaletteOpen,
 	runCommand,
 } from "@/lib/commands.js";
 import { isTypingFocus } from "@/lib/typingFocus.js";
-import { useEffect } from "react";
 
 /** App-wide keyboard shortcuts (documented in Preferences → Shortcuts). */
 export function useKeyboardShortcuts() {

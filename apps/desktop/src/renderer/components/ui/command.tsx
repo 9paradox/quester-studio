@@ -1,5 +1,5 @@
+import { IconSearch } from "@tabler/icons-react";
 import type * as React from "react";
-
 import {
 	Dialog,
 	DialogContent,
@@ -9,7 +9,6 @@ import {
 } from "@/components/ui/dialog.js";
 import { Input } from "@/components/ui/input.js";
 import { cn } from "@/lib/utils.js";
-import { IconSearch } from "@tabler/icons-react";
 
 function Command({ className, ...props }: React.ComponentProps<"div">) {
 	return (
@@ -139,7 +138,7 @@ function CommandItem({
 		<button
 			type="button"
 			data-slot="command-item"
-			aria-selected={selected}
+			aria-current={selected ? "true" : undefined}
 			className={cn(
 				"flex w-full min-h-7 cursor-default items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs outline-none select-none disabled:pointer-events-none disabled:opacity-50",
 				selected ? "bg-muted text-foreground" : "text-foreground",

@@ -1,3 +1,7 @@
+export {
+	createHttpQuesterClient,
+	type HttpQuesterClientOptions,
+} from "./http-client.js";
 export type {
 	ExecuteFlowRpcResult,
 	ExecuteRequestRpcResult,
@@ -17,7 +21,3 @@ export type {
 	SecretFileMeta,
 	WorkspaceSummary,
 } from "./types.js";
-export {
-	createHttpQuesterClient,
-	type HttpQuesterClientOptions,
-} from "./http-client.js";

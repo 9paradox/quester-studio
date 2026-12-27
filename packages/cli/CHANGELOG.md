@@ -1,5 +1,13 @@
 # @quester-studio/cli
 
+## 0.6.6
+
+### Patch Changes
+
+- Updated dependencies [2686d38]
+  - @quester-studio/schema@0.6.6
+  - @quester-studio/engine@0.6.6
+
 ## 0.6.5
 
 ### Patch Changes

@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
 	Select,
 	SelectContent,
@@ -8,12 +9,11 @@ import {
 import { getShortcutRows } from "@/lib/commands.js";
 import { persistAndSyncTheme } from "@/lib/nativeChrome.js";
 import { getQuesterClient } from "@/lib/quester-client.js";
-import { type ThemePreference, readThemePreference } from "@/lib/theme.js";
+import { readThemePreference, type ThemePreference } from "@/lib/theme.js";
 import {
 	readTlsVerifyPreference,
 	writeTlsVerifyPreference,
 } from "@/lib/tlsPreference.js";
-import { useEffect, useState } from "react";
 import {
 	SettingsField,
 	SettingsPageLayout,
