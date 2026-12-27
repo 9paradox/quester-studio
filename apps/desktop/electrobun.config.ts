@@ -4,7 +4,7 @@ export default {
 	app: {
 		name: "Quester",
 		identifier: "com.9paradox.quester",
-		version: "0.6.5",
+		version: "0.6.6",
 	},
 	build: {
 		buildFolder: "build",

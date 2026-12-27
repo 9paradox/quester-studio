@@ -1,5 +1,11 @@
 # @quester-studio/schema
 
+## 0.6.6
+
+### Patch Changes
+
+- 2686d38: Add bearer, basicAuth, and apiKey helpers so HTTP requests inherit Authorization or API keys without copying previous-node response headers.
+
 ## 0.6.5
 
 ### Patch Changes

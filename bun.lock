@@ -28,7 +28,7 @@
     },
     "apps/desktop": {
       "name": "@quester-studio/desktop",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "dependencies": {
         "@base-ui/react": "^1.10.0",
         "@codemirror/autocomplete": "^6.20.4",
@@ -109,7 +109,7 @@
     },
     "packages/cli": {
       "name": "@quester-studio/cli",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "bin": {
         "quester": "./dist/cli.js",
       },
@@ -126,7 +126,7 @@
     },
     "packages/engine": {
       "name": "@quester-studio/engine",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "dependencies": {
         "@quester-studio/nodes": "workspace:*",
         "@quester-studio/schema": "workspace:*",
@@ -139,7 +139,7 @@
     },
     "packages/nodes": {
       "name": "@quester-studio/nodes",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "dependencies": {
         "@quester-studio/schema": "workspace:*",
         "eta": "^4.6.2",
@@ -154,7 +154,7 @@
     },
     "packages/schema": {
       "name": "@quester-studio/schema",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "dependencies": {
         "zod": "^4.6.7",
       },
@@ -170,7 +170,7 @@
     },
     "packages/workspace-service": {
       "name": "@quester-studio/workspace-service",
-      "version": "0.6.5",
+      "version": "0.6.6",
       "dependencies": {
         "@quester-studio/api-contract": "workspace:*",
         "@quester-studio/engine": "workspace:*",
