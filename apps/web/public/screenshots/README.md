@@ -1,21 +1,12 @@
 # Screenshots
 
-Drop PNGs here to replace UI docs placeholders. Capture from the **desktop app** with the sample workspace and **`demo-main-nodes`** open.
-
-## Files
+These screenshots illustrate the desktop UI gallery at `/docs/ui/`. Keep the inventory here in sync with the gallery entries in `apps/web/src/pages/docs/ui.astro`.
 
 | File | Scene |
-|------|--------|
-| `shell.png` | App chrome; `demo-main-nodes` selected in Flows sidebar |
-| `canvas.png` | Full L→R flow graph on the canvas |
-| `inspector.png` | Inspector on the `http` or `extract` node |
-| `run-panel.png` | After a successful run — response/output visible |
+|------|-------|
+| `canvas-and-inspector.png` | Kitchen sink flow on the canvas, with the node palette, HTTP node inspector, and run logs visible |
+| `collections-and-requests.png` | Collections sidebar and a product request with its JSON body and successful response |
+| `form-editor.png` | Form field editor showing a select field populated from another form's data |
+| `local-variables.png` | Local environment variables and the linked secrets-file workflow |
 
-## Capture checklist
-
-1. Launch Quester Studio → **Open sample**
-2. Select flow **demo-main-nodes**, env **local**
-3. Arrange window for a clear shot of shell / canvas / inspector
-4. Run once, then capture the run panel
-5. Save into this folder with the filenames above
-6. Swap placeholders in `src/pages/docs.astro` for `<img>` tags
+When replacing a screenshot, preserve the filename or update the corresponding gallery entry as well.

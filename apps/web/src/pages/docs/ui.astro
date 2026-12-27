@@ -6,32 +6,32 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 
 const shots = [
 	{
-		id: "shell",
-		file: "shell.png",
-		title: "App shell",
+		id: "canvas-and-inspector",
+		file: "canvas-and-inspector.png",
+		title: "Canvas and node inspector",
 		caption:
-			"Quester Studio chrome with the sample workspace open and login-and-profile selected in the Flows sidebar.",
+			"Kitchen sink flow on the canvas, with the node palette, HTTP node inspector, and run logs visible.",
 	},
 	{
-		id: "canvas",
-		file: "canvas.png",
-		title: "Flow canvas",
+		id: "collections-and-requests",
+		file: "collections-and-requests.png",
+		title: "Collections and requests",
 		caption:
-			"login-and-profile graph: credentials → login → token extract → profile request, with assert on the profile step.",
+			"Collections sidebar and a product request with its JSON body and successful response.",
 	},
 	{
-		id: "inspector",
-		file: "inspector.png",
-		title: "Node inspector",
+		id: "form-editor",
+		file: "form-editor.png",
+		title: "Form editor",
 		caption:
-			"Inspector open on the http (or extract) node of demo-main-nodes, showing method/URL or JMESPath fields.",
+			"Form field editor showing a select field populated from another form's data.",
 	},
 	{
-		id: "run-panel",
-		file: "run-panel.png",
-		title: "Run panel",
+		id: "local-variables",
+		file: "local-variables.png",
+		title: "Local environment variables",
 		caption:
-			"After a successful run of demo-main-nodes — response / output visible in the run panel.",
+			"Local environment variables and the linked secrets-file workflow.",
 	},
 ];
 
@@ -44,13 +44,13 @@ const base = import.meta.env.BASE_URL;
 
 <DocsLayout
 	title="UI reference"
-	description="Quester Studio desktop UI reference — shell, canvas, inspector, and run panel."
+	description="Quester Studio desktop UI reference — flow editing, collections, forms, and local environment settings."
 >
 	<article>
 		<h1 class="text-3xl font-semibold tracking-tight">UI reference</h1>
 		<p class="mt-3 text-muted-foreground">
-			Desktop layout reference. Screenshots show the
-			<code class="rounded bg-muted px-1">login-and-profile</code> flow from the sample workspace.
+			Explore the desktop interface for building flows, managing API collections, editing forms,
+			and configuring local environment variables.
 		</p>
 
 		<div class="mt-10 space-y-12">
