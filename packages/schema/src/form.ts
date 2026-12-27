@@ -47,6 +47,9 @@ export const formFieldSchemaV1 = z.discriminatedUnion("type", [
 		type: z.literal("string"),
 	}),
 	formFieldBase.extend({
+		type: z.literal("password"),
+	}),
+	formFieldBase.extend({
 		type: z.literal("number"),
 	}),
 	formFieldBase.extend({

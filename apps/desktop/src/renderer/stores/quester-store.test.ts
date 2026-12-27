@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, mock, test } from "bun:test";
 import type {
 	EnvironmentV1,
 	FlowV1,
+	FormV1,
 	RequestV1,
 	SecretsV1,
 } from "@quester-studio/schema";
@@ -12,6 +13,7 @@ import {
 import {
 	createEnvEditorTab,
 	createFlowEditorTab,
+	createFormEditorTab,
 	createRequestEditorTab,
 	createSecretsEditorTab,
 	flowTabId,
@@ -1345,5 +1347,93 @@ describe("selectors", () => {
 		});
 		expect(formNode?.position).toEqual({ x: 10, y: 20 });
 		expect(useQuesterStore.getState().selectedNodeId).toBe(formNode?.id);
+	});
+
+	test("renameNode updates references and preserves the active selection", () => {
+		resetStore();
+		const tab = createFlowEditorTab({
+			...sampleFlow,
+			id: "main",
+			nodes: [
+				{ id: "start", type: "start", data: {} },
+				{
+					id: "http-1",
+					type: "http",
+					data: { url: "{{nodes.start.body.url}}" },
+				},
+				{ id: "merge-1", type: "merge", data: { sources: ["http-1"] } },
+			],
+			edges: [{ id: "e-1", source: "start", target: "http-1" }],
+		});
+		useQuesterStore.setState({
+			openTabs: [tab],
+			activeTabId: tab.id,
+			selectedNodeId: "http-1",
+			selectedNodeIds: ["http-1"],
+		});
+
+		expect(useQuesterStore.getState().renameNode("http-1", "login")).toBeNull();
+
+		const state = useQuesterStore.getState();
+		const renamedFlow = selectActiveFlowTab(state)?.flow;
+		expect(renamedFlow?.nodes[1]).toMatchObject({
+			id: "login",
+			data: { url: "{{nodes.start.body.url}}" },
+		});
+		expect(renamedFlow?.nodes[2]?.data.sources).toEqual(["login"]);
+		expect(renamedFlow?.edges[0]?.target).toBe("login");
+		expect(state.selectedNodeId).toBe("login");
+		expect(state.selectedNodeIds).toEqual(["login"]);
+		expect(selectActiveFlowTab(state)?.dirty).toBe(true);
+	});
+
+	test("form edits sync input bindings and labels in open flows", () => {
+		resetStore();
+		const form: FormV1 = {
+			version: "v1",
+			id: "search",
+			name: "Search",
+			inputs: [{ id: "query" }],
+			fields: [],
+		};
+		const flowTab = createFlowEditorTab({
+			...sampleFlow,
+			id: "main",
+			nodes: [
+				{
+					id: "prompt",
+					type: "form",
+					data: {
+						formId: "search",
+						label: "Search",
+						bindings: { query: "{{input.term}}" },
+					},
+				},
+			],
+		});
+		const formTab = createFormEditorTab(form);
+		useQuesterStore.setState({
+			openTabs: [flowTab, formTab],
+			activeTabId: formTab.id,
+		});
+
+		useQuesterStore.getState().handleFormChange({
+			...form,
+			name: "Product search",
+			inputs: [{ id: "search_term" }],
+		});
+
+		const state = useQuesterStore.getState();
+		const syncedFlow = state.openTabs.find(
+			(tab) => tab.id === flowTab.id && tab.kind === "flow",
+		);
+		expect(
+			syncedFlow?.kind === "flow" ? syncedFlow.flow.nodes[0]?.data : null,
+		).toEqual({
+			formId: "search",
+			label: "Product search",
+			bindings: { search_term: "{{input.term}}" },
+		});
+		expect(syncedFlow?.dirty).toBe(true);
 	});
 });

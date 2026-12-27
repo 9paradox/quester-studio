@@ -21,6 +21,16 @@ describe("formDefinitionSchemaV1", () => {
 		expect(result.success).toBe(true);
 	});
 
+	test("accepts password fields", () => {
+		const result = validateForm({
+			version: "v1",
+			id: "login",
+			name: "Login",
+			fields: [{ id: "password", type: "password", required: true }],
+		});
+		expect(result.success).toBe(true);
+	});
+
 	test("accepts select with optionsFrom", () => {
 		const result = validateForm({
 			version: "v1",

@@ -1,4 +1,5 @@
 import type { FormAwaitEvent } from "@quester-studio/api-contract";
+import { IconEye, IconEyeOff } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button.js";
@@ -165,6 +166,7 @@ function ResolvedFieldControl({
 	const label = field.label ?? field.id;
 	const disabled = field.readonly;
 	const controlId = `form-await-${field.id}`;
+	const [passwordVisible, setPasswordVisible] = useState(false);
 
 	return (
 		<div className="flex flex-col gap-1.5">
@@ -217,6 +219,31 @@ function ResolvedFieldControl({
 						))}
 					</SelectContent>
 				</Select>
+			) : field.type === "password" ? (
+				<div className="relative">
+					<Input
+						id={controlId}
+						type={passwordVisible ? "text" : "password"}
+						value={value == null ? "" : String(value)}
+						onChange={(e) => onChange(e.target.value)}
+						disabled={disabled}
+						placeholder={field.placeholder}
+						autoComplete="new-password"
+						className="pr-9"
+					/>
+					<Button
+						type="button"
+						variant="ghost"
+						size="icon-sm"
+						className="absolute top-1/2 right-1 -translate-y-1/2"
+						disabled={disabled}
+						aria-label={passwordVisible ? "Hide password" : "Show password"}
+						aria-pressed={passwordVisible}
+						onClick={() => setPasswordVisible((visible) => !visible)}
+					>
+						{passwordVisible ? <IconEyeOff /> : <IconEye />}
+					</Button>
+				</div>
 			) : field.type === "json" ? (
 				<Textarea
 					id={controlId}

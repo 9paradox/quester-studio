@@ -15,6 +15,7 @@ import {
 	mergeLiveReactFlowNode,
 	pruneRedundantFrameWiring,
 	reactFlowToFlow,
+	renameNodeInFlow,
 	reparentNodeInFlow,
 } from "./flowEditor.js";
 
@@ -40,6 +41,46 @@ const sampleFlow: FlowV1 = {
 		{ id: "e-1", source: "http-1", target: "extract-1", sourceHandle: null },
 	],
 };
+
+describe("renameNodeInFlow", () => {
+	test("updates graph links, frame links, merge sources, and template references", () => {
+		const flow: FlowV1 = {
+			...sampleFlow,
+			nodes: [
+				{ id: "frame", type: "try", data: {} },
+				{
+					id: "http-1",
+					type: "http",
+					data: { url: "{{nodes.http-1.body.url}}" },
+					parentId: "frame",
+				},
+				{
+					id: "merge-1",
+					type: "merge",
+					data: {
+						sources: ["http-1", "previous"],
+						value: "{{ nodes.http-1.body.id }}",
+					},
+				},
+			],
+			edges: [{ id: "edge", source: "frame", target: "http-1" }],
+		};
+		const renamed = renameNodeInFlow(flow, "http-1", "request");
+		expect(renamed.nodes[1]).toMatchObject({
+			id: "request",
+			parentId: "frame",
+			data: { url: "{{nodes.request.body.url}}" },
+		});
+		expect(renamed.nodes[2]?.data).toEqual({
+			sources: ["request", "previous"],
+			value: "{{ nodes.request.body.id }}",
+		});
+		expect(renamed.edges[0]).toMatchObject({
+			source: "frame",
+			target: "request",
+		});
+	});
+});
 
 describe("deleteNodesFromFlow", () => {
 	test("removes node and connected edges", () => {

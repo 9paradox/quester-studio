@@ -784,7 +784,7 @@ function FlowCanvasInner({
 					) : null}
 					<Panel
 						position="bottom-right"
-						className="m-3 flex flex-col overflow-hidden rounded-md border border-border bg-background/95 p-0 shadow-sm backdrop-blur-sm"
+						className="m-3 mb-10 flex flex-col overflow-hidden rounded-md border border-border bg-background/95 p-0 shadow-sm backdrop-blur-sm"
 					>
 						<Tooltip>
 							<TooltipTrigger

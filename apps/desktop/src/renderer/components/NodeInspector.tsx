@@ -10,6 +10,7 @@ import {
 	NOTE_FONT_SIZE_MIN,
 } from "@quester-studio/schema";
 import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import {
 	AssertChecksEditor,
@@ -46,6 +47,7 @@ import {
 } from "@/lib/httpBodyType.js";
 import { getNodePresentation } from "@/lib/nodeCatalog.js";
 import { getNodeFieldErrors } from "@/lib/nodeFieldErrors.js";
+import { nodeIdValidationError } from "@/lib/nodeIdValidation.js";
 import { loopKeysForNode } from "@/lib/templates.js";
 import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
@@ -80,8 +82,10 @@ function parseRunInputJson(text: string): unknown {
 
 export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 	const data = node.data as Record<string, unknown>;
+	const flowTab = useQuesterStore(selectActiveFlowTab);
 	const inputJson = useQuesterStore((s) => s.inputJson);
 	const setInputJson = useQuesterStore((s) => s.setInputJson);
+	const renameNode = useQuesterStore((s) => s.renameNode);
 	const flows = useQuesterStore((s) => s.flows);
 	const forms = useQuesterStore((s) => s.forms);
 	const formDefinition = useQuesterStore((s) => {
@@ -103,9 +107,25 @@ export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 		}),
 	);
 	const fieldErrors = getNodeFieldErrors(node.type, data);
+	const [nodeIdDraft, setNodeIdDraft] = useState(node.id);
+	const [nodeIdError, setNodeIdError] = useState<string | null>(null);
+
+	useEffect(() => {
+		setNodeIdDraft(node.id);
+		setNodeIdError(null);
+	}, [node.id]);
 
 	const setField = (key: string, value: unknown) => {
 		onUpdate({ ...data, [key]: value });
+	};
+	const validateNodeIdDraft = (value: string) =>
+		nodeIdValidationError(value, flowTab?.flow.nodes ?? [], node.id);
+	const commitNodeId = () => {
+		const error = validateNodeIdDraft(nodeIdDraft);
+		setNodeIdError(error);
+		if (error || nodeIdDraft === node.id) return;
+		const renameError = renameNode(node.id, nodeIdDraft);
+		if (renameError) setNodeIdError(renameError);
 	};
 
 	const headers =
@@ -128,6 +148,33 @@ export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 
 	return (
 		<div className="flex flex-col gap-4">
+			<div className="flex flex-col gap-1.5">
+				<Label htmlFor="inspector-node-id" className="text-xs">
+					Node ID
+				</Label>
+				<Input
+					id="inspector-node-id"
+					value={nodeIdDraft}
+					onChange={(event) => {
+						setNodeIdDraft(event.target.value);
+						setNodeIdError(validateNodeIdDraft(event.target.value));
+					}}
+					onBlur={commitNodeId}
+					onKeyDown={(event) => {
+						if (event.key === "Enter") event.currentTarget.blur();
+					}}
+					aria-invalid={Boolean(nodeIdError)}
+					className="font-mono"
+				/>
+				{nodeIdError ? (
+					<p className="text-xs text-destructive">{nodeIdError}</p>
+				) : (
+					<p className="text-xs text-muted-foreground">
+						Used in references such as{" "}
+						<code className="font-mono text-3xs">{"{{nodes.id}}"}</code>.
+					</p>
+				)}
+			</div>
 			<div className="flex items-start gap-2">
 				{Icon ? (
 					<span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md bg-muted">

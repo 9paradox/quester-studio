@@ -48,6 +48,7 @@ function InspectorPanelBody() {
 					</div>
 				) : selectedNode ? (
 					<NodeInspector
+						key={`${flowTab?.flowId}:${selectedNode.id}`}
 						node={selectedNode}
 						onUpdate={(data: Record<string, unknown>) =>
 							handleUpdateNode(selectedNode.id, data)

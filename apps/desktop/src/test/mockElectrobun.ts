@@ -7,6 +7,17 @@ import type {
 } from "@quester-studio/schema";
 import { FORM_VERSION } from "@quester-studio/schema";
 
+const closeRequestListeners = new Set<() => void>();
+
+export function requestMockWindowClose() {
+	for (const listener of closeRequestListeners) listener();
+}
+
+function onMockCloseRequested(listener: () => void) {
+	closeRequestListeners.add(listener);
+	return () => closeRequestListeners.delete(listener);
+}
+
 export const SMOKE_WORKSPACE = "/smoke/workspace";
 
 export const smokeManifest: WorkspaceV1 = {
@@ -59,7 +70,10 @@ export const smokeEnvironment: EnvironmentV1 = {
 	variables: { API_BASE: "https://example.com" },
 };
 
-const rpc = {
+export const mockRpc = {
+	rendererReady: async () => ({ ok: true as const }),
+	confirmWindowClose: async () => ({ ok: true as const }),
+	cancelWindowClose: async () => ({ ok: true as const }),
 	getDefaultWorkspace: async () => SMOKE_WORKSPACE,
 	pickWorkspaceFolder: async () => null,
 	pickCollectionFile: async () => null,
@@ -165,13 +179,14 @@ const rpc = {
 /** Call before importing AppShell / quester-store in smoke tests. */
 export function mockDesktopRpc() {
 	mock.module("@/lib/quester-client.js", () => ({
-		getQuesterClient: () => rpc,
+		getQuesterClient: () => mockRpc,
 		setQuesterClient: () => {},
 		resetQuesterClientForTests: () => {},
 	}));
 	mock.module("@/lib/electrobun.js", () => ({
-		desktopRpc: rpc,
+		desktopRpc: mockRpc,
 		onNodeRunStatus: () => () => {},
 		onFormAwait: () => () => {},
+		onCloseRequested: onMockCloseRequested,
 	}));
 }

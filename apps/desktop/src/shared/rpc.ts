@@ -41,6 +41,18 @@ export type {
 export type DesktopRPC = {
 	bun: RPCSchema<{
 		requests: {
+			rendererReady: {
+				params: Record<string, never>;
+				response: { ok: true };
+			};
+			confirmWindowClose: {
+				params: Record<string, never>;
+				response: { ok: true };
+			};
+			cancelWindowClose: {
+				params: Record<string, never>;
+				response: { ok: true };
+			};
 			getDefaultWorkspace: {
 				params: Record<string, never>;
 				response: string;
@@ -273,13 +285,16 @@ export type DesktopRPC = {
 				response: { ok: true; dark: boolean; theme: ThemePreference };
 			};
 		};
-		messages: Record<string, never>;
+		messages: {
+			closeRequested: Record<string, never>;
+		};
 	}>;
 	webview: RPCSchema<{
 		requests: Record<string, never>;
 		messages: {
 			nodeRunStatus: NodeRunStatusEvent;
 			formAwait: FormAwaitEvent;
+			closeRequested: Record<string, never>;
 		};
 	}>;
 };
