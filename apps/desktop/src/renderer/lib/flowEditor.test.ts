@@ -911,8 +911,7 @@ describe("json node size mapping", () => {
 					type: "http",
 					position: { x: 0, y: 0 },
 					data: {},
-					width: 248,
-					height: 96,
+					measured: { width: 248, height: 96 },
 				},
 			],
 			[],
@@ -921,24 +920,20 @@ describe("json node size mapping", () => {
 		expect(roundTrip.nodes[0]?.height).toBeUndefined();
 	});
 
-	test("mergeLiveReactFlowNode keeps measured size for the selection bounds box", () => {
+	test("mergeLiveReactFlowNode keeps measured dimensions for the selection bounds box", () => {
 		const mapped = flowToReactFlow(sampleFlow).nodes[1];
 		expect(mapped).toBeDefined();
 		if (!mapped) return;
 		const existing = {
 			...mapped,
-			width: 248,
-			height: 96,
+			measured: { width: 248, height: 96 },
 			position: { x: 40, y: 80 },
-			positionAbsolute: { x: 40, y: 80 },
 			selected: true,
 		};
 		const merged = mergeLiveReactFlowNode(mapped, existing);
-		expect(merged.width).toBe(248);
-		expect(merged.height).toBe(96);
+		expect(merged.measured).toEqual({ width: 248, height: 96 });
 		expect(merged.position).toEqual({ x: 40, y: 80 });
 		expect(merged.selected).toBe(true);
-		expect(merged.positionAbsolute).toEqual({ x: 40, y: 80 });
 	});
 
 	test("mergeLiveReactFlowNode prefers explicit flow sizes over live measure", () => {

@@ -1,6 +1,6 @@
 import type { BuiltinNodeType, FlowV1 } from "@quester-studio/schema";
+import type { Edge, Node } from "@xyflow/react";
 import type { CSSProperties } from "react";
-import type { Edge, Node } from "reactflow";
 import { defaultNodeData, newNodeId } from "./nodeCatalog.js";
 
 const JSON_NODE_DEFAULT_WIDTH = 280;
@@ -225,8 +225,8 @@ export function flowToReactFlow(flow: FlowV1): {
 
 /**
  * Keep RF-measured width/height when re-applying flow JSON.
- * The multi-select box (`getNodesBounds`) uses `node.width`/`node.height`;
- * dropping them makes the blue rect sit on node origins instead of the cards.
+ * React Flow 12+ stores measurements in `node.measured`; dropping them makes
+ * the multi-select bounds fall back to node origins instead of the cards.
  */
 export function mergeLiveReactFlowNode(mapped: Node, existing: Node): Node {
 	const width = mapped.width ?? existing.width;
@@ -236,11 +236,11 @@ export function mergeLiveReactFlowNode(mapped: Node, existing: Node): Node {
 		position: existing.position,
 		selected: existing.selected,
 		dragging: existing.dragging,
-		...(existing.positionAbsolute
-			? { positionAbsolute: existing.positionAbsolute }
-			: {}),
 		...(width != null ? { width } : {}),
 		...(height != null ? { height } : {}),
+		...((mapped.measured ?? existing.measured)
+			? { measured: mapped.measured ?? existing.measured }
+			: {}),
 	};
 }
 

@@ -460,18 +460,40 @@ bun run --filter @quester-studio/desktop build
 
 ---
 
-## Phase 6 — SKIPPED FOR NOW — Optional Future Migration (`reactflow` v11 → `@xyflow/react` v12+)
+## Phase 6 — COMPLETED — React Flow v11 → v13 Migration
 
-> **Status:** Skipped. Do not run the migration commands below until this phase is approved.
+> **Status:** Completed on 2026-12-27. Migrated to the then-current stable `@xyflow/react` `13.1.0`; no flow schema or persisted document format change was needed.
 
-`apps/desktop/package.json` currently uses the legacy `reactflow` `^11.11.4` and `@reactflow/node-resizer` `2.2.14` packages. When you're ready for newer canvas features and performance:
+Removed `reactflow` `^11.11.4` and `@reactflow/node-resizer` `2.2.14`, and added `@xyflow/react` `^13.1.0`. Node resizers now come from the consolidated package.
+
+Migration details:
+
+- Updated imports to `@xyflow/react`, using its `style.css` with an explicit Tailwind CSS layer order.
+- Changed controlled node/edge change handlers to use v13 `NodeChangeset` / `EdgeChangeset` and `changes.applyTo(...)`.
+- Updated node component props to v13's `NodeProps<Node<Data>>` form and renamed `edgesUpdatable` to `edgesReconnectable`.
+- Preserved measured dimensions in `Node.measured` when merging live nodes; unsized nodes do not persist measured dimensions into flow JSON.
+- Removed the old direct `useStoreApi().updateNodeDimensions(...)` workaround because v13's public store API no longer exposes that internal mutator. Node sizing now uses React Flow's native measurement; interactive resizing was verified in the mock web UI.
+- Set an explicit root `.light` class alongside `.dark` so React Flow v13's `light-dark()` canvas colors follow the selected app theme instead of the operating system color scheme.
+- Dropped preservation of the internal `positionAbsolute` field; v13 computes absolute positions from node positions and parent relationships.
+- Removed `proOptions.hideAttribution`; the canvas now displays React Flow attribution unless a Pro license is configured.
+
+Verification:
 
 ```powershell
-bun remove --cwd apps/desktop reactflow @reactflow/node-resizer
-bun add --cwd apps/desktop @xyflow/react
+bun run --filter @quester-studio/desktop lint
+bun run --filter @quester-studio/desktop typecheck
+bun run --filter @quester-studio/desktop test
+bun run --filter @quester-studio/desktop build
+bun run --filter @quester-studio/desktop build:web
+bun run --filter @quester-studio/desktop dev:web:mock -- --host 127.0.0.1 --port 4178 --strictPort
 ```
 
-Then follow the official React Flow v12 migration guide (imports move from `reactflow` / `@reactflow/node-resizer` to `@xyflow/react`, CSS import becomes `@xyflow/react/dist/style.css`, and several hook/node types were updated).
+- Desktop lint and typecheck: **PASS**.
+- Desktop tests: **PASS**, 310/310 across 45 files.
+- Theme regression tests: **PASS**, 4/4; explicit light, dark, and system preferences apply the matching root class.
+- Desktop and web builds: **PASS**. Vite reports chunk-size and dynamic-import warnings plus a module-directive warning from the new `react-compiler-runtime` dependency.
+- Mock web UI: **PASS** - HTTP 200; opened the mock flow, added and selected a JSON node, and resized it interactively. Confirmed the canvas color scheme follows light and dark preferences, and the Forms screen retained dark theme tokens. The UI showed the expected unsaved state and React Flow attribution.
+- Native Electrobun packaging (`build:app`) was not run.
 
 ---
 
@@ -501,7 +523,7 @@ Confirm:
 - [x] All applicable package and app `lint`, `typecheck`, `build`, and `test` scripts pass: **PASS** - `bun run check` passed; all six library builds and web/desktop production builds passed. The web app has no separate typecheck/test scripts.
 - [x] `apps/web` builds and renders routes/docs/fonts: **PASS** - 44 static pages built.
 - [x] `apps/desktop` production builds and smoke tests pass: **PASS** - standard and web builds passed; 6/6 smoke tests passed. Vite emits existing config-loader, chunk-size, and dynamic-import warnings.
-- [ ] Desktop interactive development/package checks: **PARTIAL** - `dev:web` returned HTTP 200, but Vite logged an Electrobun web-stub error during startup; browser-level verification did not complete. `dev` and `build:app` were not run because ignored packaging outputs already exist. No `patch-electrobun-win.mjs` is present in `apps/desktop/scripts/`.
+- [ ] Desktop interactive development/package checks: **PARTIAL** - React Flow v13 mock-web interaction was verified in Phase 6. Native Electrobun `dev` and `build:app` were not run because ignored packaging outputs already exist. No `patch-electrobun-win.mjs` is present in `apps/desktop/scripts/`.
 - [x] `schemas/` emitted JSON schemas are up to date after the Zod 4 upgrade: **PASS** - schema build re-emitted all schemas with no tracked schema changes.
 - [x] Temporary `audit-before.txt` is absent: **PASS** - no baseline file exists in the worktree.
 

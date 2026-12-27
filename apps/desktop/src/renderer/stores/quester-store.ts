@@ -7,7 +7,7 @@ import type {
 	WorkspaceV1,
 } from "@quester-studio/schema";
 import { SECRETS_VERSION } from "@quester-studio/schema";
-import type { Edge, Node } from "reactflow";
+import type { Edge, Node } from "@xyflow/react";
 import { toast } from "sonner";
 import { create } from "zustand";
 import { promptConfirm } from "@/lib/confirmPrompt.js";

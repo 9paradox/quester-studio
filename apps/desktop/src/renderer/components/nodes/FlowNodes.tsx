@@ -1,19 +1,23 @@
-import { NodeResizer } from "@reactflow/node-resizer";
-import type { NodeProps } from "reactflow";
+import { NOTE_FONT_SIZE_DEFAULT } from "@quester-studio/schema";
+import {
+	Handle,
+	type Node,
+	type NodeProps,
+	NodeResizer,
+	Position,
+	useEdges,
+} from "@xyflow/react";
 import {
 	formatAssertCheckSummary,
 	normalizeAssertChecks,
 } from "@/components/AssertChecksEditor.js";
+import { getNodePresentation } from "@/lib/nodeCatalog.js";
+import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import {
 	selectActiveFlowRun,
 	selectNodeRunStatus,
 } from "@/stores/selectors.js";
-import "@reactflow/node-resizer/dist/style.css";
-import { NOTE_FONT_SIZE_DEFAULT } from "@quester-studio/schema";
-import { Handle, Position, useEdges } from "reactflow";
-import { getNodePresentation } from "@/lib/nodeCatalog.js";
-import { cn } from "@/lib/utils.js";
 import {
 	BaseFlowNode,
 	type FlowNodeData,
@@ -284,7 +288,11 @@ function FrameContainerShell({
 	);
 }
 
-export function StartFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function StartFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -303,7 +311,11 @@ export function StartFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function InputFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function InputFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -322,7 +334,11 @@ export function InputFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function HttpFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function HttpFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const method = String(data.method ?? "GET");
@@ -349,7 +365,7 @@ export function BearerFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -370,7 +386,7 @@ export function BasicAuthFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -391,7 +407,7 @@ export function ApiKeyFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const name = String(data.name ?? "X-Api-Key");
@@ -415,7 +431,7 @@ export function ExtractFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -436,7 +452,7 @@ export function TemplateFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const template = String(data.template ?? "");
@@ -455,7 +471,11 @@ export function TemplateFlowNode({
 	);
 }
 
-export function SetFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function SetFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const vars = data.variables as Record<string, unknown> | undefined;
@@ -473,7 +493,11 @@ export function SetFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function IfFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function IfFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const checks = Array.isArray(data.checks)
@@ -549,7 +573,7 @@ export function SwitchFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const expression =
@@ -578,7 +602,11 @@ export function SwitchFlowNode({
 	);
 }
 
-export function DelayFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function DelayFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const ms = typeof data.ms === "number" ? data.ms : 0;
@@ -606,7 +634,7 @@ export function ForeachFlowNode({
 	data,
 	selected,
 	parentId,
-}: NodeProps<FlowNodeData> & { parentId?: string }) {
+}: NodeProps<Node<FlowNodeData>> & { parentId?: string }) {
 	const runStatus = useNodeRunStatus(id);
 	const items =
 		typeof data.items === "string" && data.items.length > 0
@@ -635,7 +663,7 @@ export function TryFlowNode({
 	data,
 	selected,
 	parentId,
-}: NodeProps<FlowNodeData> & { parentId?: string }) {
+}: NodeProps<Node<FlowNodeData>> & { parentId?: string }) {
 	const runStatus = useNodeRunStatus(id);
 	return (
 		<FrameContainerShell
@@ -658,7 +686,7 @@ export function SubflowFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const flowId =
@@ -681,7 +709,11 @@ export function SubflowFlowNode({
 	);
 }
 
-export function FormFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function FormFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const formId =
@@ -708,7 +740,7 @@ export function OutputFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	return (
@@ -729,7 +761,7 @@ export function AssertFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const checks = normalizeAssertChecks(data.checks);
@@ -755,7 +787,7 @@ export function TransformFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const map = data.map as Record<string, unknown> | undefined;
@@ -774,7 +806,11 @@ export function TransformFlowNode({
 	);
 }
 
-export function MergeFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function MergeFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const sources = Array.isArray(data.sources) ? data.sources : [];
@@ -792,7 +828,11 @@ export function MergeFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function JoinFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function JoinFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const ins = edges.filter((e) => e.target === id).length;
@@ -810,7 +850,11 @@ export function JoinFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function JsonFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function JsonFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const output = useQuesterStore(
@@ -852,7 +896,7 @@ export function InspectFlowNode({
 	id,
 	data,
 	selected,
-}: NodeProps<FlowNodeData>) {
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const output = useQuesterStore(
@@ -890,7 +934,11 @@ export function InspectFlowNode({
 	);
 }
 
-export function LogFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function LogFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const edges = useEdges();
 	const runStatus = useNodeRunStatus(id);
 	const message = String(data.message ?? "");
@@ -912,7 +960,11 @@ export function LogFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
 	);
 }
 
-export function NoteFlowNode({ id, data, selected }: NodeProps<FlowNodeData>) {
+export function NoteFlowNode({
+	id,
+	data,
+	selected,
+}: NodeProps<Node<FlowNodeData>>) {
 	const text = typeof data.text === "string" ? data.text : "";
 	const fontSize =
 		typeof data.fontSize === "number" && Number.isFinite(data.fontSize)

@@ -6,16 +6,15 @@ import {
 	IconForms,
 	IconLoader2,
 } from "@tabler/icons-react";
+import { Handle, Position, useUpdateNodeInternals } from "@xyflow/react";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { Handle, Position, useUpdateNodeInternals } from "reactflow";
 import { Badge } from "@/components/ui/badge.js";
 import {
 	Tooltip,
 	TooltipContent,
 	TooltipTrigger,
 } from "@/components/ui/tooltip.js";
-import { useSyncNodeMeasuredSize } from "@/hooks/use-sync-node-measured-size.js";
 import { getNodePresentation } from "@/lib/nodeCatalog.js";
 import { cn } from "@/lib/utils.js";
 import type { NodeRunStatus } from "../../shared/rpc.js";
@@ -90,7 +89,6 @@ export function BaseFlowNode({
 	const presentation = getNodePresentation(type);
 	const TypeIcon = presentation.icon;
 	const updateNodeInternals = useUpdateNodeInternals();
-	const sizeRef = useSyncNodeMeasuredSize(nodeId);
 	const labeledSources = sourcePorts.some((p) => Boolean(p.label ?? p.id));
 	const headerPad =
 		sourcePortPlacement === "header" && sourcePorts.length > 0
@@ -125,7 +123,6 @@ export function BaseFlowNode({
 
 	return (
 		<div
-			ref={sizeRef}
 			className={cn(
 				"relative rounded-lg border bg-card text-card-foreground transition-[box-shadow,opacity,transform] duration-200",
 				sourcePortPlacement === "header"
