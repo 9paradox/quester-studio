@@ -20,6 +20,8 @@
 		"version": "changeset version",
 		"release:pkgs": "changeset publish",
 		"dev": "turbo run dev",
+		"try:desktop": "bun run build:pkgs && bun run --filter @quester-studio/desktop dev",
+		"hmr:desktop": "bun run build:pkgs && bun run --filter @quester-studio/desktop dev:hmr",
 		"turbo:build": "turbo run build",
 		"prepare": "lefthook install"
 	},
