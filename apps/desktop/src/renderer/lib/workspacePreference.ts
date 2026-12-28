@@ -56,6 +56,22 @@ export function rememberWorkspacePath(path: string): string[] {
 	return next;
 }
 
+/** Remove one path from recent history and stop restoring it at startup. */
+export function forgetWorkspacePath(path: string): string[] {
+	const next = readRecentWorkspacePaths().filter(
+		(p) => p.toLowerCase() !== path.trim().toLowerCase(),
+	);
+	try {
+		localStorage.setItem(RECENTS_KEY, JSON.stringify(next));
+		if (readLastWorkspacePath()?.toLowerCase() === path.trim().toLowerCase()) {
+			localStorage.removeItem(LAST_KEY);
+		}
+	} catch {
+		/* ignore */
+	}
+	return next;
+}
+
 export function clearLastWorkspacePath(): void {
 	writeLastWorkspacePath(null);
 }

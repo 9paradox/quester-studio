@@ -66,6 +66,7 @@ import {
 } from "@/lib/runHistory.js";
 import {
 	clearLastWorkspacePath,
+	forgetWorkspacePath,
 	readRecentWorkspacePaths,
 	rememberWorkspacePath,
 } from "@/lib/workspacePreference.js";
@@ -329,6 +330,7 @@ export type QuesterState = {
 	pathIndexStatus: PathIndexStatus;
 	isLoading: boolean;
 	loadError: string | null;
+	loadErrorPath: string | null;
 	/** Active form await prompt for the in-flight flow run (null when idle). */
 	pendingFormAwait: FormAwaitEvent | null;
 
@@ -431,6 +433,7 @@ export type QuesterState = {
 	createWorkspaceViaPicker: () => Promise<void>;
 	openSampleWorkspace: () => Promise<void>;
 	openRecentWorkspace: (path: string) => Promise<void>;
+	forgetRecentWorkspace: (path: string) => void;
 	updateActiveFlow: (
 		updater: (flow: FlowV1) => FlowV1,
 		dirty?: boolean,
@@ -506,6 +509,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 	pathIndexStatus: "idle",
 	isLoading: true,
 	loadError: null,
+	loadErrorPath: null,
 	pendingFormAwait: null,
 
 	openTabs: [],
@@ -702,7 +706,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		});
 	},
 	clearLoadError: () => {
-		set({ loadError: null });
+		set({ loadError: null, loadErrorPath: null });
 	},
 
 	handleActivityView: (view) => {
@@ -975,6 +979,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		set({
 			isLoading: true,
 			loadError: null,
+			loadErrorPath: null,
 			runByFlowId: {},
 			requestByPath: {},
 			consoleByFlowId: { [APP_CONSOLE_KEY]: [...DEFAULT_CONSOLE_LINES] },
@@ -1005,10 +1010,21 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 				await loadFlow(firstFlow.id, path);
 			}
 		} catch (err) {
+			const message =
+				err instanceof Error ? err.message : "Failed to load workspace";
+			const showRecentError =
+				!get().workspacePath &&
+				get().recentWorkspacePaths.some(
+					(recentPath) =>
+						recentPath.toLowerCase() === path.trim().toLowerCase(),
+				);
 			set({
-				loadError:
-					err instanceof Error ? err.message : "Failed to load workspace",
+				loadError: message,
+				loadErrorPath: showRecentError ? path : null,
 			});
+			if (!showRecentError) {
+				toast.error("Could not open workspace", { description: message });
+			}
 		} finally {
 			set({ isLoading: false });
 		}
@@ -1050,6 +1066,7 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 			requestByPath: {},
 			consoleByFlowId: { [APP_CONSOLE_KEY]: [...DEFAULT_CONSOLE_LINES] },
 			loadError: null,
+			loadErrorPath: null,
 			isLoading: false,
 		});
 	},
@@ -1083,6 +1100,15 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 
 	openRecentWorkspace: async (path) => {
 		await get().loadWorkspace(path);
+	},
+
+	forgetRecentWorkspace: (path) => {
+		set((s) => ({
+			recentWorkspacePaths: forgetWorkspacePath(path),
+			...(s.loadErrorPath?.toLowerCase() === path.trim().toLowerCase()
+				? { loadError: null, loadErrorPath: null }
+				: {}),
+		}));
 	},
 
 	updateActiveFlow: (updater, dirty = true) => {
