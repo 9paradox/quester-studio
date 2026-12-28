@@ -175,7 +175,7 @@ Do not put execution logic in schema or UI in engine. Flow `http` nodes run only
 
 ## Releases
 
-See [CHANGELOG.md](./CHANGELOG.md) and [ROADMAP.md](./ROADMAP.md). Release process is documented in `.cursor/skills/release-workflow/SKILL.md` for maintainers.
+See [CHANGELOG.md](./CHANGELOG.md) and [ROADMAP.md](./ROADMAP.md). Release process is documented in `.agents/skills/release-workflow/SKILL.md` for maintainers.
 
 ## Questions
 

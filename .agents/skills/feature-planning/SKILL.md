@@ -52,7 +52,7 @@ PR must include:
 | v0.6.x | **Current** — priority polish (see ROADMAP.md); no version jumps |
 | v0.9+ | Only when desktop → web → docs are properly polished |
 
-Work from ROADMAP priority todos and **one plan file at a time** in [.cursor/plans/](../../.cursor/plans/README.md). Prefer patch releases on the current minor line.
+Work from ROADMAP priority todos and **one plan file at a time** in [plans/](../../plans/README.md). Prefer patch releases on the current minor line.
 
 Before coding a slice: open the matching `NN-*.md` plan, confirm dependencies, then branch.
 

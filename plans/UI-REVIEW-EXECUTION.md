@@ -6,7 +6,7 @@ one task at a time, by a small/cheap model.
 
 **After 18–21 landed:** keep the *product* lessons (focus rings, labelled fields, type-scale
 tokens, narrow zustand selectors) on all later desktop UI work. That standing list lives in
-`.cursor/rules/desktop-ui-review.mdc`. This file’s “never change behaviour / exact smoke strings”
+`apps/desktop/src/renderer/AGENTS.md`. This file’s “never change behaviour / exact smoke strings”
 rules applied **only while executing 18–21**. Later plans may change copy and behaviour on purpose
 (update the smoke test in the same change).
 

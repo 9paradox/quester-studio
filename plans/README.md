@@ -1,6 +1,6 @@
 # Plans index (0.6.x)
 
-Open **one plan at a time**, in priority order. Source of truth for checkboxes: [ROADMAP.md](../../ROADMAP.md) and [BUGS.md](../../BUGS.md). Update both when a plan lands.
+Open **one plan at a time**, in priority order. Source of truth for checkboxes: [ROADMAP.md](../ROADMAP.md) and [BUGS.md](../BUGS.md). Update both when a plan lands.
 
 **Fully complete** (work + user X/Y/Z): **01**, **02**, **04**, **05**, **06**, **07**, **09**, **09b**, **10**, **12**, **18**, **19**, **20**, **21**.
 
@@ -33,7 +33,7 @@ Open **one plan at a time**, in priority order. Source of truth for checkboxes: 
 
 Plans 18–21 shipped the desktop UI bar (focus, labelling, tokens, selector narrowing).
 **Keep applying those lessons on every later renderer change** — see
-`.cursor/rules/desktop-ui-review.mdc` and skill `quester-desktop`.
+`apps/desktop/src/renderer/AGENTS.md` and skill `quester-desktop`.
 The mechanical one-task contract in [UI-REVIEW-EXECUTION.md](./UI-REVIEW-EXECUTION.md) was only
 for executing 18–21; do not use it to freeze empty-state copy when a later plan (e.g. 06) is
 supposed to change that copy.
@@ -49,7 +49,7 @@ supposed to change that copy.
 
 ## Skills
 
-- Monorepo / engine — `.cursor/skills/quester-studio`
-- Desktop — `.cursor/skills/quester-desktop`
-- New node — `.cursor/skills/add-flow-node`
-- Security-sensitive — `.cursor/skills/security-review`
+- Monorepo / engine — `.agents/skills/quester-studio`
+- Desktop — `.agents/skills/quester-desktop`
+- New node — `.agents/skills/add-flow-node`
+- Security-sensitive — `.agents/skills/security-review`

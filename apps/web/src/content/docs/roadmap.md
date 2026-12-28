@@ -11,10 +11,10 @@ Work follows the repo roadmap on the **current minor line** (no version jumps). 
 
 1. **Performance** — desktop canvas, large JSON, engine/IPC.
 2. **Desktop UX** — remaining polish after viewers / run UX / canvas.
-3. **Web + docs** — site/guide/Try stay aligned with the product ([plan 16](https://github.com/9paradox/quester-studio/blob/main/.cursor/plans/16-web-and-docs.md)).
+3. **Web + docs** — site/guide/Try stay aligned with the product ([plan 16](https://github.com/9paradox/quester-studio/blob/main/plans/16-web-and-docs.md)).
 4. Later tracks: auth/HTTP nodes, data helpers, forms, `code` node, AI options, MCP.
 
-Source of truth: [ROADMAP.md](https://github.com/9paradox/quester-studio/blob/main/ROADMAP.md). Plan files: `.cursor/plans/` in the repo.
+Source of truth: [ROADMAP.md](https://github.com/9paradox/quester-studio/blob/main/ROADMAP.md). Plan files: `plans/` in the repo.
 
 ## Shipped — v0.6.6
 

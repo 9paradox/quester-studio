@@ -215,7 +215,7 @@ CLI `loadSecrets(wsPath, env)` omits `manifest.environmentsDir`. CLI does not sh
 
 **Example:** Template body `<%= Bun.spawnSync(["whoami"]).stdout.toString() %>` (or other process JS) runs in-process when the node executes — far beyond `{{vars.name}}` substitution. Imported “untrusted” flows get the same power.
 
-**Fix direction (decided: A + C):** Document eta-as-code in `SECURITY.md`. Add `mode: "eta" | "safe"` on the template node (default `"eta"` for back-compat); `"safe"` = `{{…}}` interpolation only and reject Eta tags. Import → force/warn `safe` is optional follow-up. No sandbox claim — isolation is plan 13. See `.cursor/plans/02-stability-medium.md`.
+**Fix direction (decided: A + C):** Document eta-as-code in `SECURITY.md`. Add `mode: "eta" | "safe"` on the template node (default `"eta"` for back-compat); `"safe"` = `{{…}}` interpolation only and reject Eta tags. Import → force/warn `safe` is optional follow-up. No sandbox claim — isolation is plan 13. See `plans/02-stability-medium.md`.
 
 ---
 

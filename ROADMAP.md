@@ -6,7 +6,7 @@
 
 **Now:** v0.6.6 — stay on **0.6.x** / slow **0.x.x**. No jumps to 0.7 / 0.8 / 0.9 until polished end-to-end (desktop → web → docs).
 
-**Build plans:** open one at a time by priority — [.cursor/plans/](./.cursor/plans/README.md) (starts with `01-stability-critical`).
+**Build plans:** open one at a time by priority — [plans/](./plans/README.md) (starts with `01-stability-critical`).
 
 ## Todos (priority order)
 

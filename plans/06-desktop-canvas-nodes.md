@@ -50,4 +50,4 @@ Do not treat the plan as fully closed until the user confirms (or explicitly ski
 `quester-desktop`, `shadcn-ui`
 
 Standing UI bar from plans 18–21 (focus, labels, tokens, selectors) applies — see
-`.cursor/rules/desktop-ui-review.mdc`.
+`apps/desktop/src/renderer/AGENTS.md`.
