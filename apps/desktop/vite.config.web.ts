@@ -1,7 +1,12 @@
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin, type PluginOption } from "vite";
+
+const packageJson = JSON.parse(
+	readFileSync(resolve(import.meta.dirname, "package.json"), "utf8"),
+) as { version: string };
 
 function webIndexPlugin(): Plugin {
 	return {
@@ -45,6 +50,7 @@ export default defineConfig(({ mode }) => {
 			},
 		},
 		define: {
+			"import.meta.env.VITE_APP_VERSION": JSON.stringify(packageJson.version),
 			"import.meta.env.VITE_QUESTER_MODE": JSON.stringify("web"),
 			"import.meta.env.VITE_QUESTER_CLIENT": JSON.stringify(
 				useMock ? "mock" : "http",

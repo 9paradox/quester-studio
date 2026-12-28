@@ -17,7 +17,7 @@ done
 
 create_issue \
   "Desktop: Electrobun IPC for main-process RPCs" \
-  "Expose openWorkspace, listFlows, executeFlowRpc to renderer via Electrobun RPC.\n\nSee .cursor/skills/quester-desktop/SKILL.md" \
+  "Expose openWorkspace, listFlows, executeFlowRpc to renderer via Electrobun RPC.\n\nSee .agents/skills/quester-desktop/SKILL.md" \
   "type:feature,area:desktop,priority:high" \
   "v0.2.0"
 

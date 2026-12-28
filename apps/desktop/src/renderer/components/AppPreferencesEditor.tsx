@@ -157,7 +157,10 @@ export function AppPreferencesEditor() {
 			{category === "about" ? (
 				<SettingsSection title="About">
 					<div className="flex flex-col gap-1 text-xs text-muted-foreground">
-						<p className="text-sm font-medium text-foreground">Quester</p>
+						<p className="text-sm font-medium text-foreground">
+							Quester Studio
+						</p>
+						<p>Version {import.meta.env.VITE_APP_VERSION ?? "Development"}</p>
 						<p>Local-first visual API flows.</p>
 						<p>Unsigned development builds — see SECURITY.md.</p>
 					</div>
