@@ -1,0 +1,158 @@
+{
+	"id": "product-lookup",
+	"version": "v1",
+	"name": "Product lookup demo",
+	"description": "Starter flow for a short build-on-camera demo: product search and a status check, ready to extend with product selection and details.",
+	"nodes": [
+		{
+			"id": "start",
+			"type": "start",
+			"data": {
+				"label": "Start"
+			},
+			"position": {
+				"x": 1.1161600314913613,
+				"y": -89.92896648722217
+			}
+		},
+		{
+			"id": "searchForm",
+			"type": "form",
+			"data": {
+				"formId": "search-products",
+				"label": "Product name"
+			},
+			"position": {
+				"x": 259.83394250249546,
+				"y": -88.94568850555937
+			}
+		},
+		{
+			"id": "searchProducts",
+			"type": "http",
+			"data": {
+				"method": "GET",
+				"url": "{{env.API_BASE}}/products/search?q={{nodes.searchForm.productName}}&limit=10",
+				"headers": {
+					"Accept": "application/json"
+				},
+				"label": "Search products"
+			},
+			"position": {
+				"x": 109.16222784433128,
+				"y": 74.14655814200917
+			}
+		},
+		{
+			"id": "assertSearchStatus",
+			"type": "assert",
+			"data": {
+				"checks": [
+					{
+						"path": "status",
+						"op": "eq",
+						"value": 200
+					}
+				],
+				"label": "Assert search status"
+			},
+			"position": {
+				"x": 169.6183161449111,
+				"y": 234.87360267676644
+			}
+		},
+		{
+			"id": "form-select-product",
+			"type": "form",
+			"data": {
+				"formId": "select-product",
+				"bindings": {
+					"products": "{{nodes.searchProducts.body.products}}"
+				},
+				"label": "Select product"
+			},
+			"position": {
+				"x": 547.3667162877906,
+				"y": 74.2766184790295
+			}
+		},
+		{
+			"id": "http-3df0ea36",
+			"type": "http",
+			"data": {
+				"method": "GET",
+				"url": "{{env.API_BASE}}/products/{{nodes.form-select-product.productId}}",
+				"headers": {
+					"Accept": "application/json"
+				},
+				"label": "Get product details"
+			},
+			"position": {
+				"x": 503.3667162877905,
+				"y": 214.27661847902948
+			}
+		},
+		{
+			"id": "assert-e8a7b22c",
+			"type": "assert",
+			"data": {
+				"checks": [
+					{
+						"path": "status",
+						"op": "eq",
+						"value": 200
+					}
+				],
+				"label": "Assert details status"
+			},
+			"position": {
+				"x": 640.9460482596168,
+				"y": 348.30647541933024
+			}
+		}
+	],
+	"edges": [
+		{
+			"id": "e1",
+			"source": "start",
+			"target": "searchForm",
+			"sourceHandle": null,
+			"targetHandle": null
+		},
+		{
+			"id": "e2",
+			"source": "searchForm",
+			"target": "searchProducts",
+			"sourceHandle": null,
+			"targetHandle": null
+		},
+		{
+			"id": "e3",
+			"source": "searchProducts",
+			"target": "assertSearchStatus",
+			"sourceHandle": null,
+			"targetHandle": null
+		},
+		{
+			"id": "e-searchProducts-form-27fae81f-3cd618",
+			"source": "searchProducts",
+			"target": "form-select-product",
+			"sourceHandle": null,
+			"targetHandle": null
+		},
+		{
+			"id": "e-form-select-product-http-3df0ea36-808a7e",
+			"source": "form-select-product",
+			"target": "http-3df0ea36",
+			"sourceHandle": null,
+			"targetHandle": null
+		},
+		{
+			"id": "e-http-3df0ea36-assert-e8a7b22c-9c31e7",
+			"source": "http-3df0ea36",
+			"target": "assert-e8a7b22c",
+			"sourceHandle": null,
+			"targetHandle": null
+		}
+	]
+}

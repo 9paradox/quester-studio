@@ -1,0 +1,8 @@
+{
+	"version": "v1",
+	"id": "search-products-request",
+	"name": "Search products",
+	"method": "GET",
+	"url": "{{env.API_BASE}}/products/search?q={{nodes.searchForm.productName}}&limit=10",
+	"headers": { "Accept": "application/json" }
+}

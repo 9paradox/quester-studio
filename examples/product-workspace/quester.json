@@ -1,0 +1,13 @@
+{
+	"name": "product-workspace",
+	"version": "v1",
+	"description": "A focused product catalog and cart workspace for running and recording a Quester demo.",
+	"flowsDir": "flows",
+	"environmentsDir": "environments",
+	"collectionsDir": "collections",
+	"formsDir": "forms",
+	"runs": {
+		"enabled": true,
+		"dir": "runs"
+	}
+}

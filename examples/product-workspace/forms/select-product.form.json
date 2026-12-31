@@ -1,0 +1,22 @@
+{
+	"version": "v1",
+	"id": "select-product",
+	"name": "Select product",
+	"description": "Choose a product from the search results.",
+	"inputs": [
+		{ "id": "products", "label": "Products", "type": "json", "required": true }
+	],
+	"fields": [
+		{
+			"id": "productId",
+			"label": "Product",
+			"type": "select",
+			"required": true,
+			"optionsFrom": {
+				"items": "{{form.products}}",
+				"value": "id",
+				"label": "{{title}} · ${{price}}"
+			}
+		}
+	]
+}

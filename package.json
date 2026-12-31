@@ -22,6 +22,8 @@
 		"dev": "turbo run dev",
 		"try:desktop": "bun run build:pkgs && bun run --filter @quester-studio/desktop dev",
 		"hmr:desktop": "bun run build:pkgs && bun run --filter @quester-studio/desktop dev:hmr",
+		"try:web": "bun run build:pkgs && bun run --filter @quester-studio/web dev",
+		"hmr:web": "bun run build:pkgs && bun run --filter @quester-studio/web dev:hmr",
 		"turbo:build": "turbo run build",
 		"prepare": "lefthook install"
 	},

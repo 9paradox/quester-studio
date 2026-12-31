@@ -1,0 +1,16 @@
+{
+	"version": "v1",
+	"id": "search-products",
+	"name": "Search products",
+	"description": "Enter a product name to search the catalog.",
+	"fields": [
+		{
+			"id": "productName",
+			"label": "Product name",
+			"type": "string",
+			"placeholder": "phone",
+			"required": true,
+			"default": "phone"
+		}
+	]
+}
