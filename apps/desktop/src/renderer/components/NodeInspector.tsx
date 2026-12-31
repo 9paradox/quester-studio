@@ -48,6 +48,7 @@ import {
 import { getNodePresentation } from "@/lib/nodeCatalog.js";
 import { getNodeFieldErrors } from "@/lib/nodeFieldErrors.js";
 import { nodeIdValidationError } from "@/lib/nodeIdValidation.js";
+import { getQuesterClient } from "@/lib/quester-client.js";
 import { loopKeysForNode } from "@/lib/templates.js";
 import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
@@ -88,6 +89,7 @@ export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 	const renameNode = useQuesterStore((s) => s.renameNode);
 	const flows = useQuesterStore((s) => s.flows);
 	const forms = useQuesterStore((s) => s.forms);
+	const workspacePath = useQuesterStore((s) => s.workspacePath);
 	const formDefinition = useQuesterStore((s) => {
 		if (node.type !== "form") return null;
 		const formId = String(
@@ -99,6 +101,30 @@ export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 		);
 		return tab?.kind === "form" ? tab.form : null;
 	});
+	const [loadedFormDefinition, setLoadedFormDefinition] =
+		useState<typeof formDefinition>(null);
+	const formId = String(
+		(node.data as { formId?: string } | undefined)?.formId ?? "",
+	);
+
+	useEffect(() => {
+		setLoadedFormDefinition(null);
+		if (node.type !== "form" || !formId || !workspacePath || formDefinition)
+			return;
+		let cancelled = false;
+		void getQuesterClient()
+			.loadForm(formId, workspacePath)
+			.then((form) => {
+				if (!cancelled) setLoadedFormDefinition(form);
+			})
+			.catch(() => {
+				// The inspector remains usable with a free-form binding map if loading fails.
+			});
+		return () => {
+			cancelled = true;
+		};
+	}, [node.type, formId, workspacePath, formDefinition]);
+	const effectiveFormDefinition = formDefinition ?? loadedFormDefinition;
 	const loopKeys = useQuesterStore(
 		useShallow((s) => {
 			const tab = selectActiveFlowTab(s);
@@ -855,14 +881,16 @@ export function NodeInspector({ node, onUpdate }: NodeInspectorProps) {
 					<InspectorField
 						label="Bindings"
 						hint={
-							formDefinition?.inputs && formDefinition.inputs.length > 0
+							effectiveFormDefinition?.inputs &&
+							effectiveFormDefinition.inputs.length > 0
 								? "Map form input ids → templates for this flow (available as {{form.*}} in the form file)."
-								: "Optional inputId → template map. Open the form in the editor to declare inputs and get a guided list."
+								: "Optional inputId → template map. Declare reusable inputs in the form editor to get a guided list."
 						}
 					>
-						{formDefinition?.inputs && formDefinition.inputs.length > 0 ? (
+						{effectiveFormDefinition?.inputs &&
+						effectiveFormDefinition.inputs.length > 0 ? (
 							<div className="flex flex-col gap-2">
-								{formDefinition.inputs.map((input) => {
+								{effectiveFormDefinition.inputs.map((input) => {
 									const bindings =
 										(data.bindings as Record<string, unknown> | undefined) ??
 										{};

@@ -1,0 +1,10 @@
+{
+	"version": "v1",
+	"id": "get-product",
+	"name": "Get product details",
+	"method": "GET",
+	"url": "{{env.API_BASE}}/products/1",
+	"headers": {
+		"Accept": "application/json"
+	}
+}

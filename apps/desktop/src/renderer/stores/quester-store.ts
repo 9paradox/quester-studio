@@ -2196,8 +2196,6 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 				nodeStatuses: initNodeStatuses(nodeIds),
 				nodeTimings: {},
 			}),
-			panelOpen: true,
-			panelTab: "logs",
 			rightPanelOpen: true,
 			rightPanelTab: "response",
 			responsePinnedToRunSummary: true,
