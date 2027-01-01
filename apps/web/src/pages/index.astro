@@ -7,7 +7,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout
-	description="Quester Studio is a local desktop app for multi-step API journeys. Same git-friendly flow files in the app and the CLI. Public preview; builds are unsigned."
+	description="Build multi-step API flows in a local desktop app. Use the same flow files in the CLI. Public preview; desktop builds are unsigned."
 >
 	<section
 		class="relative overflow-hidden border-b border-border"
@@ -19,10 +19,10 @@ const base = import.meta.env.BASE_URL;
 			<h1 class="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
 				Quester Studio
 			</h1>
-			<p class="mt-4 text-base text-muted-foreground sm:text-lg">
-				A local desktop app for multi-step API journeys. You draw the path on a canvas; the same
+			<p class="mt-4 text-balance text-base text-muted-foreground sm:text-lg">
+				Build multi-step API flows on a canvas. Run the same
 				<code class="rounded bg-muted px-1 text-sm">*.flow.json</code>
-				files run from the CLI. Secrets stay on disk.
+				files in the desktop app or CLI.
 			</p>
 			<p class="mt-2 text-xs text-muted-foreground">
 				Public preview. Desktop builds are unsigned.
@@ -43,61 +43,64 @@ const base = import.meta.env.BASE_URL;
 			</div>
 		</div>
 		<div class="mx-auto w-full max-w-[90rem] px-3 pb-14 sm:px-4 sm:pb-16">
-			<HowItWorks />
+			<div class="rounded-xl bg-sidebar/30 p-2 shadow-sm sm:p-3">
+				<HowItWorks />
+			</div>
 		</div>
 	</section>
 
 	<section class="border-b border-border">
 		<div class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">Where it is useful</h2>
+			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+				Use cases for multi-step API flows
+			</h2>
 			<p class="mt-3 max-w-2xl text-muted-foreground">
-				Everyday work where a single request is not enough, and the team needs to share the same files.
+				Pass response data to the next call. Pause for input or check a response before continuing.
 			</p>
-			<ul class="mt-8 grid gap-6 sm:grid-cols-2">
-				<li>
-					<h3 class="text-sm font-semibold">Reproduce a failing chain locally</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Login, then the next call with the token, then an assert — on your machine, with the same
-						environment the app uses.
+			<ul class="mt-8 grid gap-4 sm:grid-cols-2">
+				<li class="rounded-lg border border-border bg-sidebar/30 p-5">
+					<h3 class="text-sm font-semibold">Debug a failing sequence</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						Log in, pass the token to the next request, then check its response with{" "}
+						<code class="rounded bg-muted px-1 text-xs">assert</code>.
 					</p>
 				</li>
-				<li>
-					<h3 class="text-sm font-semibold">Regression in continuous integration</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Testers add assert steps on the canvas. The CLI runs those flows or a suite in CI from the
-						same files.
+				<li class="rounded-lg border border-border bg-sidebar/30 p-5">
+					<h3 class="text-sm font-semibold">Run regression checks in CI</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						Add <code class="rounded bg-muted px-1 text-xs">assert</code> steps to a flow, then run
+						the flow or a suite with the CLI.
 					</p>
 				</li>
-				<li>
-					<h3 class="text-sm font-semibold">Follow the path without writing scripts</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						The canvas shows the business order. Optional
-						<code class="rounded bg-muted px-1 text-xs">note</code>
-						stickies document intent and are not executed.
+				<li class="rounded-lg border border-border bg-sidebar/30 p-5">
+					<h3 class="text-sm font-semibold">See each step on the canvas</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						Connect requests in order. Add <code class="rounded bg-muted px-1 text-xs">note</code>
+						nodes to explain a step; notes do not run.
 					</p>
 				</li>
-				<li>
-					<h3 class="text-sm font-semibold">A human choice in the middle of a run</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Search, pick from the results, then call the next API. A form node pauses until you submit
-						(or until CLI
-						<code class="rounded bg-muted px-1 text-xs">--forms</code>
-						supplies the values).
+				<li class="rounded-lg border border-border bg-sidebar/30 p-5">
+					<h3 class="text-sm font-semibold">Collect input between requests</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						A <code class="rounded bg-muted px-1 text-xs">form</code> pauses the flow until someone
+						submits values. For CLI runs, provide them with
+						<code class="rounded bg-muted px-1 text-xs">--forms</code>.
 					</p>
 				</li>
-				<li class="sm:col-span-2">
-					<h3 class="text-sm font-semibold">From a request collection to a shared workspace</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Import a collection, then chain what used to be separate requests into one journey the team
-						keeps in git.
-					</p>
+				<li class="rounded-lg border border-border bg-sidebar/30 p-5 sm:col-span-2">
+					<div>
+						<h3 class="text-sm font-semibold">Import an existing collection</h3>
+						<p class="mt-1 text-sm text-muted-foreground">
+							Import its requests, connect them into a flow, and keep the workspace files in git.
+						</p>
+					</div>
 				</li>
 			</ul>
 			<p class="mt-8 text-sm">
 				<a
 					class="underline underline-offset-2 hover:text-foreground"
 					href={`${base}docs/use-cases/`}
-					>More on who it is for</a
+					>Use cases</a
 				>
 			</p>
 		</div>
@@ -105,50 +108,78 @@ const base = import.meta.env.BASE_URL;
 
 	<section class="border-b border-border bg-sidebar/40">
 		<div class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">What it includes</h2>
-			<p class="mt-3 max-w-2xl text-muted-foreground">
-				Shipped in the current public preview. This is the working set, not a promise list.
-			</p>
-			<div class="mt-8 grid gap-8 sm:grid-cols-2">
-				<div>
-					<h3 class="text-sm font-semibold">Workspace</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						A folder with
+			<h2 class="text-2xl font-semibold tracking-tight sm:text-3xl">
+				Workspace contents and node types
+			</h2>
+			<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+				<div class="rounded-lg border border-border bg-background/60 p-5">
+					<h3 class="text-sm font-semibold">Files and settings</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						A workspace contains
 						<code class="rounded bg-muted px-1 text-xs">quester.json</code>,
-						environments, gitignored secrets, collections, forms, and optional on-disk run logs.
+						flow files, environments, collections, forms, and optional local run logs.
 					</p>
 				</div>
-				<div>
-					<h3 class="text-sm font-semibold">Canvas nodes</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						HTTP, extract, template, set, if / switch, foreach / try frames (including nesting), join,
-						subflow, assert, json / inspect, log, note, form, input, output, delay, transform, merge.
-					</p>
-				</div>
-				<div>
-					<h3 class="text-sm font-semibold">Forms</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Reusable
-						<code class="rounded bg-muted px-1 text-xs">forms/*.form.json</code>.
-						A form node waits mid-flow. Field types include string, number, boolean, json, and select
-						(including options from a previous response). CLI uses
+
+				<div class="rounded-lg border border-border bg-background/60 p-5">
+					<h3 class="text-sm font-semibold">Forms between requests</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						Define reusable forms in <code class="rounded bg-muted px-1 text-xs">forms/*.form.json</code>.
+						A <code class="rounded bg-muted px-1 text-xs">form</code> node pauses for text, number,
+						boolean, JSON, or select values. CLI runs accept
 						<code class="rounded bg-muted px-1 text-xs">--forms</code>.
 					</p>
 				</div>
-				<div>
-					<h3 class="text-sm font-semibold">Run</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Environment picker, run status for each node, stop, response viewer, and a run list at the
-						bottom of the window.
+
+				<div class="rounded-lg border border-border bg-background/60 p-5">
+					<h3 class="text-sm font-semibold">Desktop app and CLI</h3>
+					<p class="mt-1.5 text-sm text-muted-foreground">
+						Open <code class="rounded bg-muted px-1 text-xs">*.flow.json</code> files in the app.
+						Use <code class="rounded bg-muted px-1 text-xs">quester validate</code> to check a
+						workspace or <code class="rounded bg-muted px-1 text-xs">quester run</code> to run a flow.
 					</p>
 				</div>
-				<div class="sm:col-span-2">
-					<h3 class="text-sm font-semibold">CLI</h3>
-					<p class="mt-1 text-sm text-muted-foreground">
-						<code class="rounded bg-muted px-1 text-xs">validate</code>,
-						<code class="rounded bg-muted px-1 text-xs">run</code>,
-						suites, and collection import — the same files as the desktop app.
-					</p>
+
+				<div class="rounded-lg border border-border bg-background/60 p-5 sm:col-span-2 lg:col-span-3">
+					<h3 class="text-sm font-semibold">Node types</h3>
+					<div class="mt-3 grid gap-4 text-xs text-muted-foreground sm:grid-cols-3">
+						<div>
+							<span class="block font-medium text-foreground">Requests and data</span>
+							<span class="mt-1 flex flex-wrap gap-1">
+								<code class="rounded bg-muted px-1">HTTP</code>
+								<code class="rounded bg-muted px-1">extract</code>
+								<code class="rounded bg-muted px-1">template</code>
+								<code class="rounded bg-muted px-1">set</code>
+								<code class="rounded bg-muted px-1">transform</code>
+								<code class="rounded bg-muted px-1">json</code>
+								<code class="rounded bg-muted px-1">inspect</code>
+							</span>
+						</div>
+						<div>
+							<span class="block font-medium text-foreground">Control flow</span>
+							<span class="mt-1 flex flex-wrap gap-1">
+								<code class="rounded bg-muted px-1">if</code>
+								<code class="rounded bg-muted px-1">switch</code>
+								<code class="rounded bg-muted px-1">foreach</code>
+								<code class="rounded bg-muted px-1">try</code>
+								<code class="rounded bg-muted px-1">join</code>
+								<code class="rounded bg-muted px-1">merge</code>
+								<code class="rounded bg-muted px-1">subflow</code>
+								<code class="rounded bg-muted px-1">delay</code>
+							</span>
+						</div>
+						<div>
+							<span class="block font-medium text-foreground">Testing and I/O</span>
+							<span class="mt-1 flex flex-wrap gap-1">
+								<code class="rounded bg-muted px-1">assert</code>
+								<code class="rounded bg-muted px-1">form</code>
+								<code class="rounded bg-muted px-1">input</code>
+								<code class="rounded bg-muted px-1">output</code>
+								<code class="rounded bg-muted px-1">log</code>
+								<code class="rounded bg-muted px-1">note</code>
+							</span>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -160,7 +191,8 @@ const base = import.meta.env.BASE_URL;
 				Compared with a typical HTTP client
 			</h2>
 			<p class="mt-3 max-w-2xl text-muted-foreground">
-				No product names. This is how Quester is shaped, not a claim that it replaces every client.
+				Request-first clients are a good fit for one-off calls. Quester focuses on multi-step flows
+				you can save in a workspace and run again.
 			</p>
 			<div class="mt-8 overflow-x-auto">
 				<table class="w-full min-w-[36rem] border-collapse text-left text-sm">
@@ -174,53 +206,51 @@ const base = import.meta.env.BASE_URL;
 						<tr class="border-b border-border align-top">
 							<td class="py-3 pr-4">Requests grouped in folders</td>
 							<td class="py-3 text-foreground">
-								Journeys as a graph: branch, loop, nested try / foreach
+								Connect requests on a canvas with branches, loops, and nested{" "}
+								<code class="rounded bg-muted px-1 text-xs">try</code>{" "}and{" "}
+								<code class="rounded bg-muted px-1 text-xs">foreach</code> nodes.
 							</td>
 						</tr>
 						<tr class="border-b border-border align-top">
-							<td class="py-3 pr-4">Parameters mainly at the start of a run</td>
+							<td class="py-3 pr-4">Inputs provided before a run</td>
 							<td class="py-3 text-foreground">
-								Mid-flow forms that wait for Submit (or CLI
-								<code class="rounded bg-muted px-1 text-xs">--forms</code>)
+								Collect input between requests with a{" "}
+								<code class="rounded bg-muted px-1 text-xs">form</code> node.
 							</td>
 						</tr>
 						<tr class="border-b border-border align-top">
-							<td class="py-3 pr-4">Chaining often done in scripts</td>
-							<td class="py-3 text-foreground">Extract and template steps on the canvas</td>
+							<td class="py-3 pr-4">Response chaining handled in scripts</td>
+							<td class="py-3 text-foreground">
+								Pass values between steps with{" "}
+								<code class="rounded bg-muted px-1 text-xs">extract</code>{" "}and{" "}
+								<code class="rounded bg-muted px-1 text-xs">template</code>.
+							</td>
 						</tr>
 						<tr class="border-b border-border align-top">
-							<td class="py-3 pr-4">Cloud sync or app-only storage</td>
+							<td class="py-3 pr-4">Requests saved separately</td>
 							<td class="py-3 text-foreground">
-								JSON files on disk in git; secrets stay local and gitignored
+								Keep flows and environment files in a workspace folder you can track with git.
 							</td>
 						</tr>
 						<tr class="align-top">
 							<td class="py-3 pr-4">Separate tooling for CI</td>
 							<td class="py-3 text-foreground">
-								The same flows via
-								<code class="rounded bg-muted px-1 text-xs">@quester-studio/cli</code>
+								Run flows and suites with the Quester CLI.
 							</td>
 						</tr>
 					</tbody>
 				</table>
 			</div>
-			<p class="mt-6 text-sm text-muted-foreground">
-				This is still a preview. Other clients are often stronger at editing a single request, or they
-				ship signed installers. Quester is aimed at shared multi-step scenarios that live in a folder.
-			</p>
 		</div>
 	</section>
 
 	<section class="border-b border-border bg-sidebar/60">
 		<div class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-			<p class="text-xs font-semibold uppercase tracking-wide text-muted-foreground">CLI</p>
-			<h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Prefer the terminal?</h2>
+			<h2 class="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Run flows from a terminal</h2>
 			<p class="mt-3 max-w-xl text-muted-foreground">
-				Validate workspaces and run flows or suites with
-				<code class="rounded bg-muted px-1.5 py-0.5 text-sm">@quester-studio/cli</code>
-				— same
+				Validate a workspace, run a flow, or execute a suite with the same{" "}
 				<code class="rounded bg-muted px-1.5 py-0.5 text-sm">*.flow.json</code>
-				files.
+				{" "}files as the desktop app.
 			</p>
 			<CliRunnerTabs />
 			<div class="mt-6 flex flex-wrap gap-3">
@@ -241,15 +271,15 @@ const base = import.meta.env.BASE_URL;
 	</section>
 
 	<section class="mx-auto max-w-5xl px-4 py-14 sm:px-6">
-		<h2 class="text-xl font-semibold tracking-tight">Try it on your machine</h2>
+		<h2 class="text-xl font-semibold tracking-tight">Run the sample flows</h2>
 		<p class="mt-2 max-w-2xl text-muted-foreground">
-			Download an unsigned build, open the sample workspace, run
-			<code class="rounded bg-muted px-1 text-sm">login-and-profile</code>
-			first, then
+			Open the sample workspace and run
+			<code class="rounded bg-muted px-1 text-sm">list-phone-products</code>
+			first. Then open
 			<code class="rounded bg-muted px-1 text-sm">search-pick-cart</code>
-			if you want a mid-flow form.
+			to submit a form between requests.
 		</p>
-		<div class="mt-8 flex flex-wrap gap-3">
+		<div class="mt-8 flex flex-wrap items-center gap-3">
 			<a
 				href={`${base}download/`}
 				class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
@@ -261,6 +291,14 @@ const base = import.meta.env.BASE_URL;
 				class="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold hover:bg-muted"
 			>
 				Docs
+			</a>
+			<a
+				href="https://github.com/9paradox/quester-studio"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="inline-flex items-center justify-center px-2 py-2.5 text-sm font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+			>
+				View sample workspace on GitHub
 			</a>
 		</div>
 	</section>

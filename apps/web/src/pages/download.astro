@@ -3,96 +3,123 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 const base = import.meta.env.BASE_URL;
 const releases = "https://github.com/9paradox/quester-studio/releases";
+const latestRelease = `${releases}/latest`;
 const security =
 	"https://github.com/9paradox/quester-studio/blob/main/SECURITY.md";
 ---
 
 <BaseLayout
 	title="Download"
-	description="Download Quester Studio for Windows, Linux, or macOS — unsigned public preview builds."
+	description="Download Quester Studio for Windows x64, Linux x64, or Apple silicon macOS from the latest GitHub release."
 >
-	<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-		<h1 class="text-3xl font-semibold tracking-tight">Download Quester Studio</h1>
-		<p class="mt-3 text-muted-foreground">
-			Public preview builds for Windows, Linux, and macOS.
-		</p>
-
-		<ol class="mt-8 list-decimal space-y-4 pl-5 text-sm leading-relaxed">
-			<li>
-				Open the latest
-				<a class="font-medium text-foreground underline underline-offset-2" href={releases}
-					>GitHub Release</a
-				>
-				(current
+	<article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+		<header class="max-w-2xl">
+			<p class="text-sm font-medium text-primary">Public preview builds</p>
+			<h1 class="mt-2 text-4xl font-semibold tracking-tight">Download Quester Studio</h1>
+			<p class="mt-4 text-base leading-7 text-muted-foreground">
+				Choose a build for Windows x64, Linux x64, or an Apple silicon Mac.
+			</p>
+			<div class="mt-6 flex flex-wrap gap-3">
 				<a
-					class="underline underline-offset-2"
-					href="https://github.com/9paradox/quester-studio/releases/tag/v0.6.6"
-					>v0.6.6</a
-				>).
-			</li>
-			<li>
-				Download a desktop artifact:
-				<ul class="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
-					<li>
-						<strong class="text-foreground">Windows:</strong>
-						<code class="break-all rounded bg-muted px-1">Quester-*-win-x64-setup.exe</code>
-						(NSIS) or
-						<code class="break-all rounded bg-muted px-1">Quester-*-win-x64-portable.zip</code>
-						— extract, run
+					href={latestRelease}
+					class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+				>
+					Open latest GitHub release
+				</a>
+				<a
+					href={`${base}guide/`}
+					class="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-muted"
+				>
+					Read the setup guide
+				</a>
+			</div>
+		</header>
+
+		<section class="mt-10" aria-labelledby="download-options">
+			<div class="mb-4">
+				<h2 id="download-options" class="text-xl font-semibold tracking-tight">Choose your platform</h2>
+				<p class="mt-1 text-sm leading-6 text-muted-foreground">
+					Open the release and choose the download for your platform.
+				</p>
+			</div>
+
+			<div class="grid gap-4 lg:grid-cols-3">
+				<section class="flex flex-col rounded-xl border border-border bg-card p-5 sm:p-6" aria-labelledby="windows-download">
+					<h3 id="windows-download" class="text-lg font-semibold">Windows</h3>
+					<p class="mt-1 text-sm text-muted-foreground">64-bit · Installer or portable app</p>
+					<a
+						href={latestRelease}
+						class="mt-5 block rounded-lg border border-border p-3 transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						<span class="font-medium">Choose Windows download</span>
+						<span class="mt-2 block text-sm leading-6 text-muted-foreground">
+							Installer (.exe) or portable archive (.zip)
+						</span>
+					</a>
+					<p class="mt-4 text-sm leading-6 text-muted-foreground">
+						For the portable build, extract the ZIP and run
 						<code class="break-all rounded bg-muted px-1">Quester\bin\launcher.exe</code>.
-						Older builds used
-						<code class="break-all rounded bg-muted px-1">stable-win-x64-Quester-Setup.zip</code>.
-					</li>
-					<li>
-						<strong class="text-foreground">Linux:</strong>
-						<code class="break-all rounded bg-muted px-1"
-							>stable-linux-x64-Quester-Setup.tar.gz</code
-						>
-						(or matching <code class="rounded bg-muted px-1">.tar.zst</code>).
-					</li>
-					<li>
-						<strong class="text-foreground">macOS:</strong>
-						unsigned <code class="rounded bg-muted px-1">.app</code> / setup artifact from
-						the release (Electrobun build).
-					</li>
-				</ul>
-			</li>
-			<li>
-				Builds are <strong class="text-foreground">unsigned development builds</strong>. Release
-				checksum files are published only when attached to the GitHub Release assets — verify
-				them when present. See
-				<a class="underline underline-offset-2" href={security}>SECURITY.md</a>
-				for the trust model.
-			</li>
-			<li>
-				Launch Quester Studio → <strong class="text-foreground">Open sample</strong> → run
-				<code class="rounded bg-muted px-1">demo-main-nodes</code> with env
-				<code class="rounded bg-muted px-1">local</code>.
-			</li>
-		</ol>
+					</p>
+				</section>
 
-		<div class="mt-10 flex flex-wrap gap-3">
-			<a
-				href={releases}
-				class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:opacity-90"
-			>
-				GitHub Releases
-			</a>
-			<a
-				href={`${base}guide/`}
-				class="inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold hover:bg-muted"
-			>
-				Getting started guide
-			</a>
-		</div>
+				<section class="flex flex-col rounded-xl border border-border bg-card p-5 sm:p-6" aria-labelledby="linux-download">
+					<h3 id="linux-download" class="text-lg font-semibold">Linux</h3>
+					<p class="mt-1 text-sm text-muted-foreground">64-bit · Setup archive</p>
+					<a
+						href={latestRelease}
+						class="mt-5 block rounded-lg border border-border p-3 transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						<span class="font-medium">Choose Linux download</span>
+						<span class="mt-2 block text-sm leading-6 text-muted-foreground">
+							64-bit setup archive (.tar.gz)
+						</span>
+					</a>
+					<p class="mt-4 text-sm leading-6 text-muted-foreground">
+						Other Linux update artifacts and their details are listed on the release page.
+					</p>
+				</section>
 
-		<p class="mt-10 text-sm text-muted-foreground">
-			Prefer the command line?
+				<section class="flex flex-col rounded-xl border border-border bg-card p-5 sm:p-6" aria-labelledby="macos-download">
+					<h3 id="macos-download" class="text-lg font-semibold">macOS</h3>
+					<p class="mt-1 text-sm text-muted-foreground">Apple silicon · ARM64</p>
+					<a
+						href={latestRelease}
+						class="mt-5 block rounded-lg border border-border p-3 transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					>
+						<span class="font-medium">Choose macOS download</span>
+						<span class="mt-2 block text-sm leading-6 text-muted-foreground">
+							Apple silicon disk image (.dmg)
+						</span>
+					</a>
+					<p class="mt-4 text-sm leading-6 text-muted-foreground">
+						Check the release notes for supported Mac hardware.
+					</p>
+				</section>
+			</div>
+		</section>
+
+		<aside class="mt-8 rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
+			<h2 class="text-base font-semibold">Before you install</h2>
+			<p class="mt-2 text-sm leading-6 text-muted-foreground">
+				These are unsigned development builds, not signed production installers. Check the
+				release for available SHA-256 digests and read the
+				<a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href={security}>security guidance</a>
+				before running them.
+			</p>
+		</aside>
+
+		<p class="mt-8 text-sm leading-6 text-muted-foreground">
+			Prefer the command line? See
 			<a
-				class="underline underline-offset-2 hover:text-foreground"
+				class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
 				href={`${base}docs/getting-started/`}
-				>CLI getting started</a
-			>.
+			>
+				CLI getting started
+			</a>.
+			To try the app after installing, follow the <a
+				class="font-medium text-foreground underline underline-offset-4 hover:text-primary"
+				href={`${base}guide/`}
+			>getting started guide</a>.
 		</p>
 	</article>
 </BaseLayout>

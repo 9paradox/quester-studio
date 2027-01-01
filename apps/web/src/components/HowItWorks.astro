@@ -2,7 +2,7 @@
 const steps = [
 	{
 		title: "Drag-and-drop nodes",
-		body: "Drop a node on the canvas — form, HTTP, extract, and the rest live in the same graph.",
+		body: "Add form and HTTP nodes to the canvas, then connect them.",
 	},
 	{
 		title: "HTTP request",
@@ -224,7 +224,7 @@ const steps = [
 									<p class="demo__sheet-title">Pick product</p>
 									<label class="demo__field demo__field--1">
 										<span>Product</span>
-										<span class="demo__select"><span class="demo__fill">Essence Mascara — 9.99</span></span>
+										<span class="demo__select"><span class="demo__fill">Essence Mascara · 9.99</span></span>
 									</label>
 									<label class="demo__field demo__field--2">
 										<span>Quantity</span>
@@ -381,7 +381,7 @@ const steps = [
 	const root = document.querySelector("[data-how-it-works]");
 	if (root instanceof HTMLElement) {
 		const captions = [
-			"Drop a node on the canvas — form, HTTP, extract, and the rest live in the same graph.",
+			"Add form and HTTP nodes to the canvas, then connect them.",
 			"Set the request method and URL in the inspector, then run the flow.",
 			"Fill the product and quantity, then submit to continue the run.",
 			"The rest of the flow runs to completion; all five steps pass.",
@@ -391,6 +391,12 @@ const steps = [
 		const stepMs = 7500;
 		const cycleMs = stepMs * count;
 		const pointerEasing = "cubic-bezier(0.32, 0.02, 0.24, 1)";
+		const dragActions = [
+			{ label: "Form", from: ".demo__palette-item--form", to: '[data-n="1"]', pickMs: 550, dropMs: 1000 },
+			{ label: "HTTP", from: ".demo__palette-item--http", to: '[data-n="2"]', pickMs: 1750, dropMs: 2250 },
+			{ label: "Form", from: ".demo__palette-item--form", to: '[data-n="3"]', pickMs: 3000, dropMs: 3500 },
+			{ label: "HTTP", from: ".demo__palette-item--http", to: '[data-n="4"]', pickMs: 4250, dropMs: 4750 },
+		];
 
 		const captionEl = root.querySelector("[data-how-caption]");
 		const statusLabel = root.querySelector("[data-status-label]");
@@ -411,14 +417,8 @@ const steps = [
 		let raf = 0;
 		let visible = true;
 		let paused = false;
-		let stepTimers = [];
 		let pointerAnimation;
 		let dragAnimation;
-
-		function clearStepTimers() {
-			for (const id of stepTimers) window.clearTimeout(id);
-			stepTimers = [];
-		}
 
 		function restartCssAnimations(selector) {
 			for (const el of root.querySelectorAll(selector)) {
@@ -489,14 +489,6 @@ const steps = [
 					transform: "translate(14px, -6px) scale(0.85)",
 					offset: settleOffset,
 				});
-
-				stepTimers.push(
-					window.setTimeout(() => {
-						if (activeStep === 0 && dragToken instanceof HTMLElement) {
-							dragToken.textContent = d.label;
-						}
-					}, Math.max(0, d.pickMs - 80)),
-				);
 			}
 			frames.push({ opacity: 0, offset: 1 });
 
@@ -536,17 +528,11 @@ const steps = [
 			const durationMs = 6800;
 
 			if (step === 0) {
-				const drags = [
-					{ label: "Form", from: ".demo__palette-item--form", to: '[data-n="1"]', pickMs: 550, dropMs: 1000 },
-					{ label: "HTTP", from: ".demo__palette-item--http", to: '[data-n="2"]', pickMs: 1750, dropMs: 2250 },
-					{ label: "Form", from: ".demo__palette-item--form", to: '[data-n="3"]', pickMs: 3000, dropMs: 3500 },
-					{ label: "HTTP", from: ".demo__palette-item--http", to: '[data-n="4"]', pickMs: 4250, dropMs: 4750 },
-				];
-				const stops = drags.flatMap((drag) => [
+				const stops = dragActions.flatMap((drag) => [
 					{ ...scenePoint(drag.from, 0.42, 0.5), atMs: drag.pickMs, click: false },
 					{ ...scenePoint(drag.to, 0.38, 0.5), atMs: drag.dropMs, click: true },
 				]);
-				animateDragToken(drags, durationMs);
+				animateDragToken(dragActions, durationMs);
 				buildPointerFrames(stops, durationMs);
 				return;
 			}
@@ -590,7 +576,6 @@ const steps = [
 			const step = ((next % count) + count) % count;
 			if (step === activeStep && !force) return;
 
-			clearStepTimers();
 			pointerAnimation?.cancel();
 			dragAnimation?.cancel();
 			runBtn?.classList.remove("is-clicked");
@@ -607,36 +592,11 @@ const steps = [
 				restartCssAnimations(".fn, .demo__edge");
 			} else if (step === 1) {
 				restartCssAnimations(".fn, .demo__edge, .demo__url-type");
-				stepTimers.push(
-					window.setTimeout(() => {
-						if (activeStep !== 1) return;
-						runBtn?.classList.add("is-clicked");
-						root.dataset.runState = "running-from-start";
-						if (statusLabel) statusLabel.textContent = "Running from start…";
-					}, 3250),
-				);
-				stepTimers.push(
-					window.setTimeout(() => {
-						if (activeStep !== 1) return;
-						root.dataset.runState = "paused-form";
-						if (statusLabel) statusLabel.textContent = "Paused at form";
-					}, 6100),
-				);
 			} else if (step === 3) {
 				restartCssAnimations(".demo__url-type, .demo__json, .demo__edge[data-e='3'], .fn[data-n='3'], .fn[data-n='4']");
 				root.dataset.runState = "running";
 				if (testResultLabel) testResultLabel.textContent = "Resuming from pickForm";
 				if (testResultState) testResultState.textContent = "Running";
-
-				stepTimers.push(
-					window.setTimeout(() => {
-						if (activeStep !== 3) return;
-						root.dataset.runState = "passed";
-						if (testResultLabel) testResultLabel.textContent = "Test case execution complete";
-						if (testResultState) testResultState.textContent = "Passed";
-						if (statusLabel) statusLabel.textContent = "Complete · 5/5 passed";
-					}, 3600),
-				);
 			} else {
 				restartCssAnimations(
 					".demo__url-type, .demo__fill, .demo__json, .demo__sheet, .demo__form-layer, .demo__field, .demo__sheet-foot",
@@ -661,6 +621,27 @@ const steps = [
 			requestAnimationFrame(() => animatePointer(step));
 		}
 
+		function updateTimedStepState(step, stepElapsed) {
+			if (step === 1 && stepElapsed >= 6100 && root.dataset.runState !== "paused-form") {
+				root.dataset.runState = "paused-form";
+				if (statusLabel) statusLabel.textContent = "Paused at form";
+			} else if (
+				step === 1 &&
+				stepElapsed >= 3250 &&
+				root.dataset.runState !== "running-from-start" &&
+				root.dataset.runState !== "paused-form"
+			) {
+				runBtn?.classList.add("is-clicked");
+				root.dataset.runState = "running-from-start";
+				if (statusLabel) statusLabel.textContent = "Running from start…";
+			} else if (step === 3 && stepElapsed >= 3600 && root.dataset.runState !== "passed") {
+				root.dataset.runState = "passed";
+				if (testResultLabel) testResultLabel.textContent = "Test case execution complete";
+				if (testResultState) testResultState.textContent = "Passed";
+				if (statusLabel) statusLabel.textContent = "Complete · 5/5 passed";
+			}
+		}
+
 		function tick(ts) {
 			if (!visible || paused) {
 				raf = 0;
@@ -670,10 +651,21 @@ const steps = [
 			lastTs = ts;
 
 			const p = elapsed / cycleMs;
-			if (fill instanceof HTMLElement) fill.style.width = `${p * 100}%`;
+			if (fill instanceof HTMLElement) fill.style.transform = `scaleX(${p})`;
 
 			const nextStep = Math.min(count - 1, Math.floor(elapsed / stepMs));
 			if (nextStep !== activeStep) setStep(nextStep);
+			const stepElapsed = elapsed - nextStep * stepMs;
+			updateTimedStepState(nextStep, stepElapsed);
+
+			if (nextStep === 0 && dragToken instanceof HTMLElement) {
+				let label = "HTTP";
+				for (const drag of dragActions) {
+					if (stepElapsed < drag.pickMs - 80) break;
+					label = drag.label;
+				}
+				dragToken.textContent = label;
+			}
 
 			raf = window.requestAnimationFrame(tick);
 		}
@@ -702,7 +694,7 @@ const steps = [
 			btn.addEventListener("click", () => {
 				const i = Number(btn.getAttribute("data-step"));
 				elapsed = i * stepMs;
-				if (fill instanceof HTMLElement) fill.style.width = `${(elapsed / cycleMs) * 100}%`;
+				if (fill instanceof HTMLElement) fill.style.transform = `scaleX(${elapsed / cycleMs})`;
 				setStep(i, true);
 				start();
 			});
@@ -982,7 +974,13 @@ const steps = [
 	.demo__caption { margin: 0; color: var(--muted-foreground); font-size: 0.8rem; line-height: 1.4; text-align: center; }
 	.demo__stepper { position: relative; }
 	.demo__stepper-track { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--muted); }
-	.demo__stepper-fill { height: 100%; width: 0%; background: color-mix(in oklch, var(--primary) 12%, var(--muted)); }
+	.demo__stepper-fill {
+		height: 100%;
+		width: 100%;
+		transform: scaleX(0);
+		transform-origin: left;
+		background: color-mix(in oklch, var(--primary) 12%, var(--muted));
+	}
 	.demo__steps { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: stretch; justify-content: stretch; gap: 0; }
 	.demo__arrow { display: none; width: 1.75rem; flex-shrink: 0; align-self: center; color: color-mix(in oklch, var(--foreground) 22%, transparent); }
 	.demo__arrow svg { width: 100%; height: 1.15rem; }
