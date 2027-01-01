@@ -258,6 +258,67 @@ const rpc = BrowserView.defineRPC<DesktopRPC>({
 				(await import("./handlers.js")).readRunJson(workspace, relativePath),
 			deleteRunPath: async ({ workspace, relativePath }) =>
 				(await import("./handlers.js")).deleteRunPath(workspace, relativePath),
+			watchWorkspaceFlows: async ({ workspace }) => {
+				const { watchWorkspaceFlows } = await import("./flow-watch.js");
+				const { setActiveMcpWorkspace } = await import("./mcp-process.js");
+				setActiveMcpWorkspace(workspace);
+				return watchWorkspaceFlows(workspace, (event) => {
+					try {
+						rpc.send.flowFileChanged(event);
+					} catch (err) {
+						console.error("Failed to send flowFileChanged", err);
+					}
+				});
+			},
+			getMcpConfigSnippet: async () => {
+				const { buildMcpConfigSnippet } = await import("./flow-watch.js");
+				const { getDefaultMcpHttpUrl, getMcpServerStatus } = await import(
+					"./mcp-process.js"
+				);
+				return buildMcpConfigSnippet(
+					getMcpServerStatus().url ?? getDefaultMcpHttpUrl(),
+				);
+			},
+			watchMcpActivity: async ({ workspace }) => {
+				const { watchMcpActivity } = await import("./mcp-activity-watch.js");
+				return watchMcpActivity(workspace, (event) => {
+					try {
+						rpc.send.mcpActivity(event);
+					} catch (err) {
+						console.error("Failed to send mcpActivity", err);
+					}
+				});
+			},
+			stopWatchMcpActivity: async ({ workspace }) => {
+				const { stopWatchMcpActivity } = await import(
+					"./mcp-activity-watch.js"
+				);
+				return stopWatchMcpActivity(workspace);
+			},
+			stopWatchWorkspaceFlows: async ({ workspace }) => {
+				const { stopWatchWorkspaceFlows } = await import("./flow-watch.js");
+				const { getMcpServerStatus, setActiveMcpWorkspace } = await import(
+					"./mcp-process.js"
+				);
+				if (!workspace || getMcpServerStatus().workspace === workspace) {
+					setActiveMcpWorkspace(null);
+				}
+				return stopWatchWorkspaceFlows(workspace);
+			},
+			startMcpServer: async ({ workspace }) => {
+				const { startMcpServer } = await import("./mcp-process.js");
+				ensureMcpStatusForwarding();
+				return startMcpServer(workspace);
+			},
+			stopMcpServer: async () => {
+				const { stopMcpServer } = await import("./mcp-process.js");
+				ensureMcpStatusForwarding();
+				return stopMcpServer();
+			},
+			getMcpServerStatus: async () => {
+				const { getMcpServerStatus } = await import("./mcp-process.js");
+				return getMcpServerStatus();
+			},
 			setNativeChromeTheme: async ({ theme }) => {
 				const dark = setThemePreference(theme);
 				setAttachedTitleBarDarkMode(dark);
@@ -267,6 +328,21 @@ const rpc = BrowserView.defineRPC<DesktopRPC>({
 		messages: {},
 	},
 });
+
+let mcpStatusForwarding = false;
+function ensureMcpStatusForwarding() {
+	if (mcpStatusForwarding) return;
+	mcpStatusForwarding = true;
+	void import("./mcp-process.js").then(({ onMcpServerStatus }) => {
+		onMcpServerStatus((status) => {
+			try {
+				rpc.send.mcpServerStatus(status);
+			} catch (err) {
+				console.error("Failed to send mcpServerStatus", err);
+			}
+		});
+	});
+}
 
 const bootDark = resolvePreferredDark();
 
@@ -291,6 +367,13 @@ if (window.ptr) {
 }
 
 window.on("close", () => {
+	void import("./flow-watch.js").then(({ stopWatchWorkspaceFlows }) =>
+		stopWatchWorkspaceFlows(),
+	);
+	void import("./mcp-activity-watch.js").then(({ stopWatchMcpActivity }) =>
+		stopWatchMcpActivity(),
+	);
+	void import("./mcp-process.js").then(({ stopMcpServer }) => stopMcpServer());
 	process.exit(0);
 });
 

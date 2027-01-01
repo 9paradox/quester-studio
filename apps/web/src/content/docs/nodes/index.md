@@ -59,6 +59,7 @@ Read [How flows work](../concepts/) for connection rules, fan-out vs branches, a
 | [inspect](./inspect/) | 1 | 1 | Selected JSON |
 | [note](./note/) | 0 | 0 | Not executed · no edges |
 
+
 ## Execution model
 
 1. Exactly one [`start`](./start/); all executable nodes reachable from it. [`note`](./note/) may be disconnected and never has edges.

@@ -30,7 +30,9 @@ import {
 	requestTabId,
 	runLogTabId,
 	secretsTabId,
+	type WorkspaceSettingsCategory,
 } from "@/lib/editorTabs.js";
+import { markExternalFlowApply } from "@/lib/externalApplyGuard.js";
 import {
 	type AlignNodesMode,
 	addNodeToFlow,
@@ -76,6 +78,8 @@ import type {
 	FlowMeta,
 	FormAwaitEvent,
 	FormMeta,
+	McpActivityEvent,
+	McpServerStatusEvent,
 	NodeRunStatus,
 	NodeRunStatusEvent,
 	RequestMeta,
@@ -97,8 +101,23 @@ import { clamp } from "../lib/utils.js";
 import { slugifyName } from "./slugify.js";
 
 export type RightPanelTab = "inspector" | "response";
-export type PanelTab = "console" | "logs" | "history";
+export type PanelTab = "console" | "logs" | "history" | "mcp";
 export type PathIndexStatus = "idle" | "updating";
+
+type ExternalFlowChangeEvent = {
+	workspace: string;
+	flowId: string;
+	filename: string;
+};
+
+const externalFlowReloadTimers = new Map<
+	string,
+	ReturnType<typeof setTimeout>
+>();
+
+function resolveWorkspaceKey(path: string): string {
+	return path.replace(/\\/g, "/").replace(/\/+$/, "").toLowerCase();
+}
 
 /** Per-flow run slot (Response / Logs / canvas status). */
 export type FlowRunState = {
@@ -370,6 +389,11 @@ export type QuesterState = {
 	requestByPath: Record<string, RequestSendState>;
 	/** Console transcript keyed by flow id (or {@link APP_CONSOLE_KEY}). */
 	consoleByFlowId: Record<string, string[]>;
+	mcpActivityLog: McpActivityEvent[];
+	mcpServerStatus: McpServerStatusEvent;
+	aiFollowing: boolean;
+	aiFollowMessage: string | null;
+	pendingExternalFlow: { flowId: string; flow: FlowV1 } | null;
 
 	setActiveTabId: (tabId: string | null) => void;
 	setSelectedEnv: (env: string) => void;
@@ -394,11 +418,25 @@ export type QuesterState = {
 	appendConsole: (line: string, flowId?: string) => void;
 	clearConsole: () => void;
 	clearLogs: () => void;
+	handleExternalFlowChange: (event: ExternalFlowChangeEvent) => void;
+	handleMcpActivity: (event: McpActivityEvent) => void;
+	clearMcpActivity: () => void;
+	applyMcpServerStatus: (status: McpServerStatusEvent) => void;
+	refreshMcpServerStatus: () => Promise<void>;
+	startMcpServer: () => Promise<void>;
+	stopMcpServer: () => Promise<void>;
+	copyMcpConfig: () => Promise<void>;
+	acceptExternalFlowChange: () => void;
+	discardExternalFlowChange: () => void;
+	setAiFollowing: (enabled: boolean) => void;
 	showError: (message: string) => void;
 	clearLoadError: () => void;
 	handleActivityView: (view: ActivityView) => void;
 	openAppPreferences: () => void;
-	openWorkspaceSettings: () => Promise<void>;
+	openWorkspaceSettings: (
+		category?: WorkspaceSettingsCategory,
+	) => Promise<void>;
+	setWorkspaceSettingsCategory: (category: WorkspaceSettingsCategory) => void;
 	updateWorkspaceSettingsManifest: (manifest: WorkspaceV1) => void;
 	updateActiveFlowMeta: (meta: {
 		name?: string;
@@ -538,6 +576,16 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 	runByFlowId: {},
 	requestByPath: {},
 	consoleByFlowId: { [APP_CONSOLE_KEY]: [...DEFAULT_CONSOLE_LINES] },
+	mcpActivityLog: [],
+	mcpServerStatus: {
+		running: false,
+		workspace: null,
+		pid: null,
+		error: null,
+	},
+	aiFollowing: false,
+	aiFollowMessage: null,
+	pendingExternalFlow: null,
 
 	setActiveTabId: (tabId) =>
 		set((s) => {
@@ -688,6 +736,259 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 				}),
 			};
 		}),
+	handleMcpActivity: (event) => {
+		set((state) => {
+			const previous = state.mcpActivityLog.at(-1);
+			if (
+				previous?.ts === event.ts &&
+				previous.tool === event.tool &&
+				previous.summary === event.summary
+			) {
+				return state;
+			}
+			const isFlowWrite =
+				event.tool === "save_flow" ||
+				event.tool === "patch_flow" ||
+				event.tool === "patch_node";
+			const isMcpAction = isFlowWrite || event.tool === "run_flow";
+			const isLiveEvent = event.replayed !== true;
+			const targetTabId = event.flowId ? flowTabId(event.flowId) : null;
+			const targetTab = targetTabId
+				? state.openTabs.find(
+						(tab) => tab.id === targetTabId && tab.kind === "flow",
+					)
+				: null;
+			const targetNodeExists =
+				isLiveEvent &&
+				event.ok &&
+				(event.tool === "patch_node" ||
+					(event.tool === "run_flow" && event.phase === "running")) &&
+				targetTab?.kind === "flow" &&
+				event.nodeId !== undefined &&
+				targetTab.flow.nodes.some((node) => node.id === event.nodeId);
+			return {
+				mcpActivityLog: [...state.mcpActivityLog, event].slice(-50),
+				...(isMcpAction && isLiveEvent
+					? {
+							panelOpen: true,
+							panelTab: "mcp" as const,
+						}
+					: {}),
+				...(isFlowWrite && isLiveEvent && event.ok
+					? {
+							aiFollowing: true,
+							aiFollowMessage: event.summary,
+						}
+					: {}),
+				...(targetNodeExists && targetTabId && event.nodeId
+					? {
+							activeTabId: targetTabId,
+							selectedNodeId: event.nodeId,
+							selectedNodeIds: [event.nodeId],
+							canvasFocusRequest: {
+								nodeId: event.nodeId,
+								nonce: (state.canvasFocusRequest?.nonce ?? 0) + 1,
+							},
+							rightPanelOpen: true,
+							rightPanelTab: "inspector" as const,
+						}
+					: {}),
+			};
+		});
+	},
+	clearMcpActivity: () => set({ mcpActivityLog: [] }),
+	applyMcpServerStatus: (status) => set({ mcpServerStatus: status }),
+	refreshMcpServerStatus: async () => {
+		try {
+			const { desktopRpc } = await import("../lib/electrobun.js");
+			const status = await desktopRpc.getMcpServerStatus();
+			set({ mcpServerStatus: status });
+		} catch {
+			/* ignore — status sync is best-effort */
+		}
+	},
+	startMcpServer: async () => {
+		const path = get().workspacePath;
+		if (!path) {
+			toast.warning("Open a workspace first");
+			return;
+		}
+		try {
+			const { desktopRpc } = await import("../lib/electrobun.js");
+			const status = await desktopRpc.startMcpServer(path);
+			set({ mcpServerStatus: status });
+			if (status.running) {
+				toast.success("MCP server started");
+			} else {
+				toast.error(status.error ?? "MCP server failed to start");
+			}
+		} catch (err) {
+			toast.error(
+				err instanceof Error ? err.message : "Failed to start MCP server",
+			);
+		}
+	},
+	stopMcpServer: async () => {
+		try {
+			const { desktopRpc } = await import("../lib/electrobun.js");
+			const status = await desktopRpc.stopMcpServer();
+			set({ mcpServerStatus: status });
+			toast.success("MCP server stopped");
+		} catch (err) {
+			toast.error(
+				err instanceof Error ? err.message : "Failed to stop MCP server",
+			);
+		}
+	},
+	copyMcpConfig: async () => {
+		const path = get().workspacePath;
+		if (!path) {
+			toast.warning("Open a workspace first");
+			return;
+		}
+		try {
+			const { desktopRpc } = await import("../lib/electrobun.js");
+			const snippet = await desktopRpc.getMcpConfigSnippet(path);
+			await navigator.clipboard.writeText(snippet);
+			toast.success("MCP config copied");
+		} catch (err) {
+			toast.error(
+				err instanceof Error ? err.message : "Failed to copy MCP config",
+			);
+		}
+	},
+	handleExternalFlowChange: (event) => {
+		const initial = get();
+		if (
+			resolveWorkspaceKey(event.workspace) !==
+				resolveWorkspaceKey(initial.workspacePath) ||
+			!initial.openTabs.some(
+				(tab) => tab.kind === "flow" && tab.flowId === event.flowId,
+			)
+		) {
+			return;
+		}
+		const pending = externalFlowReloadTimers.get(event.flowId);
+		if (pending) clearTimeout(pending);
+		externalFlowReloadTimers.set(
+			event.flowId,
+			setTimeout(() => {
+				externalFlowReloadTimers.delete(event.flowId);
+				void (async () => {
+					let flow: FlowV1 | null = null;
+					let lastError: unknown;
+					for (let attempt = 0; attempt < 3; attempt += 1) {
+						try {
+							flow = await getQuesterClient().loadFlow(
+								event.flowId,
+								event.workspace,
+							);
+							break;
+						} catch (error) {
+							lastError = error;
+							await new Promise((resolve) =>
+								setTimeout(resolve, 50 + attempt * 80),
+							);
+						}
+					}
+					const state = get();
+					if (
+						resolveWorkspaceKey(state.workspacePath) !==
+						resolveWorkspaceKey(event.workspace)
+					)
+						return;
+					const tabId = flowTabId(event.flowId);
+					const tab = state.openTabs.find(
+						(candidate) => candidate.id === tabId && candidate.kind === "flow",
+					);
+					if (tab?.kind !== "flow") return;
+					if (!flow) {
+						set({
+							aiFollowing: true,
+							aiFollowMessage:
+								lastError instanceof Error
+									? lastError.message
+									: `Could not reload ${event.flowId} from disk`,
+						});
+						return;
+					}
+					if (JSON.stringify(tab.flow) === JSON.stringify(flow)) return;
+					if (tab.dirty || (state.activeTabId === tabId && state.canvasDirty)) {
+						set({
+							aiFollowing: true,
+							aiFollowMessage: `Agent updated ${event.flowId} while you have a draft`,
+							pendingExternalFlow: { flowId: event.flowId, flow },
+						});
+						return;
+					}
+					markExternalFlowApply();
+					const nextTab = {
+						...createFlowEditorTab(flow),
+						externalRevision: tab.externalRevision + 1,
+					};
+					set((current) => ({
+						aiFollowing: true,
+						aiFollowMessage: `Following agent edit · ${event.flowId}`,
+						openTabs: current.openTabs.map((candidate) =>
+							candidate.id === tabId && candidate.kind === "flow"
+								? nextTab
+								: candidate,
+						),
+						...(current.activeTabId === tabId
+							? {
+									canvasDirty: false,
+									inputJson: nextTab.inputJson,
+									selectedNodeId: null,
+									selectedNodeIds: [],
+								}
+							: {}),
+					}));
+				})();
+			}, 150),
+		);
+	},
+	acceptExternalFlowChange: () => {
+		const pending = get().pendingExternalFlow;
+		if (!pending) return;
+		const tabId = flowTabId(pending.flowId);
+		const existing = get().openTabs.find(
+			(tab) => tab.id === tabId && tab.kind === "flow",
+		);
+		markExternalFlowApply();
+		const nextTab = {
+			...createFlowEditorTab(pending.flow),
+			externalRevision:
+				existing?.kind === "flow" ? existing.externalRevision + 1 : 1,
+		};
+		set((state) => ({
+			aiFollowing: true,
+			aiFollowMessage: `Accepted agent edit · ${pending.flowId}`,
+			pendingExternalFlow: null,
+			openTabs: state.openTabs.map((tab) =>
+				tab.id === tabId && tab.kind === "flow" ? nextTab : tab,
+			),
+			...(state.activeTabId === tabId
+				? {
+						canvasDirty: false,
+						inputJson: nextTab.inputJson,
+						selectedNodeId: null,
+						selectedNodeIds: [],
+					}
+				: {}),
+		}));
+	},
+	discardExternalFlowChange: () =>
+		set({
+			pendingExternalFlow: null,
+			aiFollowing: true,
+			aiFollowMessage: "Kept local draft",
+		}),
+	setAiFollowing: (enabled) =>
+		set({
+			aiFollowing: enabled,
+			aiFollowMessage: enabled ? get().aiFollowMessage : null,
+			...(enabled ? {} : { pendingExternalFlow: null }),
+		}),
 	showError: (message) => {
 		toast.error(message);
 		set((s) => {
@@ -726,16 +1027,28 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		get().openTab(createAppSettingsEditorTab());
 	},
 
-	openWorkspaceSettings: async () => {
-		const { workspacePath, showError, openTab } = get();
+	openWorkspaceSettings: async (category = "details") => {
+		const { workspacePath, showError, openTab, openTabs } = get();
 		if (!workspacePath) {
 			showError("Open a workspace first");
+			return;
+		}
+		const existing = openTabs.find((t) => t.kind === "workspaceSettings");
+		if (existing?.kind === "workspaceSettings") {
+			set((s) => ({
+				activeTabId: existing.id,
+				openTabs: s.openTabs.map((t) =>
+					t.id === existing.id && t.kind === "workspaceSettings"
+						? { ...t, category }
+						: t,
+				),
+			}));
 			return;
 		}
 		try {
 			const manifest =
 				await getQuesterClient().loadWorkspaceManifest(workspacePath);
-			openTab(createWorkspaceSettingsEditorTab(manifest));
+			openTab(createWorkspaceSettingsEditorTab(manifest, category));
 		} catch (err) {
 			showError(
 				err instanceof Error
@@ -744,6 +1057,12 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 			);
 		}
 	},
+	setWorkspaceSettingsCategory: (category) =>
+		set((s) => ({
+			openTabs: s.openTabs.map((t) =>
+				t.kind === "workspaceSettings" ? { ...t, category } : t,
+			),
+		})),
 
 	updateWorkspaceSettingsManifest: (manifest) => {
 		set((s) => ({
@@ -976,13 +1295,23 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 		const { refreshWorkspaceLists, loadFlow, appendConsole, runByFlowId } =
 			get();
 		cancelInFlightRuns(runByFlowId);
+		void import("../lib/electrobun.js").then(({ desktopRpc }) =>
+			Promise.all([
+				desktopRpc.stopWatchWorkspaceFlows(),
+				desktopRpc.stopWatchMcpActivity(),
+			]).catch(() => undefined),
+		);
 		set({
 			isLoading: true,
 			loadError: null,
 			loadErrorPath: null,
+			aiFollowing: false,
+			aiFollowMessage: null,
+			pendingExternalFlow: null,
 			runByFlowId: {},
 			requestByPath: {},
 			consoleByFlowId: { [APP_CONSOLE_KEY]: [...DEFAULT_CONSOLE_LINES] },
+			mcpActivityLog: [],
 			openTabs: [],
 			activeTabId: null,
 			selectedNodeId: null,
@@ -1001,6 +1330,14 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 				selectedEnv: env,
 				recentWorkspacePaths: rememberWorkspacePath(path),
 			});
+			void import("../lib/electrobun.js")
+				.then(async ({ desktopRpc }) => {
+					await desktopRpc.watchWorkspaceFlows(path);
+					await desktopRpc.watchMcpActivity(path);
+				})
+				.catch((error: unknown) => {
+					console.warn("Could not watch workspace flow files", error);
+				});
 			hydratePathShapes(path);
 			await get().refreshTemplateKeys();
 			appendConsole(`Workspace loaded: ${summary.name}`);
@@ -1044,6 +1381,15 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 
 	closeWorkspace: () => {
 		cancelInFlightRuns(get().runByFlowId);
+		void import("../lib/electrobun.js")
+			.then(({ desktopRpc }) =>
+				Promise.all([
+					desktopRpc.stopWatchWorkspaceFlows(),
+					desktopRpc.stopWatchMcpActivity(),
+					desktopRpc.stopMcpServer(),
+				]).then(() => undefined),
+			)
+			.catch(() => undefined);
 		clearLastWorkspacePath();
 		set({
 			workspacePath: "",
@@ -1060,11 +1406,21 @@ export const useQuesterStore = create<QuesterState>((set, get) => ({
 			selectedNodeIds: [],
 			canvasDirty: false,
 			pendingFormAwait: null,
+			pendingExternalFlow: null,
+			aiFollowing: false,
+			aiFollowMessage: null,
+			mcpServerStatus: {
+				running: false,
+				workspace: null,
+				pid: null,
+				error: null,
+			},
 			pathShapeIndex: emptyPathShapeIndex(),
 			pathIndexStatus: "idle",
 			runByFlowId: {},
 			requestByPath: {},
 			consoleByFlowId: { [APP_CONSOLE_KEY]: [...DEFAULT_CONSOLE_LINES] },
+			mcpActivityLog: [],
 			loadError: null,
 			loadErrorPath: null,
 			isLoading: false,

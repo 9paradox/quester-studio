@@ -88,12 +88,12 @@
 				"label": "Get product details"
 			},
 			"position": {
-				"x": 503.3667162877905,
-				"y": 214.27661847902948
+				"x": 523.8181417569823,
+				"y": 234.72804394822128
 			}
 		},
 		{
-			"id": "assert-e8a7b22c",
+			"id": "assertProductDetails",
 			"type": "assert",
 			"data": {
 				"checks": [
@@ -101,9 +101,13 @@
 						"path": "status",
 						"op": "eq",
 						"value": 200
+					},
+					{
+						"op": "exists",
+						"path": "body.id"
 					}
 				],
-				"label": "Assert details status"
+				"label": "Assert product details"
 			},
 			"position": {
 				"x": 640.9460482596168,
@@ -148,9 +152,9 @@
 			"targetHandle": null
 		},
 		{
-			"id": "e-http-3df0ea36-assert-e8a7b22c-9c31e7",
+			"id": "e-http-3df0ea36-assertProductDetails",
 			"source": "http-3df0ea36",
-			"target": "assert-e8a7b22c",
+			"target": "assertProductDetails",
 			"sourceHandle": null,
 			"targetHandle": null
 		}

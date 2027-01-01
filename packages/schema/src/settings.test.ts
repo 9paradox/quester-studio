@@ -13,7 +13,6 @@ describe("mergeHttpSettings", () => {
 			"X-Flow": "2",
 		});
 	});
-
 	test("flow timeout overrides workspace; 0 is preserved", () => {
 		expect(
 			mergeHttpSettings({ defaultHeaders: {}, timeoutMs: 5000 }, undefined)

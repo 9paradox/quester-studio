@@ -11,16 +11,33 @@ import type { ThemePreference } from "../../shared/appPreferences.js";
 import type {
 	DesktopRPC,
 	FormAwaitEvent,
+	McpActivityEvent,
+	McpServerStatusEvent,
 	NodeRunStatusEvent,
+} from "../../shared/rpc.js";
+
+export type {
+	McpActivityEvent,
+	McpServerStatusEvent,
 } from "../../shared/rpc.js";
 
 type NodeRunStatusListener = (event: NodeRunStatusEvent) => void;
 type FormAwaitListener = (event: FormAwaitEvent) => void;
 type CloseRequestListener = () => void;
+type FlowFileChangedListener = (event: {
+	workspace: string;
+	flowId: string;
+	filename: string;
+}) => void;
+type McpActivityListener = (event: McpActivityEvent) => void;
+type McpServerStatusListener = (event: McpServerStatusEvent) => void;
 
 const nodeRunStatusListeners = new Set<NodeRunStatusListener>();
 const formAwaitListeners = new Set<FormAwaitListener>();
 const closeRequestListeners = new Set<CloseRequestListener>();
+const flowFileChangedListeners = new Set<FlowFileChangedListener>();
+const mcpActivityListeners = new Set<McpActivityListener>();
+const mcpServerStatusListeners = new Set<McpServerStatusListener>();
 
 const rpc = Electroview.defineRPC<DesktopRPC>({
 	/** Keep in sync with main process (B5). */
@@ -42,6 +59,17 @@ const rpc = Electroview.defineRPC<DesktopRPC>({
 				for (const listener of closeRequestListeners) {
 					listener();
 				}
+			},
+			flowFileChanged: (event) => {
+				for (const listener of flowFileChangedListeners) {
+					listener(event);
+				}
+			},
+			mcpActivity: (event) => {
+				for (const listener of mcpActivityListeners) listener(event);
+			},
+			mcpServerStatus: (event) => {
+				for (const listener of mcpServerStatusListeners) listener(event);
 			},
 		},
 	},
@@ -67,6 +95,31 @@ export function onFormAwait(listener: FormAwaitListener): () => void {
 	formAwaitListeners.add(listener);
 	return () => {
 		formAwaitListeners.delete(listener);
+	};
+}
+
+export function onFlowFileChanged(
+	listener: FlowFileChangedListener,
+): () => void {
+	flowFileChangedListeners.add(listener);
+	return () => {
+		flowFileChangedListeners.delete(listener);
+	};
+}
+
+export function onMcpActivity(listener: McpActivityListener): () => void {
+	mcpActivityListeners.add(listener);
+	return () => {
+		mcpActivityListeners.delete(listener);
+	};
+}
+
+export function onMcpServerStatus(
+	listener: McpServerStatusListener,
+): () => void {
+	mcpServerStatusListeners.add(listener);
+	return () => {
+		mcpServerStatusListeners.delete(listener);
 	};
 }
 
@@ -187,4 +240,30 @@ export const desktopRpc = {
 		getRpc().request.deleteRunPath({ workspace, relativePath }),
 	setNativeChromeTheme: (theme: ThemePreference) =>
 		getRpc().request.setNativeChromeTheme({ theme }),
+	watchWorkspaceFlows: (workspace: string) =>
+		getRpc().request.watchWorkspaceFlows({ workspace }),
+	stopWatchWorkspaceFlows: (workspace?: string) =>
+		getRpc().request.stopWatchWorkspaceFlows({ workspace }),
+	watchMcpActivity: (workspace: string) =>
+		getRpc().request.watchMcpActivity({ workspace }),
+	stopWatchMcpActivity: (workspace?: string) =>
+		getRpc().request.stopWatchMcpActivity({ workspace }),
+	getMcpConfigSnippet: (workspace: string) =>
+		getRpc().request.getMcpConfigSnippet({ workspace }),
+	startMcpServer: (workspace: string) =>
+		getRpc().request.startMcpServer({ workspace }),
+	stopMcpServer: () => getRpc().request.stopMcpServer({}),
+	getMcpServerStatus: () => getRpc().request.getMcpServerStatus({}),
 };
+
+void import("@/stores/quester-store.js").then(({ useQuesterStore }) => {
+	onFlowFileChanged((event) => {
+		useQuesterStore.getState().handleExternalFlowChange(event);
+	});
+	onMcpActivity((event) => {
+		useQuesterStore.getState().handleMcpActivity(event);
+	});
+	onMcpServerStatus((status) => {
+		useQuesterStore.getState().applyMcpServerStatus(status);
+	});
+});

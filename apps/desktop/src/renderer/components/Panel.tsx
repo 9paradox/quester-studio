@@ -39,10 +39,21 @@ import {
 	selectActiveFlowRun,
 	selectActiveFlowTab,
 } from "@/stores/selectors.js";
-import type { ExecutionLogEntry } from "../../shared/rpc.js";
+import type { ExecutionLogEntry, McpActivityEvent } from "../../shared/rpc.js";
 
 const MIN_HEIGHT = 80;
 const MAX_HEIGHT = 480;
+const MCP_WRITE_TOOLS = new Set(["save_flow", "patch_flow", "patch_node"]);
+
+function getMcpAction(tool: string): {
+	label: "Read" | "Write" | "Execute";
+	variant: "outline" | "secondary" | "default";
+} {
+	if (tool === "run_flow") return { label: "Execute", variant: "default" };
+	if (MCP_WRITE_TOOLS.has(tool))
+		return { label: "Write", variant: "secondary" };
+	return { label: "Read", variant: "outline" };
+}
 
 function formatLogLine(entry: ExecutionLogEntry): string {
 	const time = new Date(entry.ts).toLocaleTimeString();
@@ -126,6 +137,136 @@ function LogEntryRow({ entry }: { entry: ExecutionLogEntry }) {
 	);
 }
 
+function McpActivityRow({ event }: { event: McpActivityEvent }) {
+	const [open, setOpen] = useState(false);
+	const action = getMcpAction(event.tool);
+	const result =
+		event.phase === "running"
+			? "Running"
+			: event.phase === "complete"
+				? "Completed"
+				: event.ok
+					? "Succeeded"
+					: "Failed";
+
+	return (
+		<li className="min-w-0">
+			<Collapsible open={open} onOpenChange={setOpen}>
+				<CollapsibleTrigger
+					className={cn(
+						"flex w-full min-w-0 items-start gap-2 rounded-md border border-transparent px-2 py-1.5 text-left text-xs hover:bg-muted/30",
+						focusRing,
+						!event.ok && "border-destructive/20 bg-destructive/5",
+					)}
+				>
+					<IconChevronDown
+						className={cn(
+							"mt-0.5 size-3 shrink-0 text-muted-foreground transition-transform",
+							open && "rotate-180",
+						)}
+						aria-hidden
+					/>
+					<span className="shrink-0 font-mono text-3xs text-muted-foreground">
+						{new Date(event.ts).toLocaleTimeString()}
+					</span>
+					<Badge
+						variant={action.variant}
+						className="h-4 shrink-0 rounded-sm px-1 text-3xs leading-none"
+					>
+						{action.label}
+					</Badge>
+					<Badge
+						variant={event.ok ? "secondary" : "destructive"}
+						className="h-4 max-w-32 shrink-0 rounded-sm px-1 text-3xs leading-none"
+					>
+						<span className="truncate">
+							{event.ok ? event.tool : `${event.tool} failed`}
+						</span>
+					</Badge>
+					<span
+						className={cn(
+							"min-w-0 flex-1 truncate",
+							event.ok ? "text-foreground" : "text-destructive",
+						)}
+					>
+						{event.ok ? event.summary : `Failed: ${event.summary}`}
+					</span>
+				</CollapsibleTrigger>
+				<CollapsibleContent>
+					<dl className="ml-6 mt-1 grid grid-cols-[5rem_minmax(0,1fr)] gap-x-2 gap-y-1 rounded-md border border-border/60 bg-muted/20 px-3 py-2 text-2xs">
+						<dt className="text-muted-foreground">Result</dt>
+						<dd className={event.ok ? "text-foreground" : "text-destructive"}>
+							{result}
+						</dd>
+						<dt className="text-muted-foreground">Action</dt>
+						<dd className="min-w-0 break-words text-foreground">
+							{event.summary}
+						</dd>
+						{event.flowId ? (
+							<>
+								<dt className="text-muted-foreground">Flow</dt>
+								<dd className="min-w-0 break-all font-mono text-foreground">
+									{event.flowId}
+								</dd>
+							</>
+						) : null}
+						{event.nodeId ? (
+							<>
+								<dt className="text-muted-foreground">Node</dt>
+								<dd className="min-w-0 break-all font-mono text-foreground">
+									{event.nodeId}
+								</dd>
+							</>
+						) : null}
+						{event.changedFields?.length ? (
+							<>
+								<dt className="text-muted-foreground">
+									{event.ok ? "Updated" : "Fields attempted"}
+								</dt>
+								<dd className="min-w-0 break-words font-mono text-foreground">
+									{event.changedFields.join(", ")}
+								</dd>
+							</>
+						) : null}
+						{event.touchedNodeIds?.length ? (
+							<>
+								<dt className="text-muted-foreground">
+									{event.ok ? "Touched nodes" : "Target nodes"}
+								</dt>
+								<dd className="min-w-0 break-all font-mono text-foreground">
+									{event.touchedNodeIds.join(", ")}
+								</dd>
+							</>
+						) : null}
+						{event.durationMs !== undefined ? (
+							<>
+								<dt className="text-muted-foreground">Duration</dt>
+								<dd className="text-foreground">
+									{event.durationMs < 1_000
+										? `${event.durationMs} ms`
+										: `${(event.durationMs / 1_000).toFixed(1)} s`}
+								</dd>
+							</>
+						) : null}
+						{!event.ok ? (
+							<>
+								<dt className="text-muted-foreground">Why it failed</dt>
+								<dd
+									className="min-w-0 break-words text-destructive"
+									role="alert"
+								>
+									{event.error ??
+										"The MCP server did not provide an error reason."}
+								</dd>
+							</>
+						) : null}
+					</dl>
+				</CollapsibleContent>
+			</Collapsible>
+		</li>
+	);
+}
+
 export function Panel() {
 	const open = useQuesterStore((s) => s.panelOpen);
 	const height = useQuesterStore((s) => s.panelHeight);
@@ -133,12 +274,14 @@ export function Panel() {
 	const consoleLines = useQuesterStore(selectActiveConsoleLines);
 	const runResult = useQuesterStore((s) => selectActiveFlowRun(s).runResult);
 	const runError = useQuesterStore((s) => selectActiveFlowRun(s).runError);
+	const mcpActivityLog = useQuesterStore((s) => s.mcpActivityLog);
 
 	const setPanelTab = useQuesterStore((s) => s.setPanelTab);
 	const togglePanel = useQuesterStore((s) => s.togglePanel);
 	const setPanelHeight = useQuesterStore((s) => s.setPanelHeight);
 	const clearConsole = useQuesterStore((s) => s.clearConsole);
 	const clearLogs = useQuesterStore((s) => s.clearLogs);
+	const clearMcpActivity = useQuesterStore((s) => s.clearMcpActivity);
 	const replayRunFromHistory = useQuesterStore((s) => s.replayRunFromHistory);
 	const activeFlowTab = useQuesterStore(selectActiveFlowTab);
 	const [, setHistoryRevision] = useState(0);
@@ -158,6 +301,7 @@ export function Panel() {
 	const startHeight = useRef(height);
 	const [consoleFilter, setConsoleFilter] = useState("");
 	const [logsFilter, setLogsFilter] = useState("");
+	const [mcpFilter, setMcpFilter] = useState("");
 	const [logLevel, setLogLevel] = useState<"all" | "info" | "error">("all");
 
 	const filteredConsoleLines = useMemo(() => {
@@ -189,6 +333,16 @@ export function Panel() {
 		}
 		return lines.join("\n\n");
 	}, [filteredLogs, runError, logLevel]);
+
+	const filteredMcpActivity = useMemo(() => {
+		const query = mcpFilter.trim().toLowerCase();
+		if (!query) return mcpActivityLog;
+		return mcpActivityLog.filter((event) =>
+			`${event.tool} ${event.summary} ${event.flowId ?? ""} ${event.nodeId ?? ""}`
+				.toLowerCase()
+				.includes(query),
+		);
+	}, [mcpActivityLog, mcpFilter]);
 
 	const onPointerMove = useCallback(
 		(e: PointerEvent) => {
@@ -225,6 +379,17 @@ export function Panel() {
 		await navigator.clipboard.writeText(logsText);
 	};
 
+	const copyMcpActivity = async () => {
+		await navigator.clipboard.writeText(
+			filteredMcpActivity
+				.map(
+					(event) =>
+						`${event.ts} ${event.ok ? "ok" : "failed"} ${event.summary}`,
+				)
+				.join("\n"),
+		);
+	};
+
 	if (!open) {
 		return (
 			<button
@@ -256,7 +421,9 @@ export function Panel() {
 			</button>
 			<Tabs
 				value={activeTab}
-				onValueChange={(v) => setPanelTab(v as "console" | "logs" | "history")}
+				onValueChange={(v) =>
+					setPanelTab(v as "console" | "logs" | "history" | "mcp")
+				}
 				className="flex min-h-0 flex-1 flex-col"
 			>
 				<div className="flex shrink-0 items-center gap-2 border-b px-2">
@@ -269,6 +436,14 @@ export function Panel() {
 						</TabsTrigger>
 						<TabsTrigger value="history" className="text-xs">
 							History
+						</TabsTrigger>
+						<TabsTrigger value="mcp" className="text-xs">
+							MCP activity
+							{mcpActivityLog.length > 0 ? (
+								<span className="ml-1 tabular-nums text-muted-foreground">
+									{mcpActivityLog.length}
+								</span>
+							) : null}
 						</TabsTrigger>
 					</TabsList>
 					<div className="flex min-w-0 flex-1 items-center gap-1">
@@ -345,6 +520,34 @@ export function Panel() {
 									size="icon-xs"
 									onClick={clearLogs}
 									aria-label="Clear logs"
+								>
+									<IconTrash />
+								</Button>
+							</>
+						) : activeTab === "mcp" ? (
+							<>
+								<Input
+									value={mcpFilter}
+									onChange={(e) => setMcpFilter(e.target.value)}
+									placeholder="Filter…"
+									aria-label="Filter MCP activity"
+									className="h-6 max-w-[160px] text-xs"
+								/>
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-xs"
+									onClick={() => void copyMcpActivity()}
+									aria-label="Copy MCP activity"
+								>
+									<IconCopy />
+								</Button>
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-xs"
+									onClick={clearMcpActivity}
+									aria-label="Clear MCP activity"
 								>
 									<IconTrash />
 								</Button>
@@ -460,6 +663,27 @@ export function Panel() {
 											</span>
 										</Button>
 									</li>
+								))}
+							</ul>
+						)}
+					</TabsContent>
+					<TabsContent
+						value="mcp"
+						className="m-0 min-h-0 flex-1 overflow-auto p-2"
+					>
+						{filteredMcpActivity.length === 0 ? (
+							<p className="px-1 py-2 text-xs text-muted-foreground">
+								{mcpActivityLog.length === 0
+									? "No MCP activity yet. Connect an agent from Workspace settings → AI / MCP."
+									: "No matching MCP activity."}
+							</p>
+						) : (
+							<ul className="flex flex-col gap-1">
+								{[...filteredMcpActivity].reverse().map((event, index) => (
+									<McpActivityRow
+										key={`${event.ts}-${event.tool}-${index}`}
+										event={event}
+									/>
 								))}
 							</ul>
 						)}

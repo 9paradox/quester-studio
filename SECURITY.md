@@ -40,6 +40,20 @@ These limits reduce accidental or malicious resource exhaustion from flow graphs
 - There is **no** separate per-foreach wall-clock timeout; cancel a run with Stop / `AbortSignal` instead.
 - Cookie jars persist under `.quester/` in the workspace; treat that directory as workspace-local state (may hold session cookies).
 
+## MCP stdio server
+
+- `quester mcp serve` communicates with its MCP host over standard input and output; it does not open a network listener.
+- The process runs with the CLI user's operating-system permissions and is scoped to the configured workspace. MCP flow editing tools can write validated flow files in that workspace.
+- `run_flow` can load environment secrets and make the HTTP requests configured in a flow. Review the workspace and the agent's requested actions before allowing a host to run tools.
+- MCP lists environment variable keys only. Run bodies are omitted by default; opt-in output samples are redacted, and secret store values are not returned.
+- MCP tool activity is recorded in `.quester/mcp-activity.jsonl` with tool names, flow/node ids, durations, and success state. It omits tool error text, run bodies, and secret values.
+
+## Desktop MCP server
+
+- The desktop MCP endpoint uses Streamable HTTP and binds to `127.0.0.1` by default (`http://127.0.0.1:3847/mcp`). It follows the active workspace.
+- The endpoint has no authentication. Other local processes can connect while it is running and use workspace-scoped MCP tools, including validated flow edits and flow execution. Connect only trusted hosts and stop the server when it is not needed.
+- Flow execution can load workspace secrets and make network requests. Quester does not sandbox network egress.
+
 ## TLS certificate verification
 
 - By default, HTTPS requests **verify** TLS certificates.

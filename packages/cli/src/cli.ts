@@ -248,7 +248,6 @@ program
 				ws === null
 					? undefined
 					: async (formId: string) => loadForm(wsPath, ws.manifest, formId);
-
 			const { result, report } = await executeFlowWithLogging(
 				validated.data,
 				{
@@ -456,6 +455,21 @@ program
 		console.log(
 			`Imported ${result.imported.length} request(s) into ${resolve(opts.workspace)}`,
 		);
+	});
+
+program
+	.command("mcp")
+	.description("MCP server for AI agents")
+	.command("serve")
+	.description("Start a stdio MCP server scoped to a workspace")
+	.option(
+		"--workspace <path>",
+		"workspace root (or QUESTER_WORKSPACE)",
+		process.env.QUESTER_WORKSPACE ?? ".",
+	)
+	.action(async (opts: { workspace: string }) => {
+		const { startStdioServer } = await import("@quester-studio/mcp");
+		await startStdioServer({ workspaceRoot: resolve(opts.workspace), version });
 	});
 
 async function writeReport(path: string, report: unknown): Promise<void> {

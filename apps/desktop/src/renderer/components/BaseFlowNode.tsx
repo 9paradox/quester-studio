@@ -5,6 +5,7 @@ import {
 	IconCircleX,
 	IconForms,
 	IconLoader2,
+	IconPencilAi,
 } from "@tabler/icons-react";
 import { Handle, Position, useUpdateNodeInternals } from "@xyflow/react";
 import type { ReactNode } from "react";
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/tooltip.js";
 import { getNodePresentation } from "@/lib/nodeCatalog.js";
 import { cn } from "@/lib/utils.js";
+import { useQuesterStore } from "@/stores/quester-store.js";
 import type { NodeRunStatus } from "../../shared/rpc.js";
 
 export type FlowNodeData = {
@@ -89,6 +91,23 @@ export function BaseFlowNode({
 	const presentation = getNodePresentation(type);
 	const TypeIcon = presentation.icon;
 	const updateNodeInternals = useUpdateNodeInternals();
+	const touchedByMcp = useQuesterStore((state) => {
+		const activeTab = state.openTabs.find(
+			(tab) => tab.id === state.activeTabId,
+		);
+		if (activeTab?.kind !== "flow") return false;
+		return state.mcpActivityLog.some(
+			(event) =>
+				event.ok &&
+				!event.replayed &&
+				(event.tool === "save_flow" ||
+					event.tool === "patch_flow" ||
+					event.tool === "patch_node") &&
+				event.flowId === activeTab.flow.id &&
+				((event.tool === "patch_node" && event.nodeId === nodeId) ||
+					event.touchedNodeIds?.includes(nodeId) === true),
+		);
+	});
 	const labeledSources = sourcePorts.some((p) => Boolean(p.label ?? p.id));
 	const headerPad =
 		sourcePortPlacement === "header" && sourcePorts.length > 0
@@ -147,6 +166,7 @@ export function BaseFlowNode({
 					: undefined
 			}
 			data-run-status={runStatus ?? "none"}
+			data-mcp-touched={touchedByMcp ? "true" : undefined}
 		>
 			{targetPorts.map((port, index) => (
 				<FlowHandle
@@ -205,6 +225,22 @@ export function BaseFlowNode({
 					) : null}
 				</div>
 				{runStatus ? <NodeStatusIndicator status={runStatus} /> : null}
+				{touchedByMcp ? (
+					<Tooltip>
+						<TooltipTrigger
+							render={
+								<span
+									className="inline-flex size-4 shrink-0 items-center justify-center rounded text-primary"
+									aria-label="Updated by AI / MCP"
+									role="img"
+								/>
+							}
+						>
+							<IconPencilAi className="size-3.5" aria-hidden />
+						</TooltipTrigger>
+						<TooltipContent>Updated by AI / MCP</TooltipContent>
+					</Tooltip>
+				) : null}
 			</div>
 			{children ? (
 				<div
