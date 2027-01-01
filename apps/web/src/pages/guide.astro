@@ -6,87 +6,121 @@ const base = import.meta.env.BASE_URL;
 
 <BaseLayout
 	title="Guide"
-	description="Get started with Quester Studio — open the sample workspace and run the login-and-profile scenario."
+	description="Get started with Quester Studio — open the sample workspace, run a flow, and inspect the result."
 >
-	<article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-		<h1 class="text-3xl font-semibold tracking-tight">Guide</h1>
-		<p class="mt-3 text-muted-foreground">
-			A short path from first launch to a successful multi-step API scenario.
-		</p>
+	<article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+		<header class="max-w-2xl">
+			<p class="text-sm font-medium text-primary">Getting started</p>
+			<h1 class="mt-2 text-4xl font-semibold tracking-tight">Guide</h1>
+			<p class="mt-4 text-base leading-7 text-muted-foreground">
+				From first launch to a working API flow in a few minutes.
+			</p>
+		</header>
 
-		<ol class="mt-8 space-y-6">
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">1. Install Quester Studio</h2>
-				<p class="text-sm text-muted-foreground">
-					<a class="underline underline-offset-2 hover:text-foreground" href={`${base}download/`}
-						>Download</a
-					>
-					an unsigned Windows, Linux, or macOS build from GitHub Releases and launch the app.
-				</p>
+		<ol class="mt-10 grid gap-4">
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">1</span>
+				<div>
+					<h2 class="text-base font-semibold">Install Quester Studio</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						<a class="font-medium text-foreground underline underline-offset-4 hover:text-primary" href={`${base}download/`}>Download</a>
+						an unsigned Windows, Linux, or macOS build from GitHub Releases, then launch the app.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">2. Open the sample workspace</h2>
-				<p class="text-sm text-muted-foreground">
-					On the welcome screen choose <strong class="text-foreground">Open sample</strong>. That loads the
-					bundled example with environments and scenario flows.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">2</span>
+				<div>
+					<h2 class="text-base font-semibold">Open the sample workspace</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						On the welcome screen, select <strong class="text-foreground">Open sample</strong>. Quester copies
+						the bundled workspace to a writable location and loads its environments and flows.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">3. Select login-and-profile</h2>
-				<p class="text-sm text-muted-foreground">
-					In the Flows sidebar open <code class="rounded bg-muted px-1">login-and-profile</code>. The canvas
-					shows a real journey: credentials → login → authorized profile → asserts. A disconnected
-					<code class="rounded bg-muted px-1">note</code> sticky documents the scenario for the team (not
-					executed).
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">3</span>
+				<div>
+					<h2 class="text-base font-semibold">Open a sample flow</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						In the <strong class="text-foreground">Flows</strong> sidebar, open
+						<code class="ml-1 rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">demo-main-nodes</code>.
+						It is a short, complete example that starts with an input, fetches a product, extracts its title,
+						and returns the result.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">4. Pick env and run</h2>
-				<p class="text-sm text-muted-foreground">
-					Choose environment <code class="rounded bg-muted px-1">local</code> (DummyJSON base URL) and run
-					the flow. Watch nodes light up as they execute.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">4</span>
+				<div>
+					<h2 class="text-base font-semibold">Choose an environment and run</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Select <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">local</code>
+						in the canvas toolbar, then click <strong class="text-foreground">Run</strong>. Nodes show their
+						running, success, or error status as the flow executes.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">5. Inspect the result</h2>
-				<p class="text-sm text-muted-foreground">
-					Open the inspector on the login or profile HTTP node, then check the run / response panel for
-					status, body, and assert results.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">5</span>
+				<div>
+					<h2 class="text-base font-semibold">Inspect the result</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Open the <strong class="text-foreground">Response</strong> panel and select a node. Review the run
+						status and timeline, or inspect an HTTP node’s status, headers, and response body.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">6. Edit and save</h2>
-				<p class="text-sm text-muted-foreground">
-					Change a label or URL in the inspector and save — the
-					<code class="rounded bg-muted px-1">*.flow.json</code> file updates on disk for everyone sharing
-					the workspace.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">6</span>
+				<div>
+					<h2 class="text-base font-semibold">Edit and save</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Select a node and change a label or configuration in the
+						<strong class="text-foreground"> Inspector</strong>, then click <strong class="text-foreground">Save</strong>.
+						Quester writes the change to the workspace’s
+						<code class="ml-1 rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">*.flow.json</code>
+						file.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">7. Try a mid-flow form</h2>
-				<p class="text-sm text-muted-foreground">
-					Open <code class="rounded bg-muted px-1">search-pick-cart</code> and run it with env
-					<code class="rounded bg-muted px-1">local</code>. The run pauses on each form: search, then pick
-					from the HTTP results, then the cart call. Submit in the dialog to continue. This is optional
-					after a successful login-and-profile run.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">7</span>
+				<div>
+					<h2 class="text-base font-semibold">Try an authenticated scenario</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Open <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">login-and-profile</code>.
+						Its <strong class="text-foreground">Input</strong> node supplies credentials to the login and
+						follow-up profile requests. Run it with the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">local</code>
+						environment to see a complete auth chain.
+					</p>
+				</div>
 			</li>
-			<li class="grid gap-1">
-				<h2 class="text-base font-semibold">8. Go deeper</h2>
-				<p class="text-sm text-muted-foreground">
-					<a class="underline underline-offset-2 hover:text-foreground" href={`${base}docs/use-cases/`}
-						>Who it’s for</a
-					>,
-					<a class="underline underline-offset-2 hover:text-foreground" href={`${base}docs/ui/`}
-						>UI reference</a
-					>, or
-					<a class="underline underline-offset-2 hover:text-foreground" href={`${base}docs/`}
-						>Docs</a
-					>
-					for CLI, workspace, and nodes. Prefer learning nodes first?
-					<code class="rounded bg-muted px-1">demo-main-nodes</code> walks a short pedagogical chain.
-				</p>
+			<li class="grid gap-3 rounded-xl border border-border bg-card p-5 sm:grid-cols-[2.25rem_1fr] sm:p-6">
+				<span class="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">8</span>
+				<div>
+					<h2 class="text-base font-semibold">Try mid-flow forms</h2>
+					<p class="mt-2 text-sm leading-6 text-muted-foreground">
+						Open <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">search-pick-cart</code>
+						and run it with the <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-xs text-foreground">local</code>
+						environment. The run pauses at the Search, Pick product, and Add to cart dialogs; submit each
+						dialog to continue.
+					</p>
+				</div>
 			</li>
 		</ol>
+
+		<section class="mt-10 rounded-xl border border-border bg-muted/40 p-5 sm:p-6">
+			<h2 class="text-lg font-semibold">Keep learning</h2>
+			<p class="mt-2 text-sm leading-6 text-muted-foreground">
+				Explore the interface, concepts, and command-line workflow next.
+			</p>
+			<nav aria-label="Next steps" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+				<a class="font-medium underline underline-offset-4 hover:text-primary" href={`${base}docs/ui/`}>UI reference</a>
+				<a class="font-medium underline underline-offset-4 hover:text-primary" href={`${base}docs/concepts/`}>How flows work</a>
+				<a class="font-medium underline underline-offset-4 hover:text-primary" href={`${base}docs/getting-started/`}>Getting started</a>
+				<a class="font-medium underline underline-offset-4 hover:text-primary" href={`${base}docs/nodes/`}>Node reference</a>
+			</nav>
+		</section>
 	</article>
 </BaseLayout>

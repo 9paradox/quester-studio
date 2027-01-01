@@ -2,120 +2,156 @@
 import DocsLayout from "../../layouts/DocsLayout.astro";
 
 const base = import.meta.env.BASE_URL;
+const sections = [
+	{
+		title: "Start here",
+		description: "Learn the basics, then build and run your first flow.",
+		items: [
+			{
+				title: "Guide",
+				description: "Open the sample workspace and run a flow in the desktop app.",
+				href: `${base}guide/`,
+			},
+			{
+				title: "How flows work",
+				description: "Understand nodes, connections, inputs, and templates.",
+				href: `${base}docs/concepts/`,
+			},
+			{
+				title: "Getting started",
+				description: "Install the CLI, create a workspace, validate, and run flows.",
+				href: `${base}docs/getting-started/`,
+			},
+		],
+	},
+	{
+		title: "Build and run",
+		description: "Find the workspace and execution references.",
+		items: [
+			{
+				title: "Workspace",
+				description: "Learn about the manifest, flow files, and workspace layout.",
+				href: `${base}docs/workspace/`,
+			},
+			{
+				title: "Environments and secrets",
+				description: "Configure environment values and keep secrets separate.",
+				href: `${base}docs/workspace-secrets/`,
+			},
+			{
+				title: "Collections",
+				description: "Organize and run standalone API requests.",
+				href: `${base}docs/collections/`,
+			},
+			{
+				title: "Run logs",
+				description: "Review execution records saved to disk.",
+				href: `${base}docs/run-logs/`,
+			},
+			{
+				title: "Suites",
+				description: "Run flow checks together and produce a report.",
+				href: `${base}docs/suites/`,
+			},
+			{
+				title: "Templates",
+				description: "Use environment, input, node, and variable values.",
+				href: `${base}docs/templates/`,
+			},
+		],
+	},
+	{
+		title: "Desktop and node reference",
+		description: "Explore the interface and the built-in flow nodes.",
+		items: [
+			{
+				title: "UI reference",
+				description: "See the canvas, inspector, forms, and local settings.",
+				href: `${base}docs/ui/`,
+			},
+			{
+				title: "Nodes",
+				description: "Browse node types, configuration, and examples.",
+				href: `${base}docs/nodes/`,
+			},
+			{
+				title: "Try / preview",
+				description: "Follow the preview checklist for desktop and CLI.",
+				href: `${base}docs/try/`,
+			},
+		],
+	},
+	{
+		title: "Project",
+		description: "Learn how to contribute and extend Quester Studio.",
+		items: [
+			{
+				title: "Contributing",
+				description: "Set up the repository and follow project conventions.",
+				href: `${base}docs/contributing/`,
+			},
+			{
+				title: "Developing Studio",
+				description: "Understand the monorepo and the development workflow.",
+				href: `${base}docs/developing-studio/`,
+			},
+			{
+				title: "Roadmap",
+				description: "See planned and in-progress project work.",
+				href: `${base}docs/roadmap/`,
+			},
+			{
+				title: "MCP for AI agents",
+				description: "Connect an MCP client to a Quester workspace.",
+				href: `${base}docs/mcp/`,
+			},
+		],
+	},
+];
 ---
 
 <DocsLayout
 	title="Docs"
-	description="Quester Studio documentation — desktop UI and CLI reference."
+	description="Guides and reference documentation for building, running, and managing API flows with Quester Studio."
 >
-	<h1 class="text-3xl font-semibold tracking-tight">Docs</h1>
-	<p class="mt-3 max-w-2xl text-muted-foreground">
-		Everything in one place: desktop UI reference and CLI / workspace docs, styled like the app.
-	</p>
-
-	<section class="mt-10">
-		<h2 class="text-lg font-semibold tracking-tight">Desktop</h2>
-		<p class="mt-1 text-sm text-muted-foreground">
-			Visual builder, sample flows, and screenshots.
+	<header class="docs-page-header">
+		<p class="docs-page-kicker">Guides and reference</p>
+		<h1>Docs</h1>
+		<p class="lead">
+			Find the right place to start, build a flow, or look up a feature.
 		</p>
-		<ul class="mt-4 grid gap-3 sm:grid-cols-2">
-			<li>
-				<a
-					href={`${base}docs/ui/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">UI reference</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Shell, canvas, inspector, run panel</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}guide/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Guide</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Open sample → run demo-main-nodes</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}download/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Download</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Windows / Linux preview builds</span
-					>
-				</a>
-			</li>
-		</ul>
-	</section>
+	</header>
 
-	<section class="mt-12">
-		<h2 class="text-lg font-semibold tracking-tight">CLI</h2>
-		<p class="mt-1 text-sm text-muted-foreground">
-			Validate and run flows from the terminal — no UI required.
-		</p>
-		<ul class="mt-4 grid gap-3 sm:grid-cols-2">
-			<li>
-				<a
-					href={`${base}docs/concepts/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">How flows work</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Connections, ports, wire vs templates</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}docs/getting-started/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Getting started</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>install, init, validate, run</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}docs/try/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Try / preview</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Tester checklist for desktop + CLI</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}docs/workspace/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Workspace</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>quester.json, flows, environments</span
-					>
-				</a>
-			</li>
-			<li>
-				<a
-					href={`${base}docs/nodes/`}
-					class="block rounded-lg border border-border bg-card p-4 transition-colors hover:bg-muted"
-				>
-					<span class="font-medium">Nodes</span>
-					<span class="mt-1 block text-sm text-muted-foreground"
-						>Builtin types and I/O examples</span
-					>
-				</a>
-			</li>
-		</ul>
-	</section>
+	<div class="space-y-10">
+		{
+			sections.map((section) => (
+				<section aria-labelledby={`docs-${section.title.toLowerCase().replaceAll(" ", "-")}`}>
+					<header class="mb-4">
+						<h2
+							id={`docs-${section.title.toLowerCase().replaceAll(" ", "-")}`}
+							class="text-xl font-semibold tracking-tight"
+						>
+							{section.title}
+						</h2>
+						<p class="mt-1 text-sm leading-6 text-muted-foreground">{section.description}</p>
+					</header>
+					<ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+						{section.items.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="group block h-full rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:p-5"
+								>
+									<span class="font-medium">{item.title}</span>
+									<span class="mt-2 block text-sm leading-6 text-muted-foreground">
+										{item.description}
+									</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+	</div>
 </DocsLayout>
