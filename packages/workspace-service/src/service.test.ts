@@ -41,7 +41,10 @@ async function withSampleWorkspaceCopy<T>(
 	const tempRoot = await mkdtemp(join(tmpdir(), "quester-workspace-test-"));
 	const workspace = join(tempRoot, "sample-workspace");
 	try {
-		await cp(sampleWorkspace, workspace, { recursive: true });
+		await cp(sampleWorkspace, workspace, {
+			recursive: true,
+			filter: (source) => source !== join(sampleWorkspace, "runs"),
+		});
 		return await run(workspace);
 	} finally {
 		await rm(tempRoot, { recursive: true, force: true });

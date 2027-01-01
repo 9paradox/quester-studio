@@ -111,6 +111,37 @@ export const mockRpc = {
 		dark: true,
 		theme: "system" as const,
 	}),
+	getMcpConfigSnippet: async (workspace: string) =>
+		JSON.stringify({
+			mcpServers: {
+				quester: {
+					command: "quester",
+					args: ["mcp", "serve", "--workspace", workspace],
+				},
+			},
+		}),
+	watchWorkspaceFlows: async () => ({ ok: true as const }),
+	stopWatchWorkspaceFlows: async () => ({ ok: true as const }),
+	watchMcpActivity: async () => ({ ok: true as const, seeded: 0 }),
+	stopWatchMcpActivity: async () => ({ ok: true as const }),
+	startMcpServer: async () => ({
+		running: true,
+		workspace: SMOKE_WORKSPACE,
+		pid: 1,
+		error: null,
+	}),
+	stopMcpServer: async () => ({
+		running: false,
+		workspace: null,
+		pid: null,
+		error: null,
+	}),
+	getMcpServerStatus: async () => ({
+		running: false,
+		workspace: null,
+		pid: null,
+		error: null,
+	}),
 	executeFlowRpc: async () => ({
 		output: {},
 		nodeOutputs: {},
@@ -187,6 +218,9 @@ export function mockDesktopRpc() {
 		desktopRpc: mockRpc,
 		onNodeRunStatus: () => () => {},
 		onFormAwait: () => () => {},
+		onFlowFileChanged: () => () => {},
+		onMcpActivity: () => () => {},
+		onMcpServerStatus: () => () => {},
 		onCloseRequested: onMockCloseRequested,
 	}));
 }

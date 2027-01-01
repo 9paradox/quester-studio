@@ -43,6 +43,7 @@
         "@lezer/highlight": "^1.2.5",
         "@quester-studio/api-contract": "workspace:*",
         "@quester-studio/engine": "workspace:*",
+        "@quester-studio/mcp": "workspace:*",
         "@quester-studio/schema": "workspace:*",
         "@quester-studio/workspace-service": "workspace:*",
         "@tabler/icons-react": "^3.62.0",
@@ -115,6 +116,7 @@
       },
       "dependencies": {
         "@quester-studio/engine": "workspace:*",
+        "@quester-studio/mcp": "workspace:*",
         "@quester-studio/schema": "workspace:*",
         "commander": "^15.1.0",
       },
@@ -137,6 +139,21 @@
         "typescript": "^7.1.2",
       },
     },
+    "packages/mcp": {
+      "name": "@quester-studio/mcp",
+      "version": "0.6.6",
+      "dependencies": {
+        "@modelcontextprotocol/server": "^2.6.0",
+        "@quester-studio/engine": "workspace:*",
+        "@quester-studio/schema": "workspace:*",
+        "zod": "^4.6.7",
+      },
+      "devDependencies": {
+        "@quester-studio/tsconfig": "workspace:*",
+        "@types/node": "^22.15.3",
+        "typescript": "^7.1.2",
+      },
+    },
     "packages/nodes": {
       "name": "@quester-studio/nodes",
       "version": "0.6.6",
@@ -144,6 +161,7 @@
         "@quester-studio/schema": "workspace:*",
         "eta": "^4.6.2",
         "jmespath": "^0.16.0",
+        "zod": "^4.6.7",
       },
       "devDependencies": {
         "@quester-studio/tsconfig": "workspace:*",
@@ -589,6 +607,8 @@
     "@quester-studio/desktop": ["@quester-studio/desktop@workspace:apps/desktop"],
 
     "@quester-studio/engine": ["@quester-studio/engine@workspace:packages/engine"],
+
+    "@quester-studio/mcp": ["@quester-studio/mcp@workspace:packages/mcp"],
 
     "@quester-studio/nodes": ["@quester-studio/nodes@workspace:packages/nodes"],
 

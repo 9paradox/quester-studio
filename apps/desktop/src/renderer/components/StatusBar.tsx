@@ -1,6 +1,13 @@
-import { IconLoader2, IconPlayerStop, IconSearch } from "@tabler/icons-react";
+import {
+	IconLoader2,
+	IconPlayerStop,
+	IconPlugConnected,
+	IconSearch,
+} from "@tabler/icons-react";
 import { Button } from "@/components/ui/button.js";
 import { formatKeyBinding, setCommandPaletteOpen } from "@/lib/commands.js";
+import { focusRing } from "@/lib/focusRing.js";
+import { cn } from "@/lib/utils.js";
 import { useQuesterStore } from "@/stores/quester-store.js";
 import {
 	selectActiveFlowRun,
@@ -51,10 +58,22 @@ export function StatusBar() {
 	const pathIndexStatus = useQuesterStore((s) => s.pathIndexStatus);
 	const zoom = useQuesterStore((s) => s.zoom);
 	const dirty = useQuesterStore(selectAnyDirty);
+	const mcpRunning = useQuesterStore((s) => s.mcpServerStatus.running);
+	const latestMcpActivity = useQuesterStore((s) => s.mcpActivityLog.at(-1));
+	const openWorkspaceSettings = useQuesterStore((s) => s.openWorkspaceSettings);
 
 	const nodeCount = activeFlowTab?.flow.nodes.length ?? 0;
 	const edgeCount = activeFlowTab?.flow.edges.length ?? 0;
 	const activityLabel = formatActivityLabel(runningFlows, sendingRequests);
+	const mcpActivityAge = latestMcpActivity
+		? Date.now() - Date.parse(latestMcpActivity.ts)
+		: null;
+	const showMcpActivityGlow =
+		mcpRunning &&
+		latestMcpActivity?.replayed !== true &&
+		mcpActivityAge !== null &&
+		mcpActivityAge >= 0 &&
+		mcpActivityAge < 1_500;
 
 	return (
 		<footer className="flex h-6 shrink-0 items-center justify-between border-t bg-muted/30 px-2 text-2xs text-muted-foreground">
@@ -75,6 +94,47 @@ export function StatusBar() {
 					|
 				</span>
 				<span>{env}</span>
+				<span className="text-border" aria-hidden>
+					|
+				</span>
+				<button
+					type="button"
+					className={cn(
+						"relative isolate inline-flex h-5 items-center gap-1 truncate rounded-md border px-1.5 font-medium transition-colors hover:underline",
+						focusRing,
+						mcpRunning
+							? "border-primary/35 bg-primary/5 text-foreground hover:bg-primary/10"
+							: "border-transparent hover:border-border hover:text-foreground",
+					)}
+					title={
+						mcpRunning
+							? "MCP server running — open Workspace settings → AI / MCP"
+							: "MCP server off — open Workspace settings → AI / MCP"
+					}
+					onClick={() => void openWorkspaceSettings("mcp")}
+				>
+					{showMcpActivityGlow && latestMcpActivity ? (
+						<span
+							key={`${latestMcpActivity.ts}-${latestMcpActivity.tool}-${latestMcpActivity.phase ?? ""}`}
+							className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit]"
+							aria-hidden
+						>
+							<span className="mcp-activity-glow absolute inset-0" />
+						</span>
+					) : null}
+					<span className="relative z-10 inline-flex items-center gap-1 truncate">
+						<span
+							className={
+								mcpRunning
+									? "inline-block size-1.5 shrink-0 rounded-full bg-primary"
+									: "inline-block size-1.5 shrink-0 rounded-full bg-muted-foreground/50"
+							}
+							aria-hidden
+						/>
+						<IconPlugConnected className="size-3 shrink-0" aria-hidden />
+						MCP {mcpRunning ? "on" : "off"}
+					</span>
+				</button>
 				{activityLabel ? (
 					<>
 						<span className="text-border" aria-hidden>

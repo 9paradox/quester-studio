@@ -22,6 +22,17 @@ export function useAppInit() {
 	}, []);
 
 	useEffect(() => {
+		void import("@/lib/electrobun.js")
+			.then(({ desktopRpc }) => desktopRpc.getMcpServerStatus())
+			.then((status) => {
+				useQuesterStore.getState().applyMcpServerStatus(status);
+			})
+			.catch(() => {
+				/* ignore — MCP status sync is best-effort at boot */
+			});
+	}, []);
+
+	useEffect(() => {
 		void (async () => {
 			try {
 				await getQuesterClient().setAppTlsVerify(readTlsVerifyPreference());

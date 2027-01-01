@@ -180,11 +180,15 @@ function resetStore() {
 		selectedNodeId: null,
 		selectedNodeIds: [],
 		canvasFocusRequest: null,
+		panelOpen: false,
 		responsePinnedToRunSummary: false,
 		canvasDirty: false,
+		aiFollowing: false,
+		aiFollowMessage: null,
 		runByFlowId: {},
 		requestByPath: {},
 		consoleByFlowId: { _app: ["> Quester ready"] },
+		mcpActivityLog: [],
 	});
 }
 
@@ -199,6 +203,81 @@ describe("slugifyName", () => {
 });
 
 describe("useQuesterStore", () => {
+	test("records MCP activity and opens the feed for agent actions", () => {
+		resetStore();
+		useQuesterStore.getState().handleMcpActivity({
+			ts: "2027-01-01T00:00:00.000Z",
+			tool: "patch_flow",
+			ok: true,
+			summary: "Patched demo-flow",
+			flowId: "demo-flow",
+		});
+		const state = useQuesterStore.getState();
+		expect(state.mcpActivityLog).toHaveLength(1);
+		expect(state.aiFollowing).toBe(true);
+		expect(state.aiFollowMessage).toBe("Patched demo-flow");
+		expect(state.panelTab).toBe("mcp");
+		expect(state.panelOpen).toBe(true);
+	});
+
+	test("keeps replayed MCP writes as history without following or focusing them", () => {
+		resetStore();
+		useQuesterStore.getState().handleMcpActivity({
+			ts: "2027-01-01T00:00:00.000Z",
+			tool: "patch_node",
+			ok: true,
+			summary: "Patched node start in demo-flow",
+			flowId: "demo-flow",
+			nodeId: "start",
+			replayed: true,
+		});
+		const state = useQuesterStore.getState();
+		expect(state.mcpActivityLog).toHaveLength(1);
+		expect(state.aiFollowing).toBe(false);
+		expect(state.panelOpen).toBe(false);
+		expect(state.canvasFocusRequest).toBeNull();
+	});
+
+	test("does not activate AI-following for a failed MCP write", () => {
+		resetStore();
+		useQuesterStore.getState().handleMcpActivity({
+			ts: "2027-01-01T00:00:00.000Z",
+			tool: "patch_flow",
+			ok: false,
+			summary: "Patched demo-flow",
+			flowId: "demo-flow",
+			error: "Flow validation failed",
+		});
+		expect(useQuesterStore.getState().aiFollowing).toBe(false);
+	});
+
+	test("focuses the node changed by an MCP patch", () => {
+		resetStore();
+		const flow = {
+			...sampleFlow,
+			id: "demo-flow",
+			nodes: [
+				{
+					id: "start",
+					type: "start" as const,
+					position: { x: 0, y: 0 },
+					data: {},
+				},
+			],
+		};
+		useQuesterStore.setState({ openTabs: [createFlowEditorTab(flow)] });
+		useQuesterStore.getState().handleMcpActivity({
+			ts: "2027-01-01T00:00:00.000Z",
+			tool: "patch_node",
+			ok: true,
+			summary: "Patched node start in demo-flow",
+			flowId: "demo-flow",
+			nodeId: "start",
+		});
+		expect(useQuesterStore.getState().activeTabId).toBe(flowTabId("demo-flow"));
+		expect(useQuesterStore.getState().canvasFocusRequest?.nodeId).toBe("start");
+	});
+
 	test("closeWorkspace clears path and keeps shell ready for welcome", () => {
 		useQuesterStore.setState({
 			workspacePath: "/tmp/ws",

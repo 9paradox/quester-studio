@@ -14,6 +14,7 @@ apps/desktop/.cottontail-tmp/
 !.env.example
 !.env.mock
 *.secrets.json
+.mcp.json
 .quester/
 coverage/
 .astro/

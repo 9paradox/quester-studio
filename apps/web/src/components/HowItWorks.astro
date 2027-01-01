@@ -390,6 +390,7 @@ const steps = [
 		const count = captions.length;
 		const stepMs = 7500;
 		const cycleMs = stepMs * count;
+		const pointerEasing = "cubic-bezier(0.32, 0.02, 0.24, 1)";
 
 		const captionEl = root.querySelector("[data-how-caption]");
 		const statusLabel = root.querySelector("[data-status-label]");
@@ -451,21 +452,10 @@ const steps = [
 			if (!(dragToken instanceof HTMLElement) || !(scene instanceof HTMLElement)) return;
 			dragAnimation?.cancel();
 
-			const sceneRect = scene.getBoundingClientRect();
-			const pt = (selector, x = 0.5, y = 0.5) => {
-				const target = root.querySelector(selector);
-				if (!(target instanceof HTMLElement)) return { left: 0, top: 0 };
-				const rect = target.getBoundingClientRect();
-				return {
-					left: rect.left - sceneRect.left + rect.width * x,
-					top: rect.top - sceneRect.top + rect.height * y,
-				};
-			};
-
 			const frames = [{ left: "0px", top: "0px", opacity: 0, transform: "translate(14px, -6px) scale(0.92)", offset: 0 }];
 			for (const d of drags) {
-				const start = pt(d.from, 0.5, 0.5);
-				const end = pt(d.to, 0.42, 0.5);
+				const start = scenePoint(d.from, 0.42, 0.5);
+				const end = scenePoint(d.to, 0.38, 0.5);
 				const pickOffset = Math.min(0.92, Math.max(0.02, d.pickMs / durationMs));
 				const dropOffset = Math.min(0.96, Math.max(pickOffset + 0.02, d.dropMs / durationMs));
 				const settleOffset = Math.min(0.99, Math.max(dropOffset + 0.008, (d.dropMs + 160) / durationMs));
@@ -483,7 +473,7 @@ const steps = [
 					opacity: 1,
 					transform: "translate(14px, -6px) scale(1)",
 					offset: pickOffset,
-					easing: "cubic-bezier(0.25, 0.85, 0.3, 1)",
+					easing: pointerEasing,
 				});
 				frames.push({
 					left: `${end.left}px`,
@@ -525,7 +515,7 @@ const steps = [
 				const nextArrive = i + 1 < stops.length ? Math.min(0.97, stops[i + 1].atMs / durationMs) : 0.99;
 				const press = Math.max(0.004, Math.min(0.015, (nextArrive - arrive) / 3));
 
-				if (frames.length > 0) frames[frames.length - 1].easing = "cubic-bezier(0.32, 0.02, 0.24, 1)";
+				if (frames.length > 0) frames[frames.length - 1].easing = pointerEasing;
 				frames.push({ left: `${s.left}px`, top: `${s.top}px`, opacity: 1, transform: "scale(1)", offset: arrive });
 				if (s.click) {
 					frames.push({ left: `${s.left}px`, top: `${s.top}px`, opacity: 1, transform: "scale(0.88)", offset: Math.min(0.985, arrive + press) });
@@ -552,16 +542,10 @@ const steps = [
 					{ label: "Form", from: ".demo__palette-item--form", to: '[data-n="3"]', pickMs: 3000, dropMs: 3500 },
 					{ label: "HTTP", from: ".demo__palette-item--http", to: '[data-n="4"]', pickMs: 4250, dropMs: 4750 },
 				];
-				const stops = [
-					{ ...scenePoint(".demo__palette-item--form", 0.42, 0.5), atMs: 550, click: false },
-					{ ...scenePoint('[data-n="1"]', 0.38, 0.5), atMs: 1000, click: true },
-					{ ...scenePoint(".demo__palette-item--http", 0.42, 0.5), atMs: 1750, click: false },
-					{ ...scenePoint('[data-n="2"]', 0.38, 0.5), atMs: 2250, click: true },
-					{ ...scenePoint(".demo__palette-item--form", 0.42, 0.5), atMs: 3000, click: false },
-					{ ...scenePoint('[data-n="3"]', 0.38, 0.5), atMs: 3500, click: true },
-					{ ...scenePoint(".demo__palette-item--http", 0.42, 0.5), atMs: 4250, click: false },
-					{ ...scenePoint('[data-n="4"]', 0.38, 0.5), atMs: 4750, click: true },
-				];
+				const stops = drags.flatMap((drag) => [
+					{ ...scenePoint(drag.from, 0.42, 0.5), atMs: drag.pickMs, click: false },
+					{ ...scenePoint(drag.to, 0.38, 0.5), atMs: drag.dropMs, click: true },
+				]);
 				animateDragToken(drags, durationMs);
 				buildPointerFrames(stops, durationMs);
 				return;

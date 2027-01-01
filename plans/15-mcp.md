@@ -6,7 +6,7 @@
 
 ## Goal
 
-Expose Quester to agents via a local MCP **server** (Cursor / VS Code / Claude Desktop), with the same tools usable from CLI and desktop. Later: call external MCP tools from flows (**client**). Local-first trust boundaries.
+Expose Quester to agents via a local MCP **server** (Cursor / VS Code / Claude Desktop), with the same tools usable from CLI and desktop. Local-first trust boundaries.
 
 ## Out of scope
 
@@ -17,6 +17,24 @@ Expose Quester to agents via a local MCP **server** (Cursor / VS Code / Claude D
 ## Dependencies
 
 Stable validate/run APIs; `security-review` for tool surface; SECURITY notes if anything beyond stdio is exposed.
+
+## Carry-forward from the parked WIP branch
+
+The existing `feat/mcp-integration` branch contains a single parked WIP commit (`90c22a4`), based on `89551ea`. It is 25 commits behind current `main`, so carry the implementation forward in small slices from a branch based on current `main`; do not merge the old branch wholesale. A trial cherry-pick against current `main` exposed conflicts in desktop state/UI, CLI and engine execution wiring, node/schema exports, generated schemas, and `bun.lock`.
+
+### Integration checklist
+
+- [x] Reconcile package and workspace wiring first: MCP package exports, dependencies, Bun workspace config, and lockfile.
+- [x] Port MCP tool handlers and path-safety tests; verify workspace scoping, validated writes, and symlink escape rejection.
+- [x] Integrate CLI `mcp serve` with current CLI flags, workspace loading, secrets handling, run logging, and engine options.
+- [x] Port desktop RPC, flow-file watching, and AI-following reload/accept/keep UI into current app state without replacing current form, run-history, settings, or close-guard behavior.
+- [x] Port desktop MCP host config discovery, activity logging, and run/node following into current app state; verify workspace switching and shutdown.
+- [x] Add desktop-managed MCP process controls for the app-owned loopback HTTP server. MCP stdio hosts continue to start and supervise their own CLI child process.
+- [x] Rebuild schema outputs from source; all generated schemas match current source exports.
+- [x] Update docs, SECURITY notes, changeset, and this plan for the local server and validated flow-editing tools.
+- [x] Run `bun run check`, build packages/apps, and smoke-test CLI MCP initialization and tool listing. Desktop watcher/build and the full desktop suite pass.
+
+The desktop merge hotspots from the trial were `AppShell`, `FlowCanvas`, `Panel`, `WorkspaceSettingsEditor`, `electrobun.ts`, `runHistory.ts`, `quester-store.ts`, and `shared/rpc.ts`. Current `main` has newer form-await, run-history quota, editor-tab, and RPC behavior that must be preserved while porting MCP additions.
 
 ## Approach
 
@@ -38,31 +56,29 @@ Stable validate/run APIs; `security-review` for tool surface; SECURITY notes if 
 
 ### Stage 1 — MCP server (read + run)
 
-- [ ] Shared tool handlers + stdio server wiring (reusable from CLI / desktop)
-- [ ] Tools: list flows, scoped workspace/flow read, validate, run flow
-- [ ] Tool: inspect last run / node outputs (enough for agent to “see” previous step shape)
-- [ ] CLI: `quester mcp serve` (workspace-scoped)
-- [ ] Sample + docs: connect Cursor / VS Code / Claude to a CLI workspace; run a sample flow
-- [ ] Trust notes: workspace path scoping; `run` can hit network / use secrets
+- [x] Shared tool handlers + stdio server wiring (reusable from CLI / desktop)
+- [x] Tools: list flows, scoped workspace/flow read, validate, run flow
+- [x] Tool: inspect last run / node outputs (enough for agent to “see” previous step shape)
+- [x] CLI: `quester mcp serve` (workspace-scoped)
+- [x] Sample + docs: connect Cursor / VS Code / Claude to a CLI workspace; run a sample flow
+- [x] Trust notes: workspace path scoping; `run` can hit network / use secrets
 
 ### Stage 2 — Agent authoring (write)
 
-- [ ] Safe write / patch flow tools (validate before/after write; no path escape)
-- [ ] Docs/examples: agent builds a small foreach + assert style flow from NL in the host
-- [ ] CLI workspace remains first-class (no desktop required)
+- [x] Safe write / patch flow tools (validate before/after write; no path escape)
+- [x] Docs: include a natural-language foreach + assert flow-authoring prompt for the connected host
+- [x] CLI workspace remains first-class (no desktop required)
 
 ### Stage 3 — Desktop discovery + “AI following” UX
 
-- [ ] Copy / configure MCP snippet for current workspace (points at CLI serve or embedded same core)
-- [ ] Reload / sync canvas when flow files change under agent edits
-- [ ] Banner / mode: canvas controlled by AI / updating automatically; optional edit lock or accept/discard
-- [ ] Highlight last-touched or running nodes when agent-driven run streams (reuse run UX patterns)
+- [x] Copy / configure MCP snippet for current workspace (points at the desktop loopback HTTP endpoint)
+- [x] Reload / sync canvas when flow files change under agent edits
+- [x] Banner / mode: canvas controlled by AI / updating automatically; accept/discard when local edits conflict
+- [x] Highlight the active node while `run_flow` streams node lifecycle events; focus `patch_node` targets in the canvas
 
-### Stage 4 — MCP client (flows → external tools)
+### Deferred scope
 
-- [ ] Call MCP tools from a flow or dedicated node (`add-flow-node` if new type)
-- [ ] Desktop / CLI config for client endpoints
-- [ ] Docs + trust boundaries for egress to third-party MCP servers
+- External MCP clients (calling third-party MCP tools from flow nodes) are not part of this feature.
 
 ### Later (not blocking Stage 1–3)
 
@@ -71,7 +87,7 @@ Stable validate/run APIs; `security-review` for tool surface; SECURITY notes if 
 
 ## Done when
 
-A local agent (Cursor / Claude / VS Code) can list, inspect, validate, and run a sample flow via MCP against a folder workspace; optional Stage 2 write + Stage 3 desktop “AI following” when those ship; docs describe the trust model. MCP client (Stage 4) can land in a follow-up.
+A local agent (Cursor / Claude / VS Code) can list, inspect, validate, and run a sample flow via MCP against a folder workspace; optional Stage 2 write + Stage 3 desktop “AI following” when those ship; docs describe the trust model.
 
 ## After complete — ask user to confirm
 
@@ -79,10 +95,10 @@ When this plan’s work is done and automated tests/lint pass, **ask the user** 
 
 - [ ] **X** — Stage 1: agent via `quester mcp serve` can list, validate, and run a sample flow; inspect last run/node outputs.
 - [ ] **Y** — Stage 2 (if shipped): agent can patch a flow safely (no path escape); validate/run still works from CLI workspace alone.
-- [ ] **Z** — Stage 3/4 (if shipped): desktop MCP config / “AI following” reloads canvas on file edits; client egress boundaries match SECURITY/docs.
+- [ ] **Z** — Stage 3 (if shipped): desktop MCP config / “AI following” reloads canvas on file edits.
 
 Do not treat the plan as fully closed until the user confirms (or explicitly skips) these checks.
 
 ## Skills
 
-`quester-studio`, `quester-desktop` (Stage 3), `security-review`, optionally `add-flow-node` (Stage 4)
+`quester-studio`, `quester-desktop` (Stage 3), `security-review`

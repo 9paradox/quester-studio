@@ -6,6 +6,7 @@ import { useQuesterStore } from "@/stores/quester-store.js";
 import { selectRightPanelVisible } from "@/stores/selectors.js";
 import { useAppInit } from "@/stores/use-app-init.js";
 import { ActivityBar } from "./ActivityBar.js";
+import { AiFollowingBanner } from "./AiFollowingBanner.js";
 import { AppCloseGuard } from "./AppCloseGuard.js";
 import { AuxiliaryActivityBar } from "./AuxiliaryActivityBar.js";
 import { AuxiliarySidebar } from "./AuxiliarySidebar.js";
@@ -31,11 +32,11 @@ export function AppShell() {
 	const rightPanelVisible = useQuesterStore(selectRightPanelVisible);
 	const resizeSidebar = useQuesterStore((s) => s.resizeSidebar);
 	const resizeRightPanel = useQuesterStore((s) => s.resizeRightPanel);
-
 	return (
 		<TooltipProvider>
 			<div className="flex h-screen w-screen flex-col overflow-hidden">
 				<TopBar />
+				<AiFollowingBanner />
 				<div className="flex min-h-0 flex-1 flex-col overflow-hidden">
 					<div className="flex min-h-0 flex-1 overflow-hidden">
 						<ActivityBar />

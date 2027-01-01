@@ -23,7 +23,7 @@ Open **one plan at a time**, in priority order. Source of truth for checkboxes: 
 | 12 | [Forms](./12-forms.md) | **Complete** (user confirmed X/Y/Z) |
 | 13 | [Code node](./13-code-node.md) | Not started — after 04 + SECURITY; do not rush |
 | 14 | [AI options](./14-ai-options.md) | Later — after polish track |
-| 15 | [MCP integration](./15-mcp.md) | Later — after polish track |
+| 15 | [MCP integration](./15-mcp.md) | **Code complete** — await user X/Y/Z |
 | 16 | [Web + docs](./16-web-and-docs.md) | Later — after 09–15 |
 | 17 | [Performance](./17-performance.md) | Last — after 04–16 (one line retired by plan 21) |
 | 18 | [UI — focus + control state](./18-ui-focus-and-states.md) | **Complete** (user confirmed X/Y/Z) — [#128](https://github.com/9paradox/quester-studio/pull/128) |

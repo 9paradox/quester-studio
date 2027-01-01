@@ -38,6 +38,29 @@ export type {
 	WorkspaceSummary,
 };
 
+export type McpActivityEvent = {
+	ts: string;
+	tool: string;
+	ok: boolean;
+	summary: string;
+	flowId?: string;
+	nodeId?: string;
+	durationMs?: number;
+	phase?: "running" | "complete" | "error";
+	error?: string;
+	changedFields?: string[];
+	touchedNodeIds?: string[];
+	replayed?: boolean;
+};
+
+export type McpServerStatusEvent = {
+	running: boolean;
+	workspace: string | null;
+	pid: number | null;
+	url?: string | null;
+	error: string | null;
+};
+
 export type DesktopRPC = {
 	bun: RPCSchema<{
 		requests: {
@@ -280,6 +303,38 @@ export type DesktopRPC = {
 				params: { workspace: string; relativePath: string };
 				response: { ok: true };
 			};
+			watchWorkspaceFlows: {
+				params: { workspace: string };
+				response: { ok: true };
+			};
+			stopWatchWorkspaceFlows: {
+				params: { workspace?: string };
+				response: { ok: true };
+			};
+			watchMcpActivity: {
+				params: { workspace: string };
+				response: { ok: true; seeded: number };
+			};
+			stopWatchMcpActivity: {
+				params: { workspace?: string };
+				response: { ok: true };
+			};
+			getMcpConfigSnippet: {
+				params: { workspace: string };
+				response: string;
+			};
+			startMcpServer: {
+				params: { workspace: string };
+				response: McpServerStatusEvent;
+			};
+			stopMcpServer: {
+				params: Record<string, never>;
+				response: McpServerStatusEvent;
+			};
+			getMcpServerStatus: {
+				params: Record<string, never>;
+				response: McpServerStatusEvent;
+			};
 			setNativeChromeTheme: {
 				params: { theme: ThemePreference };
 				response: { ok: true; dark: boolean; theme: ThemePreference };
@@ -294,6 +349,13 @@ export type DesktopRPC = {
 		messages: {
 			nodeRunStatus: NodeRunStatusEvent;
 			formAwait: FormAwaitEvent;
+			flowFileChanged: {
+				workspace: string;
+				flowId: string;
+				filename: string;
+			};
+			mcpActivity: McpActivityEvent;
+			mcpServerStatus: McpServerStatusEvent;
 			closeRequested: Record<string, never>;
 		};
 	}>;

@@ -506,7 +506,6 @@ export async function executeFlowRpc(
 		const cookieJar = cookieJarEnabled
 			? ((await loadPersistedCookieJar(root)) ?? new CookieJar())
 			: undefined;
-
 		try {
 			const executeSubflow = createExecuteSubflow(
 				{ getFlow: (id) => ws.flows[id] },

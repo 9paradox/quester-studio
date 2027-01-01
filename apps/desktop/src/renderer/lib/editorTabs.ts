@@ -18,6 +18,11 @@ export type FlowEditorTab = {
 	/** Draft / committed run input for this flow (synced from input node `value`). */
 	inputJson: string;
 	dirty: boolean;
+	/**
+	 * Bumped when the tab is replaced from disk (MCP / file watch).
+	 * Forces FlowCanvas remount so RF local positions stay in sync.
+	 */
+	externalRevision: number;
 };
 
 export type FormEditorTab = {
@@ -62,10 +67,13 @@ export type AppSettingsEditorTab = {
 	dirty: boolean;
 };
 
+export type WorkspaceSettingsCategory = "details" | "mcp" | "http" | "runs";
+
 export type WorkspaceSettingsEditorTab = {
 	kind: "workspaceSettings";
 	id: string;
 	manifest: WorkspaceV1;
+	category: WorkspaceSettingsCategory;
 	dirty: boolean;
 };
 
@@ -155,6 +163,7 @@ export function createFlowEditorTab(flow: FlowV1): FlowEditorTab {
 		flow,
 		inputJson: runInputJsonFromFlow(flow),
 		dirty: false,
+		externalRevision: 0,
 	};
 }
 
@@ -216,11 +225,13 @@ export function createAppSettingsEditorTab(): AppSettingsEditorTab {
 
 export function createWorkspaceSettingsEditorTab(
 	manifest: WorkspaceV1,
+	category: WorkspaceSettingsCategory = "details",
 ): WorkspaceSettingsEditorTab {
 	return {
 		kind: "workspaceSettings",
 		id: workspaceSettingsTabId(),
 		manifest,
+		category,
 		dirty: false,
 	};
 }
